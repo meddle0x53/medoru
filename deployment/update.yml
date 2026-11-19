@@ -64,7 +64,11 @@
         kiex use 1.17.0-25
         export MIX_ENV=prod
         export UPLOADS_DIR={{ uploads_dir | default('/var/opt/medoru/uploads') }}
-        mix release --overwrite
+        # Build into a clean directory: reusing _build/prod/rel leaves stale
+        # releases/<old-version> dirs and a start_erl.data that mix release
+        # --overwrite does not rewrite, which breaks bin/medoru on deploy.
+        rm -rf _build/prod/rel
+        mix release
       become_user: "{{ app_user }}"
       args:
         executable: /bin/bash
@@ -73,8 +77,8 @@
     - name: Prune old release versions (keep latest 2)
       ansible.builtin.shell: |
         cd {{ app_home }}/source/_build/prod/rel/medoru
-        # lib holds medoru-<version> app dirs, releases holds plain <version>
-        # dirs — old ones accumulate ~400MB each across deploys.
+        # The release dir is rebuilt from scratch each deploy (see above), but
+        # keep this as a safety net in case the build is ever run manually.
         ls -d lib/medoru-* 2>/dev/null | sort -V | head -n -2 | xargs -r rm -rf
         ls -d releases/*/ 2>/dev/null | sort -V | head -n -2 | xargs -r rm -rf
       become_user: "{{ app_user }}"
