@@ -20,6 +20,7 @@
       - ca-certificates
       - ufw
       - fail2ban
+      - imagemagick
     state: present
 
 - name: Configure timezone

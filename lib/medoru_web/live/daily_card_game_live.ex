@@ -423,7 +423,9 @@ defmodule MedoruWeb.DailyCardGameLive do
                   card_state == :flipped &&
                     "bg-base-100 border-2 border-primary text-base-content shadow-lg scale-105",
                   card_state == :collected &&
-                    "bg-success/20 border-2 border-success text-success opacity-50 cursor-default",
+                    "border-2 border-success cursor-default",
+                  card_state == :collected && is_nil(word.image_path) &&
+                    "bg-success/20 text-success opacity-50",
                   (CardGameLogic.game_over?(@session) or @show_input_modal) && card_state == :hidden &&
                     "opacity-60 cursor-not-allowed"
                 ]}
@@ -443,7 +445,15 @@ defmodule MedoruWeb.DailyCardGameLive do
                       </span>
                     <% end %>
                   <% :collected -> %>
-                    <.icon name="hero-check" class="w-6 h-6 sm:w-8 sm:h-8" />
+                    <%= if word.image_path do %>
+                      <img
+                        src={MedoruWeb.Uploads.thumb_url(word.image_path)}
+                        alt=""
+                        class="absolute inset-0 w-full h-full object-cover"
+                      />
+                    <% else %>
+                      <.icon name="hero-check" class="w-6 h-6 sm:w-8 sm:h-8" />
+                    <% end %>
                 <% end %>
               </button>
             <% end %>

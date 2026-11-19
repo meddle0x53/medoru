@@ -49,6 +49,46 @@ defmodule MedoruWeb.DailyCardGameLiveTest do
       assert render(view) =~ "1 / 10"
       refute has_element?(view, "#meaning-input")
     end
+
+    test "shows the word image on collected cards when the word has one", %{
+      conn: conn,
+      words: words
+    } do
+      Enum.each(words, fn word ->
+        {:ok, _} =
+          Medoru.Content.update_word(word, %{image_path: "/uploads/word_images/test-image.png"})
+      end)
+
+      {:ok, view, _html} = live(conn, ~p"/daily-challenges/cards")
+
+      {pos1, pos2, word} = find_matching_pair(view, words, :text)
+
+      render_click(view, "flip_card", %{"position" => Integer.to_string(pos1)})
+      render_click(view, "flip_card", %{"position" => Integer.to_string(pos2)})
+
+      submit_answer(view, word.meaning)
+
+      assert render(view) =~ "1 / 10"
+      assert has_element?(view, "img[src='/thumbs/word_images/test-image.png']")
+    end
+
+    test "keeps the check icon on collected cards when the word has no image", %{
+      conn: conn,
+      words: words
+    } do
+      {:ok, view, _html} = live(conn, ~p"/daily-challenges/cards")
+
+      {pos1, pos2, word} = find_matching_pair(view, words, :text)
+
+      render_click(view, "flip_card", %{"position" => Integer.to_string(pos1)})
+      render_click(view, "flip_card", %{"position" => Integer.to_string(pos2)})
+
+      submit_answer(view, word.meaning)
+
+      assert render(view) =~ "1 / 10"
+      assert has_element?(view, "span.hero-check")
+      refute has_element?(view, "img")
+    end
   end
 
   describe "english mode" do

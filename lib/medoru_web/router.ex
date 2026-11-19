@@ -85,6 +85,7 @@ defmodule MedoruWeb.Router do
 
     get "/", PageController, :home
     get "/not-available", PageController, :unavailable
+    get "/thumbs/word_images/:name", ThumbController, :word_image
 
     live_session :public,
       on_mount: [{MedoruWeb.UserAuth, :default}] do

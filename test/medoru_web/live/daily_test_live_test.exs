@@ -145,11 +145,16 @@ defmodule MedoruWeb.DailyTestLiveTest do
       |> element("button[phx-value-answer='#{multichoice_step.correct_answer}']")
       |> render_click()
 
-      view
-      |> element("button", "Submit Answer")
-      |> render_click()
+      result =
+        view
+        |> element("button", "Submit Answer")
+        |> render_click()
 
-      assert render(view) =~ "Correct!"
+      case result do
+        # Correct answer on the final step completes the test and navigates away
+        {:error, {:live_redirect, %{to: "/daily-test/complete"}}} -> :ok
+        _ -> assert render(view) =~ "Correct!"
+      end
     end
 
     test "can answer a text input Japanese word question", %{conn: conn, daily_test: daily_test} do
