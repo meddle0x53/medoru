@@ -16,6 +16,12 @@ const WORD_GOLD = 7
 const ROWS_TO_DANGER = 20
 const MIN_SPAWN_INTERVAL = 800
 
+// Single printable character keys accepted as answer input: Latin, digits,
+// hyphen, and Cyrillic (Bulgarian meanings must be typeable in any locale).
+export function isCascadeCharKey(key) {
+  return /^[a-zA-Z0-9\u0400-\u04FF-]$/.test(key)
+}
+
 // Tick interval per row, copied from the site Kana Cascade game.
 const SPEED_TO_MS = {
   1: 2000,
@@ -165,7 +171,7 @@ export default class CascadeScene extends Phaser.Scene {
         text: w.word || w.text,
         reading: w.reading || '',
         meaning: w.meaning,
-        answers: this.extractAnswers(w.meaning),
+        answers: this.extractAnswers([w.meaning, w.meaning_en].filter(Boolean).join(' / ')),
       }))
 
     if (words.length === 0) {
@@ -277,12 +283,13 @@ export default class CascadeScene extends Phaser.Scene {
       if (!this.gameActive || this.gameEnded) return
 
       const key = event.key
+      const charKey = isCascadeCharKey(key)
       const isGameKey =
         key === 'Backspace' ||
         key === 'Enter' ||
         key === ' ' ||
         key === 'ArrowDown' ||
-        /^[a-zA-Z0-9-]$/.test(key)
+        charKey
 
       if (isGameKey) {
         event.preventDefault()
@@ -296,7 +303,7 @@ export default class CascadeScene extends Phaser.Scene {
         this.handleKey('SPACE')
       } else if (key === 'ArrowDown') {
         this.skipWord()
-      } else if (/^[a-zA-Z0-9-]$/.test(key)) {
+      } else if (charKey) {
         this.handleKey(key.toUpperCase())
       }
     })

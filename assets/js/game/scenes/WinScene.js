@@ -9,6 +9,7 @@ import WinChallengeSystem from '../systems/WinChallengeSystem.js'
 import { getKnowledgeEffects } from '../systems/UpgradeGenerator.js'
 import AbilityTooltip from '../ui/AbilityTooltip.js'
 import { setupHighDPIWorld } from '../highDpi.js'
+import { runRandom } from '../systems/RunRng.js'
 
 export default class WinScene extends Phaser.Scene {
   constructor() {
@@ -67,7 +68,7 @@ export default class WinScene extends Phaser.Scene {
   // ---------- Reward generation ----------
 
   generateAbilityRewards() {
-    const count = this.player.applyNgPlusMultiplier(3 + (Math.random() * 100 < (this.player.getStatValue('luck') || 0) ? 1 : 0))
+    const count = this.player.applyNgPlusMultiplier(3 + (runRandom() * 100 < (this.player.getStatValue('luck') || 0) ? 1 : 0))
     const n = Math.min(count, 6)
     // Build-deepening phase: at ABILITY_KNOWN_THRESHOLD+ known abilities, wins
     // offer upgrade cards (all types) instead of new abilities. Ability mode
@@ -481,7 +482,7 @@ export default class WinScene extends Phaser.Scene {
     const pool = this.rewardAbilities.filter(
       a => a.type === type && a.id !== this.selectedAbilityAction?.id
     )
-    let bonus = pool.length > 0 ? pool[Math.floor(Math.random() * pool.length)] : null
+    let bonus = pool.length > 0 ? pool[Math.floor(runRandom() * pool.length)] : null
 
     if (!bonus) {
       const fullPool = getRewardPool(this.player)
@@ -493,7 +494,7 @@ export default class WinScene extends Phaser.Scene {
         a => a.type === type && a.id !== this.selectedAbilityAction?.id && !this.player.hasAbility(a.id)
       )
       if (fallbackPool.length > 0) {
-        bonus = fallbackPool[Math.floor(Math.random() * fallbackPool.length)]
+        bonus = fallbackPool[Math.floor(runRandom() * fallbackPool.length)]
       }
     }
 
@@ -725,7 +726,7 @@ export default class WinScene extends Phaser.Scene {
       // 25% chance to win a second reward if both challenges passed. In
       // upgrade mode the bonus is a second upgrade; in ability mode a second
       // matching ability.
-      if (result.success && Math.random() < 0.25) {
+      if (result.success && runRandom() < 0.25) {
         if (this.abilitySelected && this.selectedAbilityAction) {
           const bonusName = this.grantBonusAbility(this.selectedAbilityAction.type)
           if (bonusName) {

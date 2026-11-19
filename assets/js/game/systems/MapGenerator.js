@@ -1,6 +1,7 @@
 import { GAME_CONFIG } from '../config.js'
 import { TILE_TYPES, isBattleTile } from '../data/tileTypes.js'
 import { getMapDefinition } from '../data/maps/index.js'
+import { runRandom } from './RunRng.js'
 
 /**
  * Generate a planar layered graph for the rogue-like map.
@@ -201,7 +202,7 @@ function buildNonCrossingIntervals(sourceCount, targetCount, maxConnections) {
 
     if (canShare && canAdvance) {
       // Randomly share the endpoint or advance, creating light branching.
-      start = Math.random() < 0.5 ? end : end + 1
+      start = runRandom() < 0.5 ? end : end + 1
     } else if (canShare) {
       start = end
     } else {
@@ -381,7 +382,7 @@ function normalizeWeights(weights) {
 
 function pickWeightedType(pool) {
   const total = Object.values(pool).reduce((sum, w) => sum + w, 0)
-  let roll = Math.random() * total
+  let roll = runRandom() * total
   for (const [type, weight] of Object.entries(pool)) {
     roll -= weight
     if (roll <= 0) return type
@@ -493,7 +494,7 @@ function enforceOncePerPath(columns, definition) {
 }
 
 function randomInt(min, max) {
-  return Math.floor(Math.random() * (max - min + 1)) + min
+  return Math.floor(runRandom() * (max - min + 1)) + min
 }
 
 /**

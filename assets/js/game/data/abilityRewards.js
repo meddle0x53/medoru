@@ -9,6 +9,7 @@ import { ALL_ACTIONS } from './actions.js'
 import { TILE_TYPES } from './tileTypes.js'
 import { UPGRADES } from '../systems/UpgradeEngine.js'
 import { isValidFor } from '../systems/UpgradeGenerator.js'
+import { runRandom } from '../systems/RunRng.js'
 
 export const ABILITY_REWARDS = {
   warrior: {
@@ -120,7 +121,7 @@ export function getRewardPool(playerOrClass = 'warrior', weaponName, shieldName)
 
 function weightedPickId(ids, weights) {
   if (!weights) {
-    return ids[Math.floor(Math.random() * ids.length)]
+    return ids[Math.floor(runRandom() * ids.length)]
   }
 
   const entries = ids.map(id => {
@@ -131,10 +132,10 @@ function weightedPickId(ids, weights) {
 
   const total = entries.reduce((sum, e) => sum + e.weight, 0)
   if (total <= 0) {
-    return ids[Math.floor(Math.random() * ids.length)]
+    return ids[Math.floor(runRandom() * ids.length)]
   }
 
-  let roll = Math.random() * total
+  let roll = runRandom() * total
   for (const entry of entries) {
     roll -= entry.weight
     if (roll <= 0) return entry.id
@@ -195,7 +196,7 @@ export function pickUpgradeOffers(player, count) {
     const candidates = UPGRADES.filter(c => !picked.has(c.id) && isValidFor(player, c))
     if (candidates.length === 0) break
     const total = candidates.reduce((sum, c) => sum + (UPGRADE_OFFER_WEIGHTS[c.rarity] || 1), 0)
-    let roll = Math.random() * total
+    let roll = runRandom() * total
     for (const c of candidates) {
       roll -= UPGRADE_OFFER_WEIGHTS[c.rarity] || 1
       if (roll <= 0) {

@@ -44,6 +44,7 @@ export function probeKeyLag(pointer) {
     stats.rawMax = Math.max(stats.rawMax, rawDelta)
   }
 
+  if (typeof window === 'undefined' || !window.__keyLagDebug) return
   console.log('[GamePerf] key lag ms:', lag != null ? Math.round(lag) : 'n/a',
     '| raw->handler:', rawDelta != null ? Math.round(rawDelta) : 'n/a',
     '| frame ema:', Math.round(frameEma),

@@ -6,6 +6,9 @@ import { default as HomeShopScene, SHOP_ITEMS } from '../scenes/HomeShopScene.js
 import { default as RestScene } from '../scenes/RestScene.js'
 import { default as ShopScene } from '../scenes/ShopScene.js'
 import { apply } from '../systems/UpgradeEngine.js'
+import { default as CascadeScene, isCascadeCharKey } from '../scenes/CascadeScene.js'
+import { serverSaveIsNewer } from '../scenes/BootScene.js'
+import { evaluateMeaningAnswer } from '../systems/wordChallengeUtils.js'
 
 let passed = 0, failed = 0
 function check(name, cond, detail = '') {
@@ -180,6 +183,71 @@ console.log('Player legacy loadout handling')
     p.loadout.rollInventory && typeof p.loadout.rollInventory.common === 'number')
   check('stale mapVersion invalidates mapState', p.loadout.mapState === null && p.loadout.mapVersion >= 7)
   globalThis.localStorage.removeItem('medoru_loadout_public_v1')
+}
+
+console.log('roll persistence between runs')
+{
+  // Real Map-backed storage: the phaser-stub localStorage is a no-op.
+  const backing = new Map()
+  globalThis.localStorage = {
+    getItem: k => (backing.has(k) ? backing.get(k) : null),
+    setItem: (k, v) => backing.set(k, String(v)),
+    removeItem: k => backing.delete(k),
+    clear: () => backing.clear(),
+  }
+  const p = new Player({ name: 'Persist', level: 10 })
+  p.loadout.ouroScales = 50
+  p.buyRoll('rare', 'scales')
+  p.endRun(false)
+  const reloaded = new Player({ name: 'Persist', level: 10 })
+  check('bought roll survives run end + reload',
+    reloaded.loadout.rollInventory.rare === 1,
+    JSON.stringify(reloaded.loadout.rollInventory))
+  check('scales spent survive too', reloaded.loadout.ouroScales === 32, `${reloaded.loadout.ouroScales}`)
+}
+
+console.log('BootScene server-sync comparison')
+{
+  const T0 = new Date('2026-11-18T10:00:00Z').getTime()
+  const T1 = new Date('2026-11-19T10:00:00Z').getTime()
+  check('server newer than last upload -> sync', serverSaveIsNewer(T1, { serverUpdatedAt: '2026-11-18T10:00:00Z' }))
+  check('server equal to last upload -> keep local', !serverSaveIsNewer(T0, { serverUpdatedAt: '2026-11-18T10:00:00Z' }))
+  check('server older than last upload -> keep local', !serverSaveIsNewer(T0 - 1, { serverUpdatedAt: '2026-11-18T10:00:00Z' }))
+  check('local progress after upload not clobbered by client-clock skew',
+    !serverSaveIsNewer(T0, { serverUpdatedAt: '2026-11-18T10:00:00Z', localSavedAt: Date.now() - 60000 }))
+  check('legacy save (no serverUpdatedAt) falls back to client clock',
+    serverSaveIsNewer(T0, { localSavedAt: T0 - 1000 }) && !serverSaveIsNewer(T0 - 1, { localSavedAt: T0 }))
+  check('no local save -> sync from server', serverSaveIsNewer(T0, null))
+}
+
+console.log('Cascade locale input')
+{
+  check('latin char accepted', isCascadeCharKey('a') && isCascadeCharKey('Z') && isCascadeCharKey('7') && isCascadeCharKey('-'))
+  check('cyrillic char accepted', isCascadeCharKey('в') && isCascadeCharKey('Д') && isCascadeCharKey('я'))
+  check('multi-char/control rejected', !isCascadeCharKey('aa') && !isCascadeCharKey('Enter') && !isCascadeCharKey(''))
+
+  const player = {
+    getChallengeWordList: () => [
+      { word: '水', reading: 'mizu', meaning: 'вода', meaning_en: 'water', type: 'noun' },
+      { word: '食べる', reading: 'taberu', meaning: 'to eat', type: 'verb' },
+    ],
+  }
+  const scene = makeSceneInstance(CascadeScene, { player })
+  const words = scene.buildWordList()
+  const water = words.find(w => w.text === '水')
+  check('cascade answers include cyrillic meaning', water.answers.includes('вода'))
+  check('cascade answers include english meaning_en', water.answers.includes('water'))
+  const eat = words.find(w => w.text === '食べる')
+  check('meaning-only word still matches', eat.answers.includes('to eat'))
+
+  check('evaluateMeaningAnswer: cyrillic input vs localized meaning',
+    evaluateMeaningAnswer({ meaning: 'вода', meaning_en: 'water' }, 'вода'))
+  check('evaluateMeaningAnswer: english input vs meaning_en (BG locale word)',
+    evaluateMeaningAnswer({ meaning: 'вода', meaning_en: 'water' }, 'Water'))
+  check('evaluateMeaningAnswer: en-locale word unchanged',
+    evaluateMeaningAnswer({ meaning: 'to eat (food)' }, 'eat'))
+  check('evaluateMeaningAnswer: wrong answer still wrong',
+    !evaluateMeaningAnswer({ meaning: 'вода', meaning_en: 'water' }, 'fire'))
 }
 
 console.log(`\n${passed} passed, ${failed} failed`)

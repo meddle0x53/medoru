@@ -5,6 +5,8 @@ import { default as Player } from '../entities/Player.js'
 import { default as UpgradeScene } from '../scenes/UpgradeScene.js'
 import { default as WinScene } from '../scenes/WinScene.js'
 import { default as LoadoutScene } from '../scenes/LoadoutScene.js'
+import { default as BattleScene } from '../scenes/BattleScene.js'
+import { ALL_ACTIONS } from '../data/actions.js'
 import { default as WinChallengeSystem } from '../systems/WinChallengeSystem.js'
 import { apply, countUpgrade, UPGRADES_BY_ID } from '../systems/UpgradeEngine.js'
 
@@ -155,6 +157,20 @@ console.log('LoadoutScene roll chips')
   p.buyRoll('common', 'scales')
   lsMap.applyRollTap('common')
   check('map mode returns to LoadoutScene', started?.data?.returnScene === 'LoadoutScene' && started?.data?.returnData?.mode === 'map')
+}
+
+console.log('BattleScene effective cost labels')
+{
+  const p = freshPlayer()
+  const setupDefence = ALL_ACTIONS.find(a => a.id === 'setup_defence')
+  const scene = makeSceneInstance(BattleScene, { player: p })
+  const rawLabel = scene.getSkillButtonLabel(setupDefence)
+  const res = apply(p, 'fortified_stance')
+  check('fortified_stance applied', res.ok, JSON.stringify(res))
+  const effLabel = scene.getSkillButtonLabel(setupDefence)
+  check('label shows discounted cost after upgrade',
+    effLabel.includes(`(${p.getEffectiveAbility(setupDefence).staminaCost})`) && !effLabel.includes(`(${setupDefence.staminaCost})`),
+    `${rawLabel} -> ${effLabel}`)
 }
 
 console.log(`\n${passed} passed, ${failed} failed`)

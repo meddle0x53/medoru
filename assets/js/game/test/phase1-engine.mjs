@@ -5,6 +5,8 @@ import { default as Player } from '../entities/Player.js'
 import { apply, countUpgrade } from '../systems/UpgradeEngine.js'
 import { default as TurnManager } from '../systems/TurnManager.js'
 import { ALL_ACTIONS, getMaxActiveActions } from '../data/actions.js'
+import { seedRunRng, clearRunRng, runRandom, getRunRngCounter, setRunRngCounter } from '../systems/RunRng.js'
+import { generateMap } from '../systems/MapGenerator.js'
 
 let passed = 0
 let failed = 0
@@ -356,6 +358,65 @@ console.log('turn manager attack branch')
   }
   Math.random = origRand
   check('no-draw attacks vs 95% evasion always miss (fixed rng)', misses === 40, `${misses}/40`)
+}
+
+console.log('run seeds')
+{
+  seedRunRng(12345)
+  const seqA = [runRandom(), runRandom(), runRandom()]
+  seedRunRng(12345)
+  const seqB = [runRandom(), runRandom(), runRandom()]
+  check('same seed -> same sequence', JSON.stringify(seqA) === JSON.stringify(seqB))
+  seedRunRng(999)
+  runRandom()
+  runRandom()
+  const beforeThird = getRunRngCounter()
+  const third = runRandom()
+  setRunRngCounter(beforeThird)
+  check('counter rewind replays same value', runRandom() === third)
+  seedRunRng(54321)
+  const seqC = [runRandom(), runRandom(), runRandom()]
+  check('different seed -> different sequence', JSON.stringify(seqA) !== JSON.stringify(seqC))
+
+  // Same run seed -> identical maps.
+  seedRunRng(777)
+  const mapA = generateMap(0)
+  seedRunRng(777)
+  const mapB = generateMap(0)
+  const strip = (m) => JSON.stringify({ ...m, rngAnchor: undefined })
+  check('same seed -> identical map 0', strip(mapA) === strip(mapB))
+  seedRunRng(888)
+  const mapC = generateMap(0)
+  check('different seed -> different map 0', strip(mapC) !== strip(mapA))
+
+  // Player-level: custom seed survives save/reload with stream position.
+  const backing = new Map()
+  globalThis.localStorage = {
+    getItem: k => (backing.has(k) ? backing.get(k) : null),
+    setItem: (k, v) => backing.set(k, String(v)),
+    removeItem: k => backing.delete(k),
+    clear: () => backing.clear(),
+  }
+  const pA = new Player({ name: 'Seed', level: 10 })
+  pA.setRunSeed(424242)
+  pA.ensureMapState()
+  const mapBefore = JSON.stringify({ ...pA.getCurrentMap(), rngAnchor: undefined })
+  pA.rollBattleRewardTier(5, 0) // advance the content stream
+  pA.saveLoadout()
+  const pB = new Player({ name: 'Seed', level: 10 })
+  check('runSeed persisted', pB.loadout.runSeed === 424242)
+  pB.ensureMapState()
+  check('map identical after reload (stream restored)',
+    JSON.stringify({ ...pB.getCurrentMap(), rngAnchor: undefined }) === mapBefore)
+  const tierA = pB.rollBattleRewardTier(5, 0)
+  backing.clear()
+  const pC = new Player({ name: 'Seed', level: 10 })
+  pC.setRunSeed(424242)
+  pC.ensureMapState()
+  pC.rollBattleRewardTier(5, 0)
+  const secondTier = pC.rollBattleRewardTier(5, 0)
+  check('stream continues across reload (not replayed)', tierA === secondTier, `${tierA} vs ${secondTier}`)
+  clearRunRng()
 }
 
 console.log(`\n${passed} passed, ${failed} failed`)

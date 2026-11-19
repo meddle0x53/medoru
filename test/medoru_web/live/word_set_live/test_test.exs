@@ -455,8 +455,8 @@ defmodule MedoruWeb.WordSetLive.TestTest do
 
       html =
         view
-        |> element("button[phx-click='submit_reading_text']")
-        |> render_click()
+        |> element("form#meaning-to-text-form")
+        |> render_submit(%{})
 
       assert html =~ "Correct!"
 
@@ -514,8 +514,8 @@ defmodule MedoruWeb.WordSetLive.TestTest do
 
       html =
         view
-        |> element("button[phx-click='submit_reading_text']")
-        |> render_click()
+        |> element("form#meaning-to-text-form")
+        |> render_submit(%{})
 
       assert html =~ "Incorrect"
 

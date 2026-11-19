@@ -8,6 +8,7 @@ import { updateReachability, findTileById, computeLayout, getMapName } from '../
 import { getMapDefinition } from '../data/maps/index.js'
 import { ENEMY_DEFINITIONS, getEnemyDefinition } from '../data/enemies/index.js'
 import { setupHighDPIWorld } from '../highDpi.js'
+import { runRandom } from '../systems/RunRng.js'
 
 /**
  * MapScene — the rogue-like hub.
@@ -1018,7 +1019,7 @@ export default class MapScene extends Phaser.Scene {
       return
     }
 
-    const roll = Math.random()
+    const roll = runRandom()
     if (roll < 0.8) {
       this.scene.start('EventScene', {
         player: this.player,
@@ -1053,7 +1054,7 @@ export default class MapScene extends Phaser.Scene {
   }
 
   runPlaceholderEvent(tile) {
-    const roll = Math.random()
+    const roll = runRandom()
     let message, color, onComplete
 
     if (roll < 0.33) {

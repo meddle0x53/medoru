@@ -7,6 +7,20 @@ import { setupHighDPIWorld } from '../highDpi.js'
 /**
  * Boot Scene - loads assets and initial data.
  */
+
+// Should the server save replace the local one? Compares server clock against
+// server clock whenever the local save knows when it was last uploaded
+// (serverUpdatedAt); only legacy saves without that marker fall back to the
+// client clock, which can be skewed and wrongly clobber newer local progress.
+export function serverSaveIsNewer(serverTime, localSave) {
+  const localServerTime = localSave?.serverUpdatedAt
+    ? new Date(localSave.serverUpdatedAt).getTime()
+    : 0
+  if (localServerTime > 0) return serverTime > localServerTime
+  const localClientTime = localSave?.localSavedAt || 0
+  return serverTime >= localClientTime
+}
+
 export default class BootScene extends Phaser.Scene {
   constructor() {
     super({ key: 'BootScene' })
@@ -121,17 +135,16 @@ export default class BootScene extends Phaser.Scene {
 
       const serverTime = new Date(server.updated_at).getTime()
       const localRaw = localStorage.getItem(loadoutKey())
-      let localTime = 0
+      let localSave = null
       if (localRaw) {
         try {
-          const local = JSON.parse(localRaw)
-          localTime = local.localSavedAt || local.serverUpdatedAt || 0
+          localSave = JSON.parse(localRaw)
         } catch (_) {
           // ignore malformed local save
         }
       }
 
-      if (serverTime >= localTime) {
+      if (serverSaveIsNewer(serverTime, localSave)) {
         const merged = {
           ...server.save_data,
           serverUpdatedAt: server.updated_at,

@@ -7,6 +7,7 @@ import metaUnlocks from '../data/metaUnlocks.json'
 import { generateMap } from '../systems/MapGenerator.js'
 import { getMapDefinition, MAP_DEFINITIONS } from '../data/maps/index.js'
 import { clearTags, expireStates } from '../systems/CombatStateSystem.js'
+import { seedRunRng, setRunRngCounter, getRunRngCounter, isRunRngSeeded, clearRunRng, runRandom } from '../systems/RunRng.js'
 import { sendRunResult, uploadSaveData } from '../api.js'
 
 export function loadoutKey() {
@@ -28,6 +29,16 @@ export const BATTLE_TIER_COL0 = { common: 70, uncommon: 22, rare: 7, epic: 1 }
 export const BATTLE_TIER_COL10 = { common: 25, uncommon: 38, rare: 28, epic: 9 }
 export const LUCK_SHIFT_MAX = 10
 export const LUCK_SHIFT_REFERENCE = 50
+
+// New run content seed. Daily runs key off the calendar date (UTC) so every
+// attempt that day replays the same content; regular runs are random.
+function newRunSeed() {
+  if (window.gameData?.dailyChallengeMode) {
+    const now = new Date()
+    return (now.getUTCFullYear() * 10000 + (now.getUTCMonth() + 1) * 100 + now.getUTCDate()) >>> 0
+  }
+  return (Math.floor(Math.random() * 0x7ffffffe) + 1) >>> 0
+}
 
 // Kanji tier multipliers (D11): green is the default/absent tier.
 export const KANJI_TIER_MULTIPLIERS = { green: 1, blue: 1.15, purple: 1.3, silver: 1.5 }
@@ -873,6 +884,11 @@ export default class Player extends Character {
         if (!loadout.mapState || typeof loadout.mapState !== 'object') {
           loadout.mapState = null
         }
+        // Resume the run's content-RNG stream (seed + position) mid-run.
+        if (typeof loadout.runSeed === 'number') {
+          seedRunRng(loadout.runSeed)
+          if (typeof loadout.rngState === 'number') setRunRngCounter(loadout.rngState)
+        }
         if (loadout.focusKanji === undefined) {
           loadout.focusKanji = null
         }
@@ -1002,6 +1018,9 @@ export default class Player extends Character {
       this.loadout.weapon = this.weapon
       this.loadout.shield = this.shield
       this.loadout.localSavedAt = Date.now()
+      // Persist the content-RNG stream position so a mid-run reload resumes
+      // the same sequence instead of replaying it from the start.
+      if (isRunRngSeeded()) this.loadout.rngState = getRunRngCounter()
       localStorage.setItem(loadoutKey(), JSON.stringify(this.loadout))
     } catch (e) {
       console.warn('[Player] Failed to save loadout:', e)
@@ -1580,13 +1599,51 @@ export default class Player extends Character {
 
   // ---------- Map / Rogue-like State ----------
 
+  // A run's content seed: same seed replays the same maps, enemies, offers
+  // and drops. Daily runs derive the seed from the date so every attempt on
+  // the same day sees the same content.
+  ensureRunSeed() {
+    if (typeof this.loadout.runSeed !== 'number') {
+      this.loadout.runSeed = newRunSeed()
+    }
+    seedRunRng(this.loadout.runSeed)
+    if (typeof this.loadout.rngState === 'number') {
+      setRunRngCounter(this.loadout.rngState)
+      this.loadout.rngState = undefined
+    }
+  }
+
+  // Replace the run seed (custom/replay seeds from the hero-select screen).
+  setRunSeed(seed) {
+    this.loadout.runSeed = (seed >>> 0) || 1
+    seedRunRng(this.loadout.runSeed)
+    this.saveLoadout()
+  }
+
+  // Generate a map through the run RNG. The pre-generation stream position is
+  // stored on the map (rngAnchor) so restartMap can reproduce the exact same
+  // map by rewinding the stream first.
+  createSeededMap(mapIndex, { reproducing = false } = {}) {
+    this.ensureRunSeed()
+    const ms = this.loadout.mapState
+    const existing = ms.maps[mapIndex]
+    if (reproducing && existing && typeof existing.rngAnchor === 'number') {
+      setRunRngCounter(existing.rngAnchor)
+    }
+    const anchor = getRunRngCounter()
+    const map = generateMap(mapIndex)
+    map.rngAnchor = anchor
+    ms.maps[mapIndex] = map
+    return map
+  }
+
   ensureMapState() {
     if (!this.loadout.mapState) {
       this.loadout.mapState = { currentMapIndex: 0, currentTileId: null, maps: [] }
     }
     const ms = this.loadout.mapState
     if (!ms.maps[ms.currentMapIndex]) {
-      ms.maps[ms.currentMapIndex] = generateMap(ms.currentMapIndex)
+      this.createSeededMap(ms.currentMapIndex)
     }
     // Backfill any new tile image fields added after the map was first
     // generated, so older saves pick them up without a full reset.
@@ -1656,22 +1713,23 @@ export default class Player extends Character {
     const ms = this.loadout.mapState
     if (!ms) return
     ms.currentMapIndex = (ms.currentMapIndex + 1) % MAP_DEFINITIONS.length
-    ms.maps[ms.currentMapIndex] = generateMap(ms.currentMapIndex)
-    ms.currentTileId = ms.maps[ms.currentMapIndex].columns[0][0].id
+    const map = this.createSeededMap(ms.currentMapIndex)
+    ms.currentTileId = map.columns[0][0].id
     this.saveLoadout()
   }
 
   restartMap() {
     const ms = this.loadout.mapState
     if (!ms) return
-    ms.maps[ms.currentMapIndex] = generateMap(ms.currentMapIndex)
-    ms.currentTileId = ms.maps[ms.currentMapIndex].columns[0][0].id
+    const map = this.createSeededMap(ms.currentMapIndex, { reproducing: true })
+    ms.currentTileId = map.columns[0][0].id
     this.saveLoadout()
   }
 
   resetToFreshHero(winner = null) {
     // Persist any words learned during the run before wiping run-scoped state.
     this.persistRunProgress(winner)
+    clearRunRng()
 
     const starterActionIds = [
       'forward_slash', 'setup_defence', 'shield_parry', 'use_item',
@@ -2035,7 +2093,7 @@ export default class Player extends Character {
 
     let total = 0
     for (const tier of ROLL_TIERS) total += weights[tier]
-    let roll = Math.random() * total
+    let roll = runRandom() * total
     for (const tier of ROLL_TIERS) {
       roll -= weights[tier]
       if (roll < 0) return tier
@@ -2045,7 +2103,7 @@ export default class Player extends Character {
 
   rollNormalBattleEssence() {
     this.loadout.lifetimeNormalEnemiesDefeated = (this.loadout.lifetimeNormalEnemiesDefeated || 0) + 1
-    const roll = Math.random()
+    const roll = runRandom()
     let gained = 0
     if (roll < 0.20) {
       gained = 0
@@ -2060,7 +2118,7 @@ export default class Player extends Character {
 
   rollMiniBossEssence() {
     this.loadout.lifetimeMiniBossesDefeated = (this.loadout.lifetimeMiniBossesDefeated || 0) + 1
-    const roll = Math.random()
+    const roll = runRandom()
     let gained = 1
     if (roll < 0.20) {
       gained = 8
@@ -2075,7 +2133,7 @@ export default class Player extends Character {
   rollMapBossEssence(level) {
     let gained = 0
     if (level === 1) {
-      const roll = Math.random()
+      const roll = runRandom()
       if (roll < 0.30) {
         gained = 6
       } else if (roll < 0.80) {

@@ -152,8 +152,8 @@ defmodule MedoruWeb.LessonTestLive.ShowTest do
       |> render_change(%{meaning_answer: word.text})
 
       view
-      |> element("button", "Submit Answer")
-      |> render_click()
+      |> element("form#meaning-to-text-form")
+      |> render_submit(%{})
 
       assert render(view) =~ "Correct!"
 
@@ -214,8 +214,8 @@ defmodule MedoruWeb.LessonTestLive.ShowTest do
       |> render_change(%{meaning_answer: "ほん"})
 
       view
-      |> element("button", "Submit Answer")
-      |> render_click()
+      |> element("form#meaning-to-text-form")
+      |> render_submit(%{})
 
       html = render(view)
       assert html =~ "Incorrect"

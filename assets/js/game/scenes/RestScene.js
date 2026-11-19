@@ -203,7 +203,10 @@ export default class RestScene extends Phaser.Scene {
       return
     }
     // Buying only stores the roll (D12/Alt 2); it is triggered later from
-    // the Prepare/Loadout roll chips.
+    // the Prepare/Loadout roll chips. Sync immediately — rolls are meta
+    // progression and must survive a reload even before the next battle-end
+    // upload.
+    this.player.uploadSave?.()
     this.showToast(`${tier[0].toUpperCase()}${tier.slice(1)} Roll acquired! Trigger it from Prepare whenever you want your cards.`)
     this.goldText.setText(`Gold: ${this.player.loadout.gold || 0}`)
     const btn = (this.rollBtns || []).find(b => b.tier === tier)

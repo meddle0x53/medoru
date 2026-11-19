@@ -1484,7 +1484,7 @@ export default class BattleScene extends Phaser.Scene {
         const typeLabel = action.type.toUpperCase()
         const equipLabel = action.requiredEquipment || '—'
         row.meta.setText(`${typeLabel} · ${equipLabel}`)
-        row.stamina.setText(`${action.staminaCost} STA`)
+        row.stamina.setText(`${this.player.getEffectiveAbility(action).staminaCost} STA`)
 
         const colors = getAbilityRarityColor(action.rarity)
         const isSelected = false // active rows can't be selected first
@@ -1529,7 +1529,7 @@ export default class BattleScene extends Phaser.Scene {
         const typeLabel = action.type.toUpperCase()
         const equipLabel = action.requiredEquipment || '—'
         row.meta.setText(`${typeLabel} · ${equipLabel}`)
-        row.stamina.setText(`${action.staminaCost} STA`)
+        row.stamina.setText(`${this.player.getEffectiveAbility(action).staminaCost} STA`)
 
         const isSelected = this.switchDialogSelectedInactive === action.id
         row.bg.setStrokeStyle(2, isSelected ? 0xf1c40f : 0x7f8c8d)
@@ -2273,7 +2273,7 @@ export default class BattleScene extends Phaser.Scene {
   getSkillButtonLabel(action) {
     const infusion = this.player.getAbilityInfusion(action.id)
     const badge = infusion ? (INFUSION_ICONS[infusion.value] || '✦') : ''
-    return `${badge}${badge ? ' ' : ''}${action.name} (${action.staminaCost})`
+    return `${badge}${badge ? ' ' : ''}${action.name} (${this.player.getEffectiveAbility(action).staminaCost})`
   }
 
   updateSkillButtonLabels() {

@@ -21,6 +21,7 @@
 import { UPGRADES } from './UpgradeEngine.js'
 import { ALL_ACTIONS, getAvailableActions } from '../data/actions.js'
 import { getSocketCharmById } from '../data/socketCharms.js'
+import { runRandom } from './RunRng.js'
 
 // Normal rarity table (percent-scale relative weights).
 export const RARITY_WEIGHTS = { common: 55, uncommon: 30, rare: 12, epic: 3 }
@@ -121,12 +122,27 @@ export function isValidFor(player, card) {
   if (abilityId && card.type !== 'unlock_ability') {
     if (!abilityAvailable(player, abilityId)) return false
   }
+  // Unlock cards are pointless once the ability is already known (e.g. Quick
+  // Stab socketed via the Sharp Charm makes Viper's Thrust a no-op).
+  if (card.type === 'unlock_ability' && abilityId) {
+    if ((player.loadout?.knownActionIds || []).includes(abilityId)) return false
+  }
   // Mirror the engine's silver-cap rejection for kanji tier cards: when the
   // ability's whole pool is silver, the card can no longer apply.
   if (card.type === 'kanji_tier_up') {
     const ability = ALL_ACTIONS.find(a => a.id === card.effect?.abilityId)
     const tiers = player.loadout?.kanjiTiers?.[card.effect?.abilityId] || {}
     if (!(ability?.kanjiPool || []).some(char => (tiers[char] || 'green') !== 'silver')) return false
+  }
+  // Cost-reduction cards are useless once the ability is already at the
+  // engine's minimum cost of 1 (e.g. a second stack of Fortified Stance).
+  if (card.type === 'ability_modifier' && typeof card.effect?.staminaCostDelta === 'number') {
+    const ability = ALL_ACTIONS.find(a => a.id === card.effect?.abilityId)
+    if (ability) {
+      const current = player.getEffectiveAbility(ability).staminaCost
+      const next = Math.max(1, Math.round(current + card.effect.staminaCostDelta))
+      if (next === current) return false
+    }
   }
   return true
 }
@@ -168,7 +184,7 @@ export function computeWeight(player, card) {
 function rollRarity(availableRarities, weights) {
   let total = 0
   for (const rarity of availableRarities) total += weights[rarity] || 0
-  let roll = Math.random() * total
+  let roll = runRandom() * total
   for (const rarity of availableRarities) {
     roll -= weights[rarity] || 0
     if (roll < 0) return rarity
@@ -196,7 +212,7 @@ function pickCard(player, band, excludeIds) {
     total += weight
     return { card, weight }
   })
-  let roll = Math.random() * total
+  let roll = runRandom() * total
   for (const entry of weighted) {
     roll -= entry.weight
     if (roll < 0) return entry

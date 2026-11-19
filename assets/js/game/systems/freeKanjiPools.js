@@ -1,5 +1,6 @@
 import { getWindowGameData, fetchKanjiChallengeData } from '../api.js'
 import { ALL_ACTIONS } from '../data/actions.js'
+import { runRandom } from './RunRng.js'
 
 /**
  * Free kanji mode.
@@ -49,7 +50,7 @@ function sampleChars(source, n, exclude = []) {
   const candidates = source.filter(k => !excluded.has(k.character))
   const picked = []
   while (picked.length < n && candidates.length > 0) {
-    const idx = Math.floor(Math.random() * candidates.length)
+    const idx = Math.floor(runRandom() * candidates.length)
     picked.push(candidates.splice(idx, 1)[0].character)
   }
   return picked

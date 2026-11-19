@@ -4,6 +4,7 @@ import { ITEMS } from '../data/items.js'
 import { CHARM_TYPES, CHARMS } from '../data/charms.js'
 import { ALL_SOCKET_CHARMS } from '../data/socketCharms.js'
 import { getRewardPool, pickRewardAbilities } from '../data/abilityRewards.js'
+import { runRandom } from '../systems/RunRng.js'
 
 const EVENT_TYPES = {
   lost_memories: { name: 'Lost Memories', color: 0x9b59b6 },
@@ -12,7 +13,7 @@ const EVENT_TYPES = {
 function shuffle(array) {
   const arr = array.slice()
   for (let i = arr.length - 1; i > 0; i--) {
-    const j = Math.floor(Math.random() * (i + 1))
+    const j = Math.floor(runRandom() * (i + 1))
     ;[arr[i], arr[j]] = [arr[j], arr[i]]
   }
   return arr
@@ -60,7 +61,7 @@ export default class EventScene extends Phaser.Scene {
   }
 
   pickWords() {
-    const count = 1 + Math.floor(Math.random() * 4)
+    const count = 1 + Math.floor(runRandom() * 4)
     return this.player.getCandidateEventWords(count).slice(0, count)
   }
 
@@ -214,7 +215,7 @@ export default class EventScene extends Phaser.Scene {
   }
 
   grantReward() {
-    const roll = Math.random()
+    const roll = runRandom()
     if (roll < 0.5) {
       this.player.loadout.gold = (this.player.loadout.gold || 0) + 50
       this.player.saveLoadout()
@@ -222,13 +223,13 @@ export default class EventScene extends Phaser.Scene {
     }
     if (roll < 0.7) {
       const pool = CHARMS.filter(c => c.type === CHARM_TYPES.HERO)
-      const charm = pool[Math.floor(Math.random() * pool.length)]
+      const charm = pool[Math.floor(runRandom() * pool.length)]
       if (charm) this.player.addCharm(charm.id)
       return charm ? `Hero charm: ${charm.name}` : 'Hero charm'
     }
     if (roll < 0.8) {
       const pool = ALL_SOCKET_CHARMS.filter(c => c.equipmentType === 'primary_weapon')
-      const charm = pool[Math.floor(Math.random() * pool.length)]
+      const charm = pool[Math.floor(runRandom() * pool.length)]
       if (charm) {
         if (!this.player.loadout.ownedSocketCharmIds) this.player.loadout.ownedSocketCharmIds = []
         if (!this.player.loadout.ownedSocketCharmIds.includes(charm.id)) {
@@ -249,8 +250,8 @@ export default class EventScene extends Phaser.Scene {
       this.player.saveLoadout()
       return 'Ability slot full — +25 Gold'
     }
-    const item1 = ITEMS[Math.floor(Math.random() * ITEMS.length)]
-    const item2 = ITEMS[Math.floor(Math.random() * ITEMS.length)]
+    const item1 = ITEMS[Math.floor(runRandom() * ITEMS.length)]
+    const item2 = ITEMS[Math.floor(runRandom() * ITEMS.length)]
     this.player.addItem(item1.id, 1)
     this.player.addItem(item2.id, 1)
     return `Items: ${item1.name} + ${item2.name}`

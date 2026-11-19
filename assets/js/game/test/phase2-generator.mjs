@@ -149,5 +149,33 @@ console.log('pool draining & exhaustion')
   check('excluded conversions never offered', offeredHeavy === 0)
 }
 
+console.log('cost-reduction floor')
+{
+  const p = freshPlayer()
+  const card = UPGRADES_BY_ID.fortified_stance
+  check('first discount stack valid', isValidFor(p, card))
+  check('first stack applies', apply(p, 'fortified_stance').ok)
+  const sd = p.getEffectiveAbility({ id: 'setup_defence', staminaCost: 2 })
+  check('cost dropped 2 -> 1', sd.staminaCost === 1, `${sd.staminaCost}`)
+  check('second stack no longer offered', !isValidFor(p, card))
+  const res = apply(p, 'fortified_stance')
+  check('second stack rejected by engine', !res.ok, JSON.stringify(res))
+  check('cost still 1 after rejection', p.getEffectiveAbility({ id: 'setup_defence', staminaCost: 2 }).staminaCost === 1)
+}
+
+console.log('unlock card vs already-known ability')
+{
+  const p = freshPlayer()
+  const viper = UPGRADES_BY_ID.quick_stab_unlock
+  check('viper offered when quick_stab unknown', isValidFor(p, viper))
+  check('viper applies and teaches quick_stab', apply(p, 'quick_stab_unlock').ok &&
+    p.loadout.knownActionIds.includes('quick_stab'))
+  const p2 = freshPlayer()
+  p2.learnAbility('quick_stab')
+  check('viper not offered when quick_stab known (sharp charm)', !isValidFor(p2, viper))
+  const res = apply(p2, 'quick_stab_unlock')
+  check('viper rejected by engine when known', !res.ok, JSON.stringify(res))
+}
+
 console.log(`\n${passed} passed, ${failed} failed`)
 process.exit(failed > 0 ? 1 : 0)

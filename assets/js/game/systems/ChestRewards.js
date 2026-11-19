@@ -1,6 +1,7 @@
 import { ITEMS } from '../data/items.js'
 import { ALL_ACTIONS } from '../data/actions.js'
 import { CHARMS, CHARM_TYPES } from '../data/charms.js'
+import { runRandom } from './RunRng.js'
 
 const RARITY_WEIGHTS = {
   common: 0.70,
@@ -36,7 +37,7 @@ export function openChest(player) {
   }
 
   // 3. Ability or weapon charm.
-  if (Math.random() < scaleChance(ABILITY_CHARM_CHANCE)) {
+  if (runRandom() < scaleChance(ABILITY_CHARM_CHANCE)) {
     grantAbilityOrCharmReward(player, rewards, mult)
   }
 
@@ -46,7 +47,7 @@ export function openChest(player) {
 export function getUpgradeOptions(player) {
   const mult = player.getNgPlusMultiplier()
   const scaleChance = (c) => Math.min(1, c * mult)
-  if (Math.random() >= scaleChance(UPGRADE_CHANCE)) return []
+  if (runRandom() >= scaleChance(UPGRADE_CHANCE)) return []
 
   const options = []
   if (player.weapon && player.weapon.level < (player.weapon.maxLevel || 10)) {
@@ -83,7 +84,7 @@ export function applyUpgrade(player, option) {
 
 function grantAbilityOrCharmReward(player, rewards, mult = 1) {
   const rarity = rollRarity(mult)
-  const giveAbility = Math.random() < (mult === 1 ? 0.5 : Math.min(1, 0.5 * mult))
+  const giveAbility = runRandom() < (mult === 1 ? 0.5 : Math.min(1, 0.5 * mult))
 
   if (giveAbility) {
     const ability = pickUnknownAbility(player, rarity)
@@ -145,11 +146,11 @@ function pickRandomWeaponCharm(rarity) {
 
 function rollGold() {
   // 20-80 in steps of 10 => 2-8 * 10
-  return (Math.floor(Math.random() * 7) + 2) * 10
+  return (Math.floor(runRandom() * 7) + 2) * 10
 }
 
 function rollItemCount() {
-  return Math.floor(Math.random() * 3) + 1
+  return Math.floor(runRandom() * 3) + 1
 }
 
 function rollRarity(mult = 1) {
@@ -166,7 +167,7 @@ function rollRarity(mult = 1) {
       }
     }
   }
-  const roll = Math.random()
+  const roll = runRandom()
   let cumulative = 0
   for (const [rarity, weight] of Object.entries(weights)) {
     cumulative += weight
@@ -177,7 +178,7 @@ function rollRarity(mult = 1) {
 
 function pickRandom(array) {
   if (!array || array.length === 0) return null
-  return array[Math.floor(Math.random() * array.length)]
+  return array[Math.floor(runRandom() * array.length)]
 }
 
 function mapAbilityRarity(rarity) {

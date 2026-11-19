@@ -28,12 +28,18 @@ function stripLeadingTo(s) {
 export function evaluateMeaningAnswer(word, input) {
   const meaningStr = String(word?.meaning || '')
   const rawInput = String(input || '')
-  if (!meaningStr || !rawInput.trim()) return false
+  if ((!meaningStr && !word?.meaning_en) || !rawInput.trim()) return false
 
-  const accepted = meaningStr
-    .split(/[\/;,]/)
-    .map((part) => stripLeadingTo(normalizeMeaning(part)))
+  // Accept both the localized meaning and the raw English meaning so either
+  // language works regardless of the site's current locale.
+  const accepted = [meaningStr, word?.meaning_en]
     .filter(Boolean)
+    .flatMap((str) =>
+      str
+        .split(/[\/;,]/)
+        .map((part) => stripLeadingTo(normalizeMeaning(part)))
+        .filter(Boolean)
+    )
 
   const normalized = stripLeadingTo(normalizeMeaning(rawInput))
   if (!normalized) return false

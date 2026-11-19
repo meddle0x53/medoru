@@ -58,7 +58,7 @@ export default class SettingsOverlay {
       cx,
       cy,
       380,
-      420,
+      490,
       0x1a1a2e,
     ).setStrokeStyle(2, 0x3498db).setOrigin(0.5)
     this.container.add(panel)
@@ -91,17 +91,82 @@ export default class SettingsOverlay {
     )
     this.container.add(this.fsButton)
 
+    this.createSeedSection(cx, cy)
+
     this.createKanjiSection(cx, cy)
 
     const closeBtn = this.createPanelButton(
       cx,
-      cy + 160,
+      cy + 195,
       'Close',
       0x27ae60,
       0x2ecc71,
       () => this.close(),
     )
     this.container.add(closeBtn)
+  }
+
+  // ---------- Run seed ----------
+
+  createSeedSection(cx, cy) {
+    const seed = this.player.loadout?.runSeed
+    const isDaily = Boolean(window.gameData?.dailyChallengeMode)
+
+    this.container.add(
+      this.scene.add.text(cx, cy - 35, 'Run Seed', {
+        ...FONTS.default,
+        fontSize: '13px',
+        color: '#bdc3c7',
+      }).setOrigin(0.5),
+    )
+
+    const seedText = typeof seed === 'number' ? String(seed) : 'random'
+    this.container.add(
+      this.scene.add.text(cx - 110, cy - 5, `Seed: ${seedText}`, {
+        ...FONTS.default,
+        fontSize: '14px',
+        color: '#f1c40f',
+      }).setOrigin(0, 0.5),
+    )
+
+    if (typeof seed === 'number' && !isDaily) {
+      const copyBtn = this.createSmallButton(cx + 70, cy - 5, 90, 30, 'Copy', () => this.copySeed(seed))
+      this.container.add(copyBtn)
+    } else if (isDaily) {
+      this.container.add(
+        this.scene.add.text(cx + 70, cy - 5, 'daily (fixed)', {
+          ...FONTS.default,
+          fontSize: '11px',
+          color: '#7f8c8d',
+        }).setOrigin(0, 0.5),
+      )
+    }
+  }
+
+  createSmallButton(x, y, w, h, label, onClick) {
+    const bg = this.scene.add.rectangle(x, y, w, h, 0x2c3e50)
+      .setInteractive({ useHandCursor: true })
+      .setOrigin(0.5)
+    const text = this.scene.add.text(x, y, label, {
+      ...FONTS.default,
+      fontSize: '13px',
+      color: '#ffffff',
+    }).setOrigin(0.5)
+
+    bg.on('pointerover', () => bg.setFillStyle(0x34495e))
+    bg.on('pointerout', () => bg.setFillStyle(0x2c3e50))
+    bg.on('pointerdown', onClick)
+
+    return this.scene.add.container(0, 0, [bg, text])
+  }
+
+  async copySeed(seed) {
+    try {
+      await navigator.clipboard.writeText(String(seed))
+      this.showToast('Seed copied to clipboard')
+    } catch {
+      this.showToast(`Seed: ${seed}`)
+    }
   }
 
   // ---------- Kanji challenge mode ----------
@@ -122,15 +187,15 @@ export default class SettingsOverlay {
     )
 
     this.kanjiSection.add(
-      this.scene.add.text(cx, cy - 33, 'Kanji Challenges', {
+      this.scene.add.text(cx, cy + 35, 'Kanji Challenges', {
         ...FONTS.default,
         fontSize: '13px',
         color: '#bdc3c7',
       }).setOrigin(0.5),
     )
 
-    const defaultBtn = this.createToggleButton(cx - 70, cy - 5, 130, 32, 'Default', mode === 'default')
-    const freeBtn = this.createToggleButton(cx + 70, cy - 5, 130, 32, 'Free Kanji', mode === 'free')
+    const defaultBtn = this.createToggleButton(cx - 70, cy + 65, 130, 32, 'Default', mode === 'default')
+    const freeBtn = this.createToggleButton(cx + 70, cy + 65, 130, 32, 'Free Kanji', mode === 'free')
     this.kanjiSection.add([defaultBtn.container, freeBtn.container])
 
     defaultBtn.bg.on('pointerdown', () => this.setKanjiMode('default'))
@@ -139,7 +204,7 @@ export default class SettingsOverlay {
     if (mode !== 'free') return
 
     this.kanjiSection.add(
-      this.scene.add.text(cx, cy + 38, 'Free mode JLPT levels', {
+      this.scene.add.text(cx, cy + 106, 'Free mode JLPT levels', {
         ...FONTS.default,
         fontSize: '12px',
         color: '#bdc3c7',
@@ -151,14 +216,14 @@ export default class SettingsOverlay {
     const totalW = JLPT_LEVELS.length * chipW + (JLPT_LEVELS.length - 1) * chipGap
     let chipX = cx - totalW / 2 + chipW / 2
     for (const level of JLPT_LEVELS) {
-      const chip = this.createToggleButton(chipX, cy + 68, chipW, 30, `N${level}`, selectedLevels.has(level))
+      const chip = this.createToggleButton(chipX, cy + 136, chipW, 30, `N${level}`, selectedLevels.has(level))
       this.kanjiSection.add(chip.container)
       chip.bg.on('pointerdown', () => this.toggleLevel(level, selectedLevels))
       chipX += chipW + chipGap
     }
 
     this.kanjiSection.add(
-      this.scene.add.text(cx, cy + 100, 'Free pools are rolled when a new run starts.', {
+      this.scene.add.text(cx, cy + 168, 'Free pools are rolled when a new run starts.', {
         ...FONTS.default,
         fontSize: '10px',
         color: '#7f8c8d',
@@ -236,7 +301,7 @@ export default class SettingsOverlay {
       this.toast = null
     }
 
-    this.toast = this.scene.add.text(GAME_CONFIG.width / 2, GAME_CONFIG.height / 2 + 190, message, {
+    this.toast = this.scene.add.text(GAME_CONFIG.width / 2, GAME_CONFIG.height / 2 + 265, message, {
       ...FONTS.default,
       fontSize: '14px',
       color: '#ecf0f1',

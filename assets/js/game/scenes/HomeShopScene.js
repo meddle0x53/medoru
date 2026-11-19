@@ -306,6 +306,9 @@ export default class HomeShopScene extends Phaser.Scene {
     if (item.tier) {
       const result = this.player.buyRoll(item.tier, 'scales')
       if (!result.ok) return
+      // Rolls are meta progression — sync right away so a reload before the
+      // next battle-end upload can't lose the purchase.
+      this.player.uploadSave?.()
       const label = `${item.name} acquired! Tap it in Prepare (or Loadout) any time to trigger your card screen.`
       this.scene.restart({ player: this.player, tile: this.tile, mapIndex: this.mapIndex, notice: label })
       return

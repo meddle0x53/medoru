@@ -6,6 +6,7 @@ import { ALL_SOCKET_CHARMS } from '../data/socketCharms.js'
 import { ALL_ACTIONS, getAbilityRarityColor } from '../data/actions.js'
 import { ITEMS } from '../data/items.js'
 import AbilityTooltip from '../ui/AbilityTooltip.js'
+import { runRandom } from '../systems/RunRng.js'
 
 const FORGET_COST = 40
 
@@ -567,20 +568,20 @@ function lighten(color) {
 }
 
 function randomInt(min, max) {
-  return Math.floor(Math.random() * (max - min + 1)) + min
+  return Math.floor(runRandom() * (max - min + 1)) + min
 }
 
 function shuffle(array) {
   const arr = [...array]
   for (let i = arr.length - 1; i > 0; i--) {
-    const j = Math.floor(Math.random() * (i + 1))
+    const j = Math.floor(runRandom() * (i + 1))
     ;[arr[i], arr[j]] = [arr[j], arr[i]]
   }
   return arr
 }
 
 function pickRarity() {
-  const roll = Math.random()
+  const roll = runRandom()
   let cumulative = 0
   for (const entry of RARITY_WEIGHTS) {
     cumulative += entry.weight

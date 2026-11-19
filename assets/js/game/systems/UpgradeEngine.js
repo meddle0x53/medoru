@@ -25,6 +25,7 @@
 
 import upgradesData from '../data/upgrades.json'
 import { ALL_ACTIONS } from '../data/actions.js'
+import { runRandom } from './RunRng.js'
 
 export const UPGRADES = upgradesData.upgrades || []
 
@@ -98,13 +99,27 @@ export function apply(player, upgradeId) {
       break
     }
     case 'unlock_ability': {
+      if ((player.loadout?.knownActionIds || []).includes(effect.abilityId)) {
+        return { ok: false, reason: 'Ability is already known.' }
+      }
       const learned = player.learnAbility(effect.abilityId)
       if (!learned.ok) return learned
       break
     }
     case 'ability_modifier': {
       // Nothing to precompute: getEffectiveAbility() reads the modifier
-      // from loadout.runUpgrades at use time.
+      // from loadout.runUpgrades at use time. Reject cost reductions that
+      // would leave the cost unchanged (already at the min of 1).
+      if (typeof effect.staminaCostDelta === 'number') {
+        const ability = ALL_ACTIONS.find(a => a.id === effect.abilityId)
+        if (ability) {
+          const current = player.getEffectiveAbility(ability).staminaCost
+          const next = Math.max(1, Math.round(current + effect.staminaCostDelta))
+          if (next === current) {
+            return { ok: false, reason: `${ability.name} is already at the minimum cost.` }
+          }
+        }
+      }
       break
     }
     case 'knowledge': {
@@ -122,7 +137,7 @@ export function apply(player, upgradeId) {
       if (candidates.length === 0) {
         return { ok: false, reason: 'All pool kanji are already at silver tier.' }
       }
-      const char = candidates[Math.floor(Math.random() * candidates.length)]
+      const char = candidates[Math.floor(runRandom() * candidates.length)]
       const current = abilityTiers[char] || 'green'
       const next = KANJI_TIERS[KANJI_TIERS.indexOf(current) + 1]
       if (!next) return { ok: false, reason: 'Kanji tier is already at the cap.' }

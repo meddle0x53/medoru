@@ -333,8 +333,8 @@ defmodule MedoruWeb.DailyTestLiveTest do
 
       result =
         view
-        |> element("button", "Submit Answer")
-        |> render_click()
+        |> element("form#meaning-to-text-form")
+        |> render_submit(%{})
 
       # Correct answer on the final step completes the test and navigates away
       assert {:error, {:live_redirect, %{to: "/daily-test/complete"}}} = result
@@ -406,8 +406,8 @@ defmodule MedoruWeb.DailyTestLiveTest do
 
       html =
         view
-        |> element("button", "Submit Answer")
-        |> render_click()
+        |> element("form#meaning-to-text-form")
+        |> render_submit(%{})
 
       assert html =~ "Not quite"
 

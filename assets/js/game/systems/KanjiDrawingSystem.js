@@ -280,14 +280,16 @@ export default class KanjiDrawingSystem {
     this._onPointerDown = this._onPointerDown.bind(this)
     this._onPointerMove = this._onPointerMove.bind(this)
     this._onPointerUp = this._onPointerUp.bind(this)
+    this._onTouchStart = (e) => { e.preventDefault() }
+    this._onTouchMove = (e) => { e.preventDefault() }
 
     this.canvas.addEventListener('pointerdown', this._onPointerDown)
     this.canvas.addEventListener('pointermove', this._onPointerMove)
     this.canvas.addEventListener('pointerup', this._onPointerUp)
     this.canvas.addEventListener('pointerleave', this._onPointerUp)
     // Touch fallback for mobile browsers
-    this.canvas.addEventListener('touchstart', (e) => { e.preventDefault(); }, { passive: false })
-    this.canvas.addEventListener('touchmove', (e) => { e.preventDefault(); }, { passive: false })
+    this.canvas.addEventListener('touchstart', this._onTouchStart, { passive: false })
+    this.canvas.addEventListener('touchmove', this._onTouchMove, { passive: false })
   }
 
   _unbindEvents() {
@@ -295,6 +297,8 @@ export default class KanjiDrawingSystem {
     this.canvas.removeEventListener('pointermove', this._onPointerMove)
     this.canvas.removeEventListener('pointerup', this._onPointerUp)
     this.canvas.removeEventListener('pointerleave', this._onPointerUp)
+    this.canvas.removeEventListener('touchstart', this._onTouchStart)
+    this.canvas.removeEventListener('touchmove', this._onTouchMove)
   }
 
   _getPoint(e) {

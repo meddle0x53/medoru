@@ -32,15 +32,20 @@ console.log('pool integrity')
   console.log('  by rarity:', JSON.stringify(byRarity))
   check('pool size ~45+', UPGRADES.length >= 45, `${UPGRADES.length}`)
   check('rarity spread sane (epics 2-4)', byRarity.epic >= 2 && byRarity.epic <= 4, `${byRarity.epic}`)
-  check('all 7 ability pools present',
-    ['forward_slash', 'quick_stab', 'setup_defence', 'flame_arc', 'gale_strike', 'guard_break', 'seismic_slam']
-      .every(id => UPGRADES.some(c => c.effect?.abilityId === id)))
-  check('kanji attunement per ability',
-    ['forward_slash', 'quick_stab', 'setup_defence', 'flame_arc', 'gale_strike', 'guard_break', 'seismic_slam']
-      .every(id => UPGRADES.some(c => c.type === 'kanji_tier_up' && c.effect?.abilityId === id)))
+  check('every ability has an upgrade card',
+    ALL_ACTIONS.filter(a => a.id !== 'use_item')
+      .every(a => UPGRADES.some(c => c.effect?.abilityId === a.id)),
+    ALL_ACTIONS.filter(a => a.id !== 'use_item' &&
+      !UPGRADES.some(c => c.effect?.abilityId === a.id)).map(a => a.id).join(','))
+  check('kanji attunement per ability with a pool',
+    ALL_ACTIONS.filter(a => (a.kanjiPool || []).length > 0)
+      .every(a => UPGRADES.some(c => c.type === 'kanji_tier_up' && c.effect?.abilityId === a.id)),
+    ALL_ACTIONS.filter(a => (a.kanjiPool || []).length > 0 &&
+      !UPGRADES.some(c => c.type === 'kanji_tier_up' && c.effect?.abilityId === a.id)).map(a => a.id).join(','))
 
   const p = freshPlayer()
   let applied = 0
+  const successes = {}, floored = new Set()
   const counted = new Set()
   let expectedTotal = 0
   for (const c of UPGRADES) {
@@ -53,11 +58,17 @@ console.log('pool integrity')
     let any = false
     for (const card of UPGRADES) {
       const r = apply(p, card.id)
-      if (r.ok) { any = true; applied++ }
+      if (r.ok) { any = true; applied++; successes[card.id] = (successes[card.id] || 0) + 1 }
+      else if (String(r.reason || '').includes('minimum cost')) floored.add(card.id)
     }
     if (!any) break
   }
-  check('whole pool drains without deadlock', applied === expectedTotal, `applied ${applied}/${expectedTotal}`)
+  let missingFloored = 0
+  for (const id of floored) {
+    const card = UPGRADES.find(c => c.id === id)
+    missingFloored += (card.maxStacks || 1) - (successes[id] || 0)
+  }
+  check('whole pool drains without deadlock', applied + missingFloored === expectedTotal, `applied ${applied} + flooredStacks ${missingFloored} != ${expectedTotal}`)
   check('pool fully exhausted', UPGRADES.every(c => !isValidFor(p, c)))
   check('exhausted screens are empty', generateChoices(p, 'common').length === 0)
 }

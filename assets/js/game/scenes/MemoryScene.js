@@ -6,6 +6,7 @@ import { getRewardPool, pickRewardAbilities } from '../data/abilityRewards.js'
 import { ALL_ACTIONS } from '../data/actions.js'
 import { filterChallengeWords } from '../systems/EnemyChallengePicker.js'
 import { setupHighDPIWorld } from '../highDpi.js'
+import { runRandom } from '../systems/RunRng.js'
 
 const GRID_COLS = 5
 const GRID_ROWS = 4
@@ -34,13 +35,13 @@ const RARITY_WEIGHTS = {
 }
 
 function randInt(min, max) {
-  return Math.floor(Math.random() * (max - min + 1)) + min
+  return Math.floor(runRandom() * (max - min + 1)) + min
 }
 
 function shuffle(array) {
   const arr = [...array]
   for (let i = arr.length - 1; i > 0; i--) {
-    const j = Math.floor(Math.random() * (i + 1))
+    const j = Math.floor(runRandom() * (i + 1))
     ;[arr[i], arr[j]] = [arr[j], arr[i]]
   }
   return arr
@@ -50,8 +51,8 @@ function weightedPick(array, weightFn = (item) => RARITY_WEIGHTS[item.rarity] ||
   if (!array || array.length === 0) return null
   const weights = array.map(weightFn)
   const total = weights.reduce((a, b) => a + b, 0)
-  if (total <= 0) return array[Math.floor(Math.random() * array.length)]
-  let roll = Math.random() * total
+  if (total <= 0) return array[Math.floor(runRandom() * array.length)]
+  let roll = runRandom() * total
   for (let i = 0; i < array.length; i++) {
     roll -= weights[i]
     if (roll <= 0) return array[i]
@@ -362,7 +363,7 @@ export default class MemoryScene extends Phaser.Scene {
         break
       }
       case 'adjective': {
-        const type = Math.random() < 0.2 ? 'hero' : 'weapon'
+        const type = runRandom() < 0.2 ? 'hero' : 'weapon'
         const pool = getCharmsByType(type)
         const charm = weightedPick(pool)
         if (charm) {

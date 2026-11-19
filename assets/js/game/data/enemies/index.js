@@ -15,6 +15,7 @@ import bakeNeko from './bake_neko.json'
 import danzaburoDanuki from './danzaburo_danuki.json'
 import tanukiClone from './tanuki_clone.json'
 import raijuSekigan from './raiju_sekigan.json'
+import { runRandom } from '../../systems/RunRng.js'
 
 export const ENEMY_DEFINITIONS = [
   bakeNeko,
@@ -45,7 +46,7 @@ function pickWeightedEnemy(pool, foughtEnemyIds, { excludeFought = false } = {})
     weights = pool.map(def => (fought(def.id) ? 0.5 : 1))
   }
   const total = weights.reduce((a, b) => a + b, 0)
-  let roll = Math.random() * total
+  let roll = runRandom() * total
   for (let i = 0; i < pool.length; i++) {
     roll -= weights[i]
     if (roll <= 0) return pool[i]
@@ -118,5 +119,5 @@ export function getEnemyTextureKeys(definition) {
 export function rollEnemyDrops(enemy, playerClass = 'warrior', ngPlusMultiplier = 1) {
   const table = (enemy?.definition?.drops && enemy.definition.drops[playerClass]) || []
   const scaleChance = (c) => Math.min(1, c * ngPlusMultiplier)
-  return table.filter(drop => Math.random() < scaleChance(drop.chance))
+  return table.filter(drop => runRandom() < scaleChance(drop.chance))
 }

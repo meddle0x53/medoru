@@ -1052,6 +1052,766 @@
       "effect": {
         "abilityId": "seismic_slam"
       }
+    },
+    {
+      "id": "heavy_blows",
+      "name": "Heavy Blows",
+      "nameJa": "重撃",
+      "description": "Heavy Slash deals +10% damage.",
+      "rarity": "common",
+      "family": "ability",
+      "tags": [
+        "ability",
+        "heavy_slash",
+        "slash"
+      ],
+      "type": "ability_modifier",
+      "maxStacks": 2,
+      "effect": {
+        "abilityId": "heavy_slash",
+        "damageMultiplier": 0.1
+      }
+    },
+    {
+      "id": "staggering_heft",
+      "name": "Staggering Heft",
+      "nameJa": "打撲の重み",
+      "description": "Heavy Slash applies Blunt for 2 turns on hit.",
+      "rarity": "uncommon",
+      "family": "ability",
+      "tags": [
+        "ability",
+        "heavy_slash",
+        "heavy"
+      ],
+      "type": "ability_modifier",
+      "maxStacks": 1,
+      "effect": {
+        "abilityId": "heavy_slash",
+        "onHitEffects": [
+          {
+            "effectId": "blunt",
+            "duration": 2
+          }
+        ]
+      }
+    },
+    {
+      "id": "colossal_strike",
+      "name": "Colossal Strike",
+      "nameJa": "巨撃",
+      "description": "Heavy Slash strikes twice (second hit at 60% damage).",
+      "rarity": "rare",
+      "family": "ability",
+      "tags": [
+        "ability",
+        "heavy_slash",
+        "heavy"
+      ],
+      "type": "ability_modifier",
+      "maxStacks": 1,
+      "effect": {
+        "abilityId": "heavy_slash",
+        "doubleHit": true
+      }
+    },
+    {
+      "id": "balanced_hilt",
+      "name": "Balanced Hilt",
+      "nameJa": "均衡の柄",
+      "description": "Two-Hand Heavy costs 1 less Energy (min 1).",
+      "rarity": "common",
+      "family": "ability",
+      "tags": [
+        "ability",
+        "two_hand_heavy",
+        "heavy"
+      ],
+      "type": "ability_modifier",
+      "maxStacks": 1,
+      "effect": {
+        "abilityId": "two_hand_heavy",
+        "staminaCostDelta": -1
+      }
+    },
+    {
+      "id": "titans_grip",
+      "name": "Titan's Grip",
+      "nameJa": "巨神の握り",
+      "description": "Two-Hand Heavy deals +15% damage.",
+      "rarity": "uncommon",
+      "family": "ability",
+      "tags": [
+        "ability",
+        "two_hand_heavy",
+        "heavy"
+      ],
+      "type": "ability_modifier",
+      "maxStacks": 2,
+      "effect": {
+        "abilityId": "two_hand_heavy",
+        "damageMultiplier": 0.15
+      }
+    },
+    {
+      "id": "avalanche",
+      "name": "Avalanche",
+      "nameJa": "雪崩",
+      "description": "Two-Hand Heavy strikes twice (second hit at 60% damage).",
+      "rarity": "rare",
+      "family": "ability",
+      "tags": [
+        "ability",
+        "two_hand_heavy",
+        "heavy"
+      ],
+      "type": "ability_modifier",
+      "maxStacks": 1,
+      "effect": {
+        "abilityId": "two_hand_heavy",
+        "doubleHit": true
+      }
+    },
+    {
+      "id": "reinforced_bash",
+      "name": "Reinforced Bash",
+      "nameJa": "強化の打撃",
+      "description": "Shield Bash deals +10% damage.",
+      "rarity": "common",
+      "family": "ability",
+      "tags": [
+        "ability",
+        "shield_bash",
+        "guard"
+      ],
+      "type": "ability_modifier",
+      "maxStacks": 2,
+      "effect": {
+        "abilityId": "shield_bash",
+        "damageMultiplier": 0.1
+      }
+    },
+    {
+      "id": "concussion",
+      "name": "Concussion",
+      "nameJa": "脳震盪",
+      "description": "Shield Bash applies Blunt for 2 turns on hit.",
+      "rarity": "uncommon",
+      "family": "ability",
+      "tags": [
+        "ability",
+        "shield_bash",
+        "guard"
+      ],
+      "type": "ability_modifier",
+      "maxStacks": 1,
+      "effect": {
+        "abilityId": "shield_bash",
+        "onHitEffects": [
+          {
+            "effectId": "blunt",
+            "duration": 2
+          }
+        ]
+      }
+    },
+    {
+      "id": "ricochet",
+      "name": "Ricochet",
+      "nameJa": "跳ね返り",
+      "description": "Shield Bash strikes twice (second hit at 60% damage).",
+      "rarity": "rare",
+      "family": "ability",
+      "tags": [
+        "ability",
+        "shield_bash",
+        "guard"
+      ],
+      "type": "ability_modifier",
+      "maxStacks": 1,
+      "effect": {
+        "abilityId": "shield_bash",
+        "doubleHit": true
+      }
+    },
+    {
+      "id": "cruel_edge",
+      "name": "Cruel Edge",
+      "nameJa": "残酷な刃",
+      "description": "Gutting Slash deals +10% damage.",
+      "rarity": "common",
+      "family": "ability",
+      "tags": [
+        "ability",
+        "gutting_slash",
+        "bleed"
+      ],
+      "type": "ability_modifier",
+      "maxStacks": 2,
+      "effect": {
+        "abilityId": "gutting_slash",
+        "damageMultiplier": 0.1
+      }
+    },
+    {
+      "id": "deeper_gouge",
+      "name": "Deeper Gouge",
+      "nameJa": "深抉り",
+      "description": "Gutting Slash applies Bleed for 3 turns on hit.",
+      "rarity": "uncommon",
+      "family": "ability",
+      "tags": [
+        "ability",
+        "gutting_slash",
+        "bleed"
+      ],
+      "type": "ability_modifier",
+      "maxStacks": 1,
+      "effect": {
+        "abilityId": "gutting_slash",
+        "onHitEffects": [
+          {
+            "effectId": "bleed",
+            "duration": 3
+          }
+        ]
+      }
+    },
+    {
+      "id": "exsanguinate",
+      "name": "Exsanguinate",
+      "nameJa": "瀉血",
+      "description": "Gutting Slash deals +50% damage to enemies below 25% HP.",
+      "rarity": "rare",
+      "family": "ability",
+      "tags": [
+        "ability",
+        "gutting_slash",
+        "bleed"
+      ],
+      "type": "ability_modifier",
+      "maxStacks": 1,
+      "effect": {
+        "abilityId": "gutting_slash",
+        "executeBonus": 0.5
+      }
+    },
+    {
+      "id": "deft_parry",
+      "name": "Deft Parry",
+      "nameJa": "巧みな受け",
+      "description": "Shield Parry costs 1 less Energy (min 1).",
+      "rarity": "common",
+      "family": "ability",
+      "tags": [
+        "ability",
+        "shield_parry",
+        "guard"
+      ],
+      "type": "ability_modifier",
+      "maxStacks": 1,
+      "effect": {
+        "abilityId": "shield_parry",
+        "staminaCostDelta": -1
+      }
+    },
+    {
+      "id": "clear_mind",
+      "name": "Clear Mind",
+      "nameJa": "静心",
+      "description": "Focus costs 1 less Energy (min 1).",
+      "rarity": "common",
+      "family": "ability",
+      "tags": [
+        "ability",
+        "focus"
+      ],
+      "type": "ability_modifier",
+      "maxStacks": 1,
+      "effect": {
+        "abilityId": "focus",
+        "staminaCostDelta": -1
+      }
+    },
+    {
+      "id": "silver_tongue",
+      "name": "Silver Tongue",
+      "nameJa": "舌先三寸",
+      "description": "Taunt costs 1 less Energy (min 1).",
+      "rarity": "common",
+      "family": "ability",
+      "tags": [
+        "ability",
+        "taunt"
+      ],
+      "type": "ability_modifier",
+      "maxStacks": 1,
+      "effect": {
+        "abilityId": "taunt",
+        "staminaCostDelta": -1
+      }
+    },
+    {
+      "id": "still_water",
+      "name": "Still Water",
+      "nameJa": "静水",
+      "description": "Zen costs 1 less Energy (min 1).",
+      "rarity": "common",
+      "family": "ability",
+      "tags": [
+        "ability",
+        "zen"
+      ],
+      "type": "ability_modifier",
+      "maxStacks": 1,
+      "effect": {
+        "abilityId": "zen",
+        "staminaCostDelta": -1
+      }
+    },
+    {
+      "id": "fleet_foot",
+      "name": "Fleet Foot",
+      "nameJa": "疾足",
+      "description": "Dash costs 1 less Energy (min 1).",
+      "rarity": "common",
+      "family": "ability",
+      "tags": [
+        "ability",
+        "dash"
+      ],
+      "type": "ability_modifier",
+      "maxStacks": 1,
+      "effect": {
+        "abilityId": "dash",
+        "staminaCostDelta": -1
+      }
+    },
+    {
+      "id": "steady_brace",
+      "name": "Steady Brace",
+      "nameJa": "構え直し",
+      "description": "Raise Shield costs 1 less Energy (min 1).",
+      "rarity": "common",
+      "family": "ability",
+      "tags": [
+        "ability",
+        "raise_shield",
+        "guard"
+      ],
+      "type": "ability_modifier",
+      "maxStacks": 1,
+      "effect": {
+        "abilityId": "raise_shield",
+        "staminaCostDelta": -1
+      }
+    },
+    {
+      "id": "patient_sheath",
+      "name": "Patient Sheath",
+      "nameJa": "鞘の構え",
+      "description": "Sheathe Blade costs 1 less Energy (min 1).",
+      "rarity": "common",
+      "family": "ability",
+      "tags": [
+        "ability",
+        "sheathe_blade"
+      ],
+      "type": "ability_modifier",
+      "maxStacks": 1,
+      "effect": {
+        "abilityId": "sheathe_blade",
+        "staminaCostDelta": -1
+      }
+    },
+    {
+      "id": "honed_rite",
+      "name": "Honed Rite",
+      "nameJa": "研ぎの儀",
+      "description": "Sharpen Blade costs 1 less Energy (min 1).",
+      "rarity": "common",
+      "family": "ability",
+      "tags": [
+        "ability",
+        "sword_buff"
+      ],
+      "type": "ability_modifier",
+      "maxStacks": 1,
+      "effect": {
+        "abilityId": "sword_buff",
+        "staminaCostDelta": -1
+      }
+    },
+    {
+      "id": "controlled_rage",
+      "name": "Controlled Rage",
+      "nameJa": "制御の怒り",
+      "description": "Berserk costs 1 less Energy (min 1).",
+      "rarity": "common",
+      "family": "ability",
+      "tags": [
+        "ability",
+        "berserk"
+      ],
+      "type": "ability_modifier",
+      "maxStacks": 1,
+      "effect": {
+        "abilityId": "berserk",
+        "staminaCostDelta": -1
+      }
+    },
+    {
+      "id": "attuned_fire",
+      "name": "Attuned Fire",
+      "nameJa": "火の調律",
+      "description": "Infuse Fire costs 1 less Energy (min 1).",
+      "rarity": "common",
+      "family": "ability",
+      "tags": [
+        "ability",
+        "infuse_fire",
+        "fire"
+      ],
+      "type": "ability_modifier",
+      "maxStacks": 1,
+      "effect": {
+        "abilityId": "infuse_fire",
+        "staminaCostDelta": -1
+      }
+    },
+    {
+      "id": "attuned_water",
+      "name": "Attuned Water",
+      "nameJa": "水の調律",
+      "description": "Infuse Water costs 1 less Energy (min 1).",
+      "rarity": "common",
+      "family": "ability",
+      "tags": [
+        "ability",
+        "infuse_water",
+        "water"
+      ],
+      "type": "ability_modifier",
+      "maxStacks": 1,
+      "effect": {
+        "abilityId": "infuse_water",
+        "staminaCostDelta": -1
+      }
+    },
+    {
+      "id": "attuned_wind",
+      "name": "Attuned Wind",
+      "nameJa": "風の調律",
+      "description": "Infuse Wind costs 1 less Energy (min 1).",
+      "rarity": "common",
+      "family": "ability",
+      "tags": [
+        "ability",
+        "infuse_wind",
+        "wind"
+      ],
+      "type": "ability_modifier",
+      "maxStacks": 1,
+      "effect": {
+        "abilityId": "infuse_wind",
+        "staminaCostDelta": -1
+      }
+    },
+    {
+      "id": "attuned_earth",
+      "name": "Attuned Earth",
+      "nameJa": "土の調律",
+      "description": "Infuse Earth costs 1 less Energy (min 1).",
+      "rarity": "common",
+      "family": "ability",
+      "tags": [
+        "ability",
+        "infuse_earth",
+        "earth"
+      ],
+      "type": "ability_modifier",
+      "maxStacks": 1,
+      "effect": {
+        "abilityId": "infuse_earth",
+        "staminaCostDelta": -1
+      }
+    },
+    {
+      "id": "attuned_void",
+      "name": "Attuned Void",
+      "nameJa": "虚の調律",
+      "description": "Infuse Void costs 1 less Energy (min 1).",
+      "rarity": "common",
+      "family": "ability",
+      "tags": [
+        "ability",
+        "infuse_void",
+        "void"
+      ],
+      "type": "ability_modifier",
+      "maxStacks": 1,
+      "effect": {
+        "abilityId": "infuse_void",
+        "staminaCostDelta": -1
+      }
+    },
+    {
+      "id": "attuned_frost",
+      "name": "Attuned Ice",
+      "nameJa": "氷の調律",
+      "description": "Infuse Ice costs 1 less Energy (min 1).",
+      "rarity": "common",
+      "family": "ability",
+      "tags": [
+        "ability",
+        "infuse_frost",
+        "frost"
+      ],
+      "type": "ability_modifier",
+      "maxStacks": 1,
+      "effect": {
+        "abilityId": "infuse_frost",
+        "staminaCostDelta": -1
+      }
+    },
+    {
+      "id": "attuned_bleed",
+      "name": "Attuned Bleed",
+      "nameJa": "血の調律",
+      "description": "Infuse Bleed costs 1 less Energy (min 1).",
+      "rarity": "common",
+      "family": "ability",
+      "tags": [
+        "ability",
+        "infuse_bleed",
+        "bleed"
+      ],
+      "type": "ability_modifier",
+      "maxStacks": 1,
+      "effect": {
+        "abilityId": "infuse_bleed",
+        "staminaCostDelta": -1
+      }
+    },
+    {
+      "id": "attuned_poison",
+      "name": "Attuned Poison",
+      "nameJa": "毒の調律",
+      "description": "Infuse Poison costs 1 less Energy (min 1).",
+      "rarity": "common",
+      "family": "ability",
+      "tags": [
+        "ability",
+        "infuse_poison",
+        "poison"
+      ],
+      "type": "ability_modifier",
+      "maxStacks": 1,
+      "effect": {
+        "abilityId": "infuse_poison",
+        "staminaCostDelta": -1
+      }
+    },
+    {
+      "id": "kanji_attunement_heavy",
+      "name": "Cleaver Attunement",
+      "nameJa": "重斬の交感",
+      "description": "One random kanji in Heavy Slash's pool is strengthened by one tier (up to silver).",
+      "rarity": "uncommon",
+      "family": "ability",
+      "tags": [
+        "ability",
+        "heavy_slash",
+        "kanji"
+      ],
+      "type": "kanji_tier_up",
+      "maxStacks": 18,
+      "effect": {
+        "abilityId": "heavy_slash"
+      }
+    },
+    {
+      "id": "kanji_attunement_colossus",
+      "name": "Colossus Attunement",
+      "nameJa": "巨斧の交感",
+      "description": "One random kanji in Two-Hand Heavy's pool is strengthened by one tier (up to silver).",
+      "rarity": "uncommon",
+      "family": "ability",
+      "tags": [
+        "ability",
+        "two_hand_heavy",
+        "kanji"
+      ],
+      "type": "kanji_tier_up",
+      "maxStacks": 18,
+      "effect": {
+        "abilityId": "two_hand_heavy"
+      }
+    },
+    {
+      "id": "kanji_attunement_bash",
+      "name": "Bash Attunement",
+      "nameJa": "打撃の交感",
+      "description": "One random kanji in Shield Bash's pool is strengthened by one tier (up to silver).",
+      "rarity": "uncommon",
+      "family": "ability",
+      "tags": [
+        "ability",
+        "shield_bash",
+        "kanji",
+        "guard"
+      ],
+      "type": "kanji_tier_up",
+      "maxStacks": 12,
+      "effect": {
+        "abilityId": "shield_bash"
+      }
+    },
+    {
+      "id": "kanji_attunement_gutting",
+      "name": "Gutting Attunement",
+      "nameJa": "裂傷の交感",
+      "description": "One random kanji in Gutting Slash's pool is strengthened by one tier (up to silver).",
+      "rarity": "uncommon",
+      "family": "ability",
+      "tags": [
+        "ability",
+        "gutting_slash",
+        "kanji",
+        "bleed"
+      ],
+      "type": "kanji_tier_up",
+      "maxStacks": 12,
+      "effect": {
+        "abilityId": "gutting_slash"
+      }
+    },
+    {
+      "id": "kanji_attunement_parry",
+      "name": "Parry Attunement",
+      "nameJa": "受けの交感",
+      "description": "One random kanji in Shield Parry's pool is strengthened by one tier (up to silver).",
+      "rarity": "uncommon",
+      "family": "ability",
+      "tags": [
+        "ability",
+        "shield_parry",
+        "kanji",
+        "guard"
+      ],
+      "type": "kanji_tier_up",
+      "maxStacks": 21,
+      "effect": {
+        "abilityId": "shield_parry"
+      }
+    },
+    {
+      "id": "kanji_attunement_focus",
+      "name": "Focus Attunement",
+      "nameJa": "集中の交感",
+      "description": "One random kanji in Focus's pool is strengthened by one tier (up to silver).",
+      "rarity": "uncommon",
+      "family": "ability",
+      "tags": [
+        "ability",
+        "focus",
+        "kanji"
+      ],
+      "type": "kanji_tier_up",
+      "maxStacks": 18,
+      "effect": {
+        "abilityId": "focus"
+      }
+    },
+    {
+      "id": "kanji_attunement_taunt",
+      "name": "Taunt Attunement",
+      "nameJa": "挑発の交感",
+      "description": "One random kanji in Taunt's pool is strengthened by one tier (up to silver).",
+      "rarity": "uncommon",
+      "family": "ability",
+      "tags": [
+        "ability",
+        "taunt",
+        "kanji"
+      ],
+      "type": "kanji_tier_up",
+      "maxStacks": 15,
+      "effect": {
+        "abilityId": "taunt"
+      }
+    },
+    {
+      "id": "kanji_attunement_zen",
+      "name": "Zen Attunement",
+      "nameJa": "禅の交感",
+      "description": "One random kanji in Zen's pool is strengthened by one tier (up to silver).",
+      "rarity": "uncommon",
+      "family": "ability",
+      "tags": [
+        "ability",
+        "zen",
+        "kanji"
+      ],
+      "type": "kanji_tier_up",
+      "maxStacks": 15,
+      "effect": {
+        "abilityId": "zen"
+      }
+    },
+    {
+      "id": "kanji_attunement_dash",
+      "name": "Dash Attunement",
+      "nameJa": "疾走の交感",
+      "description": "One random kanji in Dash's pool is strengthened by one tier (up to silver).",
+      "rarity": "uncommon",
+      "family": "ability",
+      "tags": [
+        "ability",
+        "dash",
+        "kanji"
+      ],
+      "type": "kanji_tier_up",
+      "maxStacks": 12,
+      "effect": {
+        "abilityId": "dash"
+      }
+    },
+    {
+      "id": "kanji_attunement_sharpen",
+      "name": "Edge Attunement",
+      "nameJa": "刃の交感",
+      "description": "One random kanji in Sharpen Blade's pool is strengthened by one tier (up to silver).",
+      "rarity": "uncommon",
+      "family": "ability",
+      "tags": [
+        "ability",
+        "sword_buff",
+        "kanji"
+      ],
+      "type": "kanji_tier_up",
+      "maxStacks": 12,
+      "effect": {
+        "abilityId": "sword_buff"
+      }
+    },
+    {
+      "id": "kanji_attunement_berserk",
+      "name": "Fury Attunement",
+      "nameJa": "激怒の交感",
+      "description": "One random kanji in Berserk's pool is strengthened by one tier (up to silver).",
+      "rarity": "uncommon",
+      "family": "ability",
+      "tags": [
+        "ability",
+        "berserk",
+        "kanji"
+      ],
+      "type": "kanji_tier_up",
+      "maxStacks": 15,
+      "effect": {
+        "abilityId": "berserk"
+      }
     }
   ]
 }
