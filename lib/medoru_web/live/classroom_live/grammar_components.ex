@@ -395,10 +395,16 @@ defmodule MedoruWeb.ClassroomLive.GrammarComponents do
     question_data = assigns.step.question_data || %{}
 
     examples =
-      question_data
-      |> Map.get("examples", [])
-      |> List.wrap()
-      |> Enum.reject(&(&1 == ""))
+      case question_data do
+        %{"example" => example} when is_binary(example) and example != "" ->
+          [example]
+
+        _ ->
+          question_data
+          |> Map.get("examples", [])
+          |> List.wrap()
+          |> Enum.reject(&(&1 == ""))
+      end
 
     assigns =
       assign(assigns,

@@ -84,6 +84,14 @@ defmodule MedoruWeb.StepBuilderComponents do
           <p class="text-base-content font-medium truncate">
             {@step.question}
           </p>
+          <% step_image_path = get_in(@step.question_data || %{}, ["image_path"]) %>
+          <%= if @step.question_type == :image_sentence_inputs && step_image_path do %>
+            <img
+              src={step_image_path}
+              alt=""
+              class="mt-2 rounded-lg max-h-32 border border-base-200 object-contain"
+            />
+          <% end %>
           <%= if @step.explanation do %>
             <p class="text-sm text-secondary mt-1 line-clamp-2">
               {@step.explanation}
@@ -343,6 +351,14 @@ defmodule MedoruWeb.StepBuilderComponents do
             title="Make Question & Answer"
             description="Students make a question in the pattern and answer it"
             points="10 points"
+            on_select={@on_select}
+          />
+          <.step_type_option
+            type={:image_sentence_inputs}
+            icon="hero-photo"
+            title={gettext("Image Sentence Inputs")}
+            description={gettext("AI-extract a worksheet: one sentence per numbered picture")}
+            points={gettext("5 points per item")}
             on_select={@on_select}
           />
         </div>

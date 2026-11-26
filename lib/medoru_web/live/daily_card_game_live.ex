@@ -41,6 +41,7 @@ defmodule MedoruWeb.DailyCardGameLive do
          |> assign(:words, words)
          |> assign(:session, session)
          |> assign(:game_over, false)
+         |> assign(:board_solved, false)
          |> assign(:xp_awarded, nil)
          |> assign(:pair_count, @pair_count)
          |> assign(:streak, get_streak(user.id))
@@ -58,7 +59,7 @@ defmodule MedoruWeb.DailyCardGameLive do
   @impl true
   def handle_event("flip_card", %{"position" => position}, socket) do
     if socket.assigns[:already_completed] || socket.assigns[:game_over] ||
-         socket.assigns[:show_input_modal] do
+         socket.assigns[:board_solved] || socket.assigns[:show_input_modal] do
       {:noreply, socket}
     else
       session = socket.assigns.session
@@ -133,7 +134,7 @@ defmodule MedoruWeb.DailyCardGameLive do
         |> assign(:input_disabled, false)
 
       if CardGameLogic.all_collected?(updated_session) do
-        complete_game(socket, :won)
+        {:noreply, assign(socket, :board_solved, true)}
       else
         {:noreply, socket}
       end
@@ -153,6 +154,15 @@ defmodule MedoruWeb.DailyCardGameLive do
         Process.send_after(self(), :close_input_and_cards, 1200)
         {:noreply, socket}
       end
+    end
+  end
+
+  @impl true
+  def handle_event("view_results", _params, socket) do
+    if socket.assigns[:board_solved] do
+      complete_game(socket, :won)
+    else
+      {:noreply, socket}
     end
   end
 
@@ -381,6 +391,19 @@ defmodule MedoruWeb.DailyCardGameLive do
           </div>
         <% true -> %>
           <%!-- Game Board --%>
+          <%= if @board_solved do %>
+            <div class="card bg-gradient-to-r from-success/10 to-primary/10 border border-success/30 mb-6">
+              <div class="card-body text-center py-4">
+                <h2 class="text-lg sm:text-xl font-bold text-base-content">
+                  {gettext("All pairs matched!")}
+                </h2>
+                <button type="button" phx-click="view_results" class="btn btn-primary btn-sm mt-2">
+                  {gettext("View Results")}
+                  <.icon name="hero-arrow-right" class="w-4 h-4 ml-1" />
+                </button>
+              </div>
+            </div>
+          <% end %>
           <div class="mb-4 flex items-center justify-between">
             <div class="flex items-center gap-4">
               <div class="text-sm">

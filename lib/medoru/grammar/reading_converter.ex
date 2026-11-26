@@ -9,7 +9,7 @@ defmodule Medoru.Grammar.ReadingConverter do
 
   import Ecto.Query
 
-  alias Medoru.Content.{Kanji, KanjiReading, Word}
+  alias Medoru.Content.{Kanji, KanjiReading, Word, WordConjugation}
   alias Medoru.Repo
 
   @punctuation_pattern ~r/[\s。、！？!?,.・]+/u
@@ -54,7 +54,7 @@ defmodule Medoru.Grammar.ReadingConverter do
 
   def to_kana(_), do: ""
 
-  @max_word_length 8
+  @max_word_length 12
 
   defp greedy_to_kana([], acc), do: acc |> Enum.reverse() |> Enum.join()
 
@@ -104,6 +104,27 @@ defmodule Medoru.Grammar.ReadingConverter do
       Word
       |> where([w], w.text == ^text)
       |> select([w], w.reading)
+      |> limit(1)
+      |> Repo.one()
+
+    case reading do
+      r when is_binary(r) and r != "" ->
+        if contains_kanji?(r), do: nil, else: r
+
+      _ ->
+        lookup_conjugation_reading(text)
+    end
+  end
+
+  # Conjugated forms (食べた, 行った, 高かった, …) and their alternative forms
+  # (来な for 来ない) resolve to the conjugation's kana reading. This prevents
+  # the per-kanji fallback from splitting okurigana words (食べた → しょくべた)
+  # and keeps kanji-typed and kana-typed answers comparing equal.
+  defp lookup_conjugation_reading(text) do
+    reading =
+      WordConjugation
+      |> where([wc], wc.conjugated_form == ^text or ^text in wc.alternative_forms)
+      |> select([wc], wc.reading)
       |> limit(1)
       |> Repo.one()
 

@@ -12,6 +12,8 @@ defmodule Medoru.Tests.TestStepAnswer do
   use Ecto.Schema
   import Ecto.Changeset
 
+  alias Medoru.Grammar.ReadingConverter
+
   @primary_key {:id, :binary_id, autogenerate: true}
   @foreign_key_type :binary_id
   schema "test_step_answers" do
@@ -157,23 +159,33 @@ defmodule Medoru.Tests.TestStepAnswer do
 
     {student_question, student_answer} = split_make_question_answer(answer)
 
-    expected_question_reading =
-      question_data["expected_question_reading"] ||
-        question_data[:expected_question_reading] ||
-        ""
+    student_question_norm = ReadingConverter.normalize_for_comparison(student_question)
+    student_answer_norm = ReadingConverter.normalize_for_comparison(student_answer)
 
-    expected_answer_reading =
-      question_data["expected_answer_reading"] ||
-        question_data[:expected_answer_reading] ||
-        ""
+    # Accept either the AI-stored kana reading OR the expected text itself
+    # normalized through the same converter as the student's input. The text
+    # fallback matters for kanji with multiple readings (上る → のぼる/あがる):
+    # the stored reading may use one pronunciation while the student's input
+    # converts to the other, even though both spellings are correct.
+    expected_variants = fn reading_key, text_key ->
+      [
+        question_data[reading_key] || question_data[String.to_existing_atom(reading_key)] || "",
+        question_data[text_key] || question_data[String.to_existing_atom(text_key)] || ""
+      ]
+      |> Enum.map(&ReadingConverter.normalize_for_comparison/1)
+      |> Enum.reject(&(&1 == ""))
+    end
 
     question_correct =
-      ReadingConverter.normalize_for_comparison(student_question) ==
-        ReadingConverter.normalize_for_comparison(expected_question_reading)
+      student_question_norm != "" and
+        student_question_norm in expected_variants.(
+          "expected_question_reading",
+          "expected_question"
+        )
 
     answer_correct =
-      ReadingConverter.normalize_for_comparison(student_answer) ==
-        ReadingConverter.normalize_for_comparison(expected_answer_reading)
+      student_answer_norm != "" and
+        student_answer_norm in expected_variants.("expected_answer_reading", "expected_answer")
 
     case {question_correct, answer_correct} do
       {true, true} ->
@@ -200,6 +212,117 @@ defmodule Medoru.Tests.TestStepAnswer do
   end
 
   def split_make_question_answer(_), do: {"", ""}
+
+  @doc """
+  Separator joining the per-sub-question inputs of an
+  `:image_sentence_inputs` step into the recorded answer string.
+  """
+  def image_sentence_inputs_separator, do: "\n"
+
+  @doc """
+  Builds the recorded answer string for an `:image_sentence_inputs` step from
+  a map of sub-question index (string) to student input. Inputs are joined in
+  index order with `image_sentence_inputs_separator/0`; empty/missing inputs
+  become empty lines so indexes stay aligned with `split/1`.
+  """
+  def build_image_sentence_inputs(answers) when is_map(answers) do
+    indexed = Enum.map(answers, fn {k, v} -> {parse_sub_index(k), v || ""} end)
+
+    case indexed do
+      [] ->
+        ""
+
+      _ ->
+        max_index = indexed |> Enum.map(&elem(&1, 0)) |> Enum.max()
+        by_index = Map.new(indexed)
+
+        Enum.map_join(0..max_index, image_sentence_inputs_separator(), fn i ->
+          Map.get(by_index, i, "")
+        end)
+    end
+  end
+
+  def build_image_sentence_inputs(_), do: ""
+
+  @doc """
+  Splits a recorded `:image_sentence_inputs` answer back into a list of
+  `{index, student_input}` tuples, in order. Non-binary answers yield [].
+  """
+  def split_image_sentence_inputs(answer) when is_binary(answer) do
+    answer
+    |> String.split(image_sentence_inputs_separator())
+    |> Enum.with_index()
+    |> Enum.map(fn {text, index} -> {index, String.trim(text)} end)
+  end
+
+  def split_image_sentence_inputs(_), do: []
+
+  defp parse_sub_index(k) when is_integer(k), do: k
+
+  defp parse_sub_index(k) when is_binary(k) do
+    case Integer.parse(k) do
+      {n, _} -> n
+      :error -> 0
+    end
+  end
+
+  defp parse_sub_index(_), do: 0
+
+  @doc """
+  Grades an `:image_sentence_inputs` submission with partial credit.
+
+  `student_inputs` is a list of `{index, input}` tuples (see
+  `split_image_sentence_inputs/1`). Each sub_question in
+  `question_data["sub_questions"]` earns its `"points"` when the normalized
+  input matches `"correct_answer"` or any of `"alt_answers"`.
+
+  Returns `{is_correct, points_earned, details}` where details is a list of
+  maps with `index`, `label`, `student`, `expected`, `correct`, `points` and
+  `points_possible` per sub-question.
+  """
+  def grade_image_sentence_inputs(student_inputs, question_data) do
+    sub_questions =
+      question_data["sub_questions"] || question_data[:sub_questions] || []
+
+    inputs_by_index = Map.new(student_inputs || [])
+
+    details =
+      sub_questions
+      |> Enum.with_index()
+      |> Enum.map(fn {sq, index} ->
+        student = inputs_by_index[index] || ""
+        correct_answer = sq["correct_answer"] || sq[:correct_answer] || ""
+        alt_answers = sq["alt_answers"] || sq[:alt_answers] || []
+        points_possible = sq["points"] || sq[:points] || 5
+
+        # Compare in kana space: kanji/hiragana/katakana spellings of the same
+        # sentence compare equal, and punctuation/whitespace is ignored.
+        normalized = ReadingConverter.normalize_for_comparison(student)
+
+        correct =
+          normalized != "" and
+            (normalized == ReadingConverter.normalize_for_comparison(correct_answer) or
+               Enum.any?(
+                 alt_answers,
+                 &(ReadingConverter.normalize_for_comparison(&1) == normalized)
+               ))
+
+        %{
+          index: index,
+          label: sq["label"] || sq[:label] || "#{index + 1})",
+          student: student,
+          expected: correct_answer,
+          correct: correct,
+          points: if(correct, do: points_possible, else: 0),
+          points_possible: points_possible
+        }
+      end)
+
+    points_earned = Enum.reduce(details, 0, &(&1.points + &2))
+    is_correct = details != [] and Enum.all?(details, & &1.correct)
+
+    {is_correct, points_earned, details}
+  end
 
   @doc """
   Validates an answer, using word_id comparison when option_word_ids are available.
@@ -257,7 +380,7 @@ defmodule Medoru.Tests.TestStepAnswer do
     answer
     |> String.trim()
     |> String.downcase()
-    |> String.replace(~r/\s+/, " ")
+    |> String.replace(~r/\s+/u, " ")
     |> String.replace(~r/\p{P}/u, "")
   end
 

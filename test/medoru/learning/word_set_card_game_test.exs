@@ -38,6 +38,7 @@ defmodule Medoru.Learning.WordSetCardGameTest do
         assert snap.meaning == word.meaning
         assert snap.reading == word.reading
         assert snap.translations == word.translations
+        assert snap.image_path == word.image_path
       end)
     end
 
@@ -91,6 +92,42 @@ defmodule Medoru.Learning.WordSetCardGameTest do
 
       reloaded = WordSets.get_card_game_for_set(word_set.id)
       assert reloaded.words == game.words
+    end
+  end
+
+  describe "with_snapshot_image_paths/1" do
+    test "backfills image_path for snapshots created before it was snapshotted" do
+      user = user_fixture()
+      {word_set, [word | _]} = set_with_words(user, 4)
+
+      word =
+        word
+        |> Ecto.Changeset.change(image_path: "uploads/word_images/test.png")
+        |> Repo.update!()
+
+      {:ok, game} = WordSets.create_card_game_for_set(word_set, user)
+
+      # Simulate a legacy snapshot created before image_path was snapshotted
+      legacy_words = Enum.map(game.words, &Map.delete(&1, "image_path"))
+
+      [first | _] =
+        WordSets.with_snapshot_image_paths(
+          WordSetCardGame.snapshot_words(%WordSetCardGame{words: legacy_words})
+        )
+
+      assert first.image_path == word.image_path
+    end
+
+    test "keeps the snapshot value when image_path is already present" do
+      user = user_fixture()
+      {word_set, [word | _]} = set_with_words(user, 4)
+
+      {:ok, game} = WordSets.create_card_game_for_set(word_set, user)
+
+      assert [first | _] =
+               WordSets.with_snapshot_image_paths(WordSetCardGame.snapshot_words(game))
+
+      assert first.image_path == word.image_path
     end
   end
 

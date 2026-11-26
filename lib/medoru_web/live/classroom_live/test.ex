@@ -346,6 +346,7 @@ defmodule MedoruWeb.ClassroomLive.Test do
   defp initial_answer_for_step(%{question_type: :conjugation}), do: ""
   defp initial_answer_for_step(%{question_type: :grammar_pattern}), do: ""
   defp initial_answer_for_step(%{question_type: :writing_fill_in}), do: %{}
+  defp initial_answer_for_step(%{question_type: :image_sentence_inputs}), do: %{}
 
   defp initial_answer_for_step(%{question_type: :grammar_make_question_answer}),
     do: %{"make_question" => "", "make_answer" => ""}
@@ -595,6 +596,14 @@ defmodule MedoruWeb.ClassroomLive.Test do
       :grammar_make_question_answer ->
         handle_make_question_answer_answer(socket, params["make_question_answer"], step, session)
 
+      :image_sentence_inputs ->
+        handle_image_sentence_inputs_answer(
+          socket,
+          params["image_sentence_inputs_answer"],
+          step,
+          session
+        )
+
       _ ->
         # Standard multichoice handling
         handle_standard_answer(socket, params["answer"], step, session)
@@ -610,6 +619,20 @@ defmodule MedoruWeb.ClassroomLive.Test do
         get_in(params, ["writing_fill_in_answer", to_string(index)]) || ""
 
     answer = Map.put(socket.assigns.answer, index, value)
+    {:noreply, assign(socket, :answer, answer)}
+  end
+
+  @impl true
+  def handle_event("update_image_sentence_inputs", params, socket) do
+    # The whole enclosing form is serialized on every change, so merge all
+    # named inputs to keep every field's current value server-side (updating
+    # only the triggering field wipes the others on re-render).
+    inputs =
+      params["image_sentence_inputs_answer"] ||
+        (params["value"] && %{params["index"] => params["value"]}) ||
+        %{}
+
+    answer = Map.merge(socket.assigns.answer, inputs)
     {:noreply, assign(socket, :answer, answer)}
   end
 
@@ -1308,6 +1331,77 @@ defmodule MedoruWeb.ClassroomLive.Test do
          put_flash(socket, :error, gettext("Failed to submit answer. Please try again."))}
     end
   end
+
+  # Image sentence inputs: one text input per numbered picture, partial credit
+  # per sub-question (sum of "points" for correct sub-inputs).
+  defp handle_image_sentence_inputs_answer(socket, inputs, step, session) do
+    question_data = step.question_data || %{}
+
+    answers_map =
+      if is_map(inputs) do
+        inputs
+      else
+        socket.assigns.answer || %{}
+      end
+
+    student_inputs =
+      answers_map
+      |> Enum.map(fn {k, v} -> {parse_sub_input_index(k), v || ""} end)
+      |> Enum.sort_by(fn {index, _} -> index end)
+
+    if Enum.all?(student_inputs, fn {_, input} -> String.trim(input) == "" end) do
+      {:noreply, put_flash(socket, :error, gettext("Please enter at least one answer"))}
+    else
+      {is_correct, points_earned, details} =
+        TestStepAnswer.grade_image_sentence_inputs(student_inputs, question_data)
+
+      combined = TestStepAnswer.build_image_sentence_inputs(answers_map)
+
+      result =
+        Tests.record_step_answer(session.id, step.id, %{
+          "answer" => combined,
+          "time_spent_seconds" => 40,
+          "step_index" => step.order_index,
+          "is_correct" => is_correct,
+          "points_earned" => points_earned,
+          "metadata" => %{
+            "image_sentence_inputs" => true,
+            "sub_answers" => Map.new(student_inputs, fn {index, input} -> {index, input} end),
+            "sub_details" => details
+          }
+        })
+
+      case result do
+        {:ok, _step_answer} ->
+          maybe_update_attempt_progress(socket, fn attempt ->
+            %{
+              score: points_earned,
+              time_spent_seconds: attempt.time_spent_seconds + 40
+            }
+          end)
+
+          move_to_next_step(socket, session)
+
+        {:error, changeset} ->
+          require Logger
+          Logger.error("Failed to submit answer: #{inspect(changeset.errors)}")
+
+          {:noreply,
+           put_flash(socket, :error, gettext("Failed to submit answer. Please try again."))}
+      end
+    end
+  end
+
+  defp parse_sub_input_index(k) when is_integer(k), do: k
+
+  defp parse_sub_input_index(k) when is_binary(k) do
+    case Integer.parse(k) do
+      {n, _} -> n
+      :error -> 0
+    end
+  end
+
+  defp parse_sub_input_index(_), do: 0
 
   # Helper to move to next step or complete test
   defp move_to_next_step(socket, session) do
@@ -2011,6 +2105,51 @@ defmodule MedoruWeb.ClassroomLive.Test do
                       input_event="update_writing_fill_in"
                       disabled={false}
                     />
+                  <% :image_sentence_inputs -> %>
+                    <div class="space-y-4 mb-6">
+                      <%= if @current_step.question_data["image_path"] do %>
+                        <img
+                          src={@current_step.question_data["image_path"]}
+                          alt={gettext("Worksheet")}
+                          class="w-full rounded-xl border border-base-200"
+                          loading="lazy"
+                        />
+                      <% end %>
+
+                      <%= if @current_step.question_data["example"] && @current_step.question_data["example"] != "" do %>
+                        <div class="bg-base-200 rounded-xl p-4">
+                          <div class="text-sm text-secondary mb-1">{gettext("Example")}</div>
+                          <div class="text-lg font-jp text-base-content">
+                            {@current_step.question_data["example"]}
+                          </div>
+                        </div>
+                      <% end %>
+
+                      <div class="space-y-3">
+                        <%= for {sub_question, index} <-
+                            Enum.with_index(@current_step.question_data["sub_questions"] || []) do %>
+                          <div class="flex items-center gap-3">
+                            <span class="text-base font-medium text-base-content shrink-0 w-10">
+                              {sub_question["label"] || "#{index + 1})"}
+                            </span>
+                            <%= if sub_question["cue"] && sub_question["cue"] != "" do %>
+                              <span class="text-lg font-jp text-base-content shrink-0">
+                                {sub_question["cue"]}
+                              </span>
+                            <% end %>
+                            <input
+                              type="text"
+                              name={"image_sentence_inputs_answer[#{index}]"}
+                              value={@answer[to_string(index)] || ""}
+                              phx-change="update_image_sentence_inputs"
+                              phx-value-index={index}
+                              class="input input-bordered w-full font-jp text-lg"
+                              placeholder={gettext("Write a sentence...")}
+                            />
+                          </div>
+                        <% end %>
+                      </div>
+                    </div>
                   <% :grammar_make_question_answer -> %>
                     <MedoruWeb.ClassroomLive.GrammarComponents.make_question_answer_question
                       step={@current_step}
@@ -2083,6 +2222,9 @@ defmodule MedoruWeb.ClassroomLive.Test do
     cond do
       step.question_type == :image_to_meaning ->
         gettext("Choose the picture that matches this word")
+
+      step.question_type == :image_sentence_inputs ->
+        gettext("Look at each numbered picture and write a sentence following the example")
 
       label == "reading" ->
         gettext("How do you read this word?")

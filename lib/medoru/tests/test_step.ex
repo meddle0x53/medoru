@@ -41,7 +41,8 @@ defmodule Medoru.Tests.TestStep do
     :word_order,
     :grammar_pattern,
     :writing_fill_in,
-    :grammar_make_question_answer
+    :grammar_make_question_answer,
+    :image_sentence_inputs
   ]
 
   @primary_key {:id, :binary_id, autogenerate: true}
@@ -131,6 +132,7 @@ defmodule Medoru.Tests.TestStep do
       :grammar_pattern -> 10
       :writing_fill_in -> 10
       :grammar_make_question_answer -> 10
+      :image_sentence_inputs -> 20
     end
   end
 

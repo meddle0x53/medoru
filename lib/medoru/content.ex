@@ -3360,6 +3360,47 @@ defmodule Medoru.Content do
     |> Repo.all()
   end
 
+  @doc """
+  Returns all grammar custom lessons published to a classroom, preloaded with
+  their grammar lesson steps (ordered by position).
+  """
+  def list_classroom_grammar_lessons_with_steps(classroom_id) do
+    CustomLesson
+    |> join(:inner, [cl], ccl in ClassroomCustomLesson, on: ccl.custom_lesson_id == cl.id)
+    |> where([cl, ccl], ccl.classroom_id == ^classroom_id and ccl.status == "active")
+    |> where([cl], cl.lesson_subtype == "grammar" and cl.status != "archived")
+    |> order_by([cl], asc: cl.title)
+    |> preload(:grammar_lesson_steps)
+    |> Repo.all()
+  end
+
+  @doc """
+  Returns all non-archived vocabulary custom lessons created by a teacher,
+  preloaded with their words (same preloads as
+  `list_classroom_vocabulary_lessons_with_words/1`).
+  """
+  def list_teacher_vocabulary_lessons_with_words(teacher_id) do
+    CustomLesson
+    |> where([cl], cl.creator_id == ^teacher_id)
+    |> where([cl], cl.lesson_subtype == "vocabulary" and cl.status != "archived")
+    |> order_by([cl], asc: cl.title)
+    |> preload(custom_lesson_words: [word: [word_kanjis: [:kanji, :kanji_reading]]])
+    |> Repo.all()
+  end
+
+  @doc """
+  Returns all non-archived grammar custom lessons created by a teacher,
+  preloaded with their grammar lesson steps (ordered by position).
+  """
+  def list_teacher_grammar_lessons_with_steps(teacher_id) do
+    CustomLesson
+    |> where([cl], cl.creator_id == ^teacher_id)
+    |> where([cl], cl.lesson_subtype == "grammar" and cl.status != "archived")
+    |> order_by([cl], asc: cl.title)
+    |> preload(:grammar_lesson_steps)
+    |> Repo.all()
+  end
+
   # ============================================================================
   # Localization Functions (Iteration 24B)
   # ============================================================================

@@ -37,7 +37,7 @@ defmodule MedoruWeb.WordSetLive.CardGame do
            |> push_navigate(to: ~p"/words/sets/#{word_set_id}")}
 
         game ->
-          words = WordSetCardGame.snapshot_words(game)
+          words = game |> WordSetCardGame.snapshot_words() |> WordSets.with_snapshot_image_paths()
           pair_count = min(@max_pairs, length(words))
           max_attempts = max(10, pair_count * 2)
 
@@ -50,6 +50,7 @@ defmodule MedoruWeb.WordSetLive.CardGame do
            |> assign(:pair_count, pair_count)
            |> assign(:session, new_session(words, max_attempts))
            |> assign(:result, nil)
+           |> assign(:board_solved, false)
            |> assign(:locale, locale)
            |> assign(:english_mode, english_mode?)
            |> assign(:show_input_modal, false)
@@ -63,7 +64,8 @@ defmodule MedoruWeb.WordSetLive.CardGame do
 
   @impl true
   def handle_event("flip_card", %{"position" => position}, socket) do
-    if socket.assigns[:result] || socket.assigns[:show_input_modal] do
+    if socket.assigns[:result] || socket.assigns[:board_solved] ||
+         socket.assigns[:show_input_modal] do
       {:noreply, socket}
     else
       session = socket.assigns.session
@@ -137,7 +139,7 @@ defmodule MedoruWeb.WordSetLive.CardGame do
         |> assign(:input_disabled, false)
 
       if CardGameLogic.all_collected?(updated_session) do
-        finish_game(socket, :won)
+        {:noreply, assign(socket, :board_solved, true)}
       else
         {:noreply, socket}
       end
@@ -178,6 +180,15 @@ defmodule MedoruWeb.WordSetLive.CardGame do
   end
 
   @impl true
+  def handle_event("view_results", _params, socket) do
+    if socket.assigns[:board_solved] do
+      finish_game(socket, :won)
+    else
+      {:noreply, socket}
+    end
+  end
+
+  @impl true
   def handle_event("play_again", _params, socket) do
     pair_count = socket.assigns.pair_count
     max_attempts = max(10, pair_count * 2)
@@ -186,6 +197,7 @@ defmodule MedoruWeb.WordSetLive.CardGame do
      socket
      |> assign(:session, new_session(socket.assigns.words, max_attempts))
      |> assign(:result, nil)
+     |> assign(:board_solved, false)
      |> assign(:show_input_modal, false)
      |> assign(:input_word, nil)
      |> assign(:input_error, nil)
@@ -311,6 +323,23 @@ defmodule MedoruWeb.WordSetLive.CardGame do
             </div>
           <% true -> %>
             <%!-- Game Board --%>
+            <%= if @board_solved do %>
+              <div class="card bg-gradient-to-r from-success/10 to-primary/10 border border-success/30 mb-6">
+                <div class="card-body text-center py-4">
+                  <h2 class="text-lg sm:text-xl font-bold text-base-content">
+                    {gettext("All pairs matched!")}
+                  </h2>
+                  <button
+                    type="button"
+                    phx-click="view_results"
+                    class="btn btn-primary btn-sm mt-2"
+                  >
+                    {gettext("View Results")}
+                    <.icon name="hero-arrow-right" class="w-4 h-4 ml-1" />
+                  </button>
+                </div>
+              </div>
+            <% end %>
             <div class="mb-4 flex items-center justify-between">
               <div class="flex items-center gap-4">
                 <div class="text-sm">
@@ -353,7 +382,9 @@ defmodule MedoruWeb.WordSetLive.CardGame do
                     card_state == :flipped &&
                       "bg-base-100 border-2 border-primary text-base-content shadow-lg scale-105",
                     card_state == :collected &&
-                      "bg-success/20 border-2 border-success text-success opacity-50 cursor-default",
+                      "border-2 border-success cursor-default",
+                    card_state == :collected && is_nil(word.image_path) &&
+                      "bg-success/20 text-success opacity-50",
                     (CardGameLogic.game_over?(@session) or @show_input_modal) &&
                       card_state == :hidden && "opacity-60 cursor-not-allowed"
                   ]}
@@ -373,7 +404,15 @@ defmodule MedoruWeb.WordSetLive.CardGame do
                         </span>
                       <% end %>
                     <% :collected -> %>
-                      <.icon name="hero-check" class="w-6 h-6 sm:w-8 sm:h-8" />
+                      <%= if word.image_path do %>
+                        <img
+                          src={MedoruWeb.Uploads.thumb_url(word.image_path)}
+                          alt=""
+                          class="absolute inset-0 w-full h-full object-cover"
+                        />
+                      <% else %>
+                        <.icon name="hero-check" class="w-6 h-6 sm:w-8 sm:h-8" />
+                      <% end %>
                   <% end %>
                 </button>
               <% end %>

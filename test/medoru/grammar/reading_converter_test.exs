@@ -64,6 +64,42 @@ defmodule Medoru.Grammar.ReadingConverterTest do
     end
   end
 
+  describe "conjugated forms (word_conjugations)" do
+    setup do
+      word = word_fixture(%{text: "食べる", reading: "たべる", word_type: :verb})
+      grammar_form = grammar_form_fixture(%{name: "past", display_name: "た"})
+
+      conjugation =
+        word_conjugation_fixture(%{
+          word_id: word.id,
+          grammar_form_id: grammar_form.id,
+          conjugated_form: "食べた",
+          reading: "たべた",
+          alternative_forms: ["食べたー"]
+        })
+
+      %{conjugation: conjugation}
+    end
+
+    test "uses the conjugation reading instead of per-kanji fallback" do
+      assert ReadingConverter.to_kana("食べた") == "たべた"
+    end
+
+    test "conjugated and dictionary forms compare equal through normalize" do
+      assert ReadingConverter.normalize_for_comparison("食べたことがありますか。") ==
+               "たべたことがありますか"
+    end
+
+    test "kanji-typed and kana-typed conjugations of the same word compare equal" do
+      assert ReadingConverter.normalize_for_comparison("食べた") ==
+               ReadingConverter.normalize_for_comparison("たべた")
+    end
+
+    test "alternative forms resolve to the conjugation reading" do
+      assert ReadingConverter.to_kana("食べたー") == "たべた"
+    end
+  end
+
   describe "normalize_for_comparison/1" do
     test "strips Japanese and ASCII punctuation and whitespace" do
       assert ReadingConverter.normalize_for_comparison("あ、い う。え!お?か,き.く・け") ==

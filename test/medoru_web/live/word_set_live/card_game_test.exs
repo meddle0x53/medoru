@@ -49,6 +49,12 @@ defmodule MedoruWeb.WordSetLive.CardGameTest do
       end)
 
       html = render(view)
+      assert html =~ "All pairs matched!"
+      refute html =~ "You Win!"
+
+      # Viewing results shows the win screen.
+      render_click(view, "view_results")
+      html = render(view)
       assert html =~ "You Win!"
       assert html =~ "Back to Word Set"
 

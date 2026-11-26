@@ -252,5 +252,26 @@ defmodule Medoru.Tests.TestStepAnswerTest do
 
       assert Ecto.Changeset.get_field(changeset, :points_earned) == 4
     end
+
+    test "matches the expected text even when the stored reading used a different kanji reading" do
+      # 上る can read のぼる or あがる. The AI stored the あがる reading, but the
+      # student typed the same kanji as the expected text — that must count.
+      question_data = %{
+        "expected_question" => "やまに のぼりますか。",
+        "expected_answer" => "はい、のぼります。",
+        "expected_question_reading" => "やまにあがりますか",
+        "expected_answer_reading" => "はいあがります"
+      }
+
+      changeset =
+        mqa_changeset(
+          "やまに のぼりますか",
+          "はい、のぼります",
+          question_data
+        )
+
+      assert Ecto.Changeset.get_field(changeset, :is_correct) == true
+      assert Ecto.Changeset.get_field(changeset, :points_earned) == 10
+    end
   end
 end

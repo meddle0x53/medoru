@@ -367,7 +367,8 @@ defmodule Medoru.Learning.WordSets do
               "text" => word.text,
               "reading" => word.reading,
               "meaning" => word.meaning,
-              "translations" => word.translations
+              "translations" => word.translations,
+              "image_path" => word.image_path
             }
           end)
 
@@ -379,6 +380,27 @@ defmodule Medoru.Learning.WordSets do
         })
         |> Repo.insert()
     end
+  end
+
+  @doc """
+  Fills in `:image_path` for word snapshots created before that key was
+  snapshotted. Snapshots that already contain the key are left untouched.
+  """
+  def with_snapshot_image_paths(words) do
+    ids = Enum.map(words, & &1.id)
+
+    paths =
+      from(w in Word, where: w.id in ^ids, select: {w.id, w.image_path})
+      |> Repo.all()
+      |> Map.new()
+
+    Enum.map(words, fn word ->
+      if Map.has_key?(word, :image_path) do
+        word
+      else
+        Map.put(word, :image_path, Map.get(paths, word.id))
+      end
+    end)
   end
 
   @doc """

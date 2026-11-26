@@ -157,6 +157,55 @@ defmodule MedoruWeb.ClassroomLive.TestResults do
     %{student: student_lines, correct: correct_lines}
   end
 
+  defp review_lines_for(%{question_type: :image_sentence_inputs} = step, answer) do
+    qd = step.question_data || %{}
+    sub_questions = qd["sub_questions"] || []
+
+    student_by_index =
+      case answer && answer.answer do
+        nil -> %{}
+        text -> Map.new(Medoru.Tests.TestStepAnswer.split_image_sentence_inputs(text))
+      end
+
+    student_lines =
+      for {sub_question, index} <- Enum.with_index(sub_questions),
+          student = student_by_index[index],
+          student != "" do
+        label = sub_question["label"] || "#{index + 1})"
+
+        label =
+          case sub_question["cue"] do
+            cue when is_binary(cue) and cue != "" ->
+              gettext("%{label} %{cue}", label: label, cue: cue)
+
+            _ ->
+              label
+          end
+
+        {gettext("Your answer %{label}", label: label), student}
+      end
+
+    correct_lines =
+      for {sub_question, index} <- Enum.with_index(sub_questions) do
+        label = sub_question["label"] || "#{index + 1})"
+        points = sub_question["points"] || 5
+
+        label =
+          case sub_question["cue"] do
+            cue when is_binary(cue) and cue != "" ->
+              gettext("%{label} %{cue}", label: label, cue: cue)
+
+            _ ->
+              label
+          end
+
+        {gettext("Expected %{label} (%{points} pts)", label: label, points: points),
+         sub_question["correct_answer"] || ""}
+      end
+
+    %{student: student_lines, correct: correct_lines}
+  end
+
   defp review_lines_for(_step, _answer), do: nil
 
   @doc """
@@ -172,26 +221,40 @@ defmodule MedoruWeb.ClassroomLive.TestResults do
     |> Enum.chunk_by(fn result ->
       step = result.step
 
-      if step.question_type == :grammar_make_question_answer do
-        question_data = step.question_data || %{}
-        {:make_question_answer, step.question, question_data["examples"] || []}
-      else
-        {:single, result.index}
+      cond do
+        step.question_type == :grammar_make_question_answer ->
+          question_data = step.question_data || %{}
+          {:make_question_answer, step.question, question_data["examples"] || []}
+
+        step.question_type == :image_sentence_inputs ->
+          {:image_sentence_inputs, step.question}
+
+        true ->
+          {:single, result.index}
       end
     end)
     |> Enum.map(fn
       [first | _] = chunk ->
-        if first.step.question_type == :grammar_make_question_answer do
-          question_data = first.step.question_data || %{}
+        cond do
+          first.step.question_type == :grammar_make_question_answer ->
+            question_data = first.step.question_data || %{}
 
-          %{
-            type: :make_question_answer,
-            question: first.step.question,
-            examples: question_data["examples"] || [],
-            items: chunk
-          }
-        else
-          %{type: :single, result: first}
+            %{
+              type: :make_question_answer,
+              question: first.step.question,
+              examples: question_data["examples"] || [],
+              items: chunk
+            }
+
+          first.step.question_type == :image_sentence_inputs ->
+            %{
+              type: :image_sentence_inputs,
+              question: first.step.question,
+              items: chunk
+            }
+
+          true ->
+            %{type: :single, result: first}
         end
     end)
   end
@@ -214,12 +277,26 @@ defmodule MedoruWeb.ClassroomLive.TestResults do
       |> Enum.map(fn {step, index} ->
         answer = Map.get(answers, index)
 
+        sub_details =
+          if step.question_type == :image_sentence_inputs && answer do
+            {_, _, details} =
+              Medoru.Tests.TestStepAnswer.grade_image_sentence_inputs(
+                Medoru.Tests.TestStepAnswer.split_image_sentence_inputs(answer.answer || ""),
+                step.question_data || %{}
+              )
+
+            details
+          else
+            nil
+          end
+
         %{
           index: index,
           step: step,
           user_answer: answer && answer.answer,
           correct_answer: step.correct_answer,
           review_lines: review_lines_for(step, answer),
+          sub_details: sub_details,
           is_correct: (answer && answer.is_correct) || false,
           points_earned: (answer && answer.points_earned) || 0,
           points_possible: step.points,
@@ -423,24 +500,52 @@ defmodule MedoruWeb.ClassroomLive.TestResults do
                 <%!-- Answers --%>
                 <div class="space-y-2">
                   <%= if result.review_lines do %>
-                    <%= if result.review_lines.student != [] do %>
-                      <div class={[
-                        "p-3 rounded-lg space-y-1",
-                        result.is_correct && "bg-success/10 text-success",
-                        not result.is_correct && "bg-error/10 text-error"
-                      ]}>
-                        <%= for {label, value} <- result.review_lines.student do %>
-                          <div>
-                            <span class="text-sm font-medium">{label}:</span>
-                            <span class="ml-2 font-jp">{value}</span>
+                    <%= if result.step.question_type == :image_sentence_inputs && result.sub_details != [] && result.sub_details != nil do %>
+                      <div class="space-y-2">
+                        <%= for detail <- result.sub_details do %>
+                          <div class={[
+                            "p-3 rounded-lg",
+                            detail.correct && "bg-success/10 text-success",
+                            not detail.correct && "bg-error/10 text-error"
+                          ]}>
+                            <div class="flex items-start justify-between gap-2">
+                              <div>
+                                <span class="text-sm font-medium">{detail.label}</span>
+                                <span class="ml-2 font-jp">{detail.student || "—"}</span>
+                              </div>
+                              <span class="text-sm shrink-0">
+                                {detail.points}/{detail.points_possible} pts
+                              </span>
+                            </div>
+                            <%= if not detail.correct do %>
+                              <div class="mt-1 text-sm">
+                                <span class="font-medium">{gettext("Expected")}:</span>
+                                <span class="ml-2 font-jp">{detail.expected}</span>
+                              </div>
+                            <% end %>
                           </div>
                         <% end %>
                       </div>
                     <% else %>
-                      <div class="p-3 rounded-lg bg-base-200 text-secondary">
-                        <span class="text-sm font-medium">{gettext("Your Answer:")}</span>
-                        <span class="ml-2 italic">{gettext("Not answered")}</span>
-                      </div>
+                      <%= if result.review_lines.student != [] do %>
+                        <div class={[
+                          "p-3 rounded-lg space-y-1",
+                          result.is_correct && "bg-success/10 text-success",
+                          not result.is_correct && "bg-error/10 text-error"
+                        ]}>
+                          <%= for {label, value} <- result.review_lines.student do %>
+                            <div>
+                              <span class="text-sm font-medium">{label}:</span>
+                              <span class="ml-2 font-jp">{value}</span>
+                            </div>
+                          <% end %>
+                        </div>
+                      <% else %>
+                        <div class="p-3 rounded-lg bg-base-200 text-secondary">
+                          <span class="text-sm font-medium">{gettext("Your Answer:")}</span>
+                          <span class="ml-2 italic">{gettext("Not answered")}</span>
+                        </div>
+                      <% end %>
                     <% end %>
 
                     <%= if not result.is_correct do %>
@@ -547,90 +652,156 @@ defmodule MedoruWeb.ClassroomLive.TestResults do
             </div>
 
             <%= for group <- @export_groups do %>
-              <%= if group.type == :make_question_answer do %>
-                <div class="space-y-3">
-                  <div class="text-base font-medium text-base-content">{group.question}</div>
+              <%= case group.type do %>
+                <% :make_question_answer -> %>
+                  <div class="space-y-3">
+                    <div class="text-base font-medium text-base-content">{group.question}</div>
 
-                  <%= if group.examples != [] do %>
-                    <div class="bg-base-200 rounded-xl p-4 space-y-2">
-                      <p class="text-sm text-secondary mb-1">{gettext("例")}</p>
-                      <%= for example <- group.examples do %>
-                        <div class="font-jp text-base-content">
-                          <%= for line <- String.split(example, "\n") do %>
-                            <div>{line}</div>
-                          <% end %>
+                    <%= if group.examples != [] do %>
+                      <div class="bg-base-200 rounded-xl p-4 space-y-2">
+                        <p class="text-sm text-secondary mb-1">{gettext("例")}</p>
+                        <%= for example <- group.examples do %>
+                          <div class="font-jp text-base-content">
+                            <%= for line <- String.split(example, "\n") do %>
+                              <div>{line}</div>
+                            <% end %>
+                          </div>
+                        <% end %>
+                      </div>
+                    <% end %>
+
+                    <div class="space-y-2">
+                      <%= for item <- group.items do %>
+                        <% qd = item.step.question_data || %{}
+
+                        {student_q, student_a} =
+                          case item.user_answer do
+                            nil -> {nil, nil}
+                            text -> Medoru.Tests.TestStepAnswer.split_make_question_answer(text)
+                          end %>
+                        <div class="rounded-lg border border-base-300 p-3">
+                          <div class="flex items-center justify-between gap-2 mb-2">
+                            <span class="font-jp text-base-content font-medium">
+                              {qd["requirement"]}
+                            </span>
+                            <%= if @export_show_results do %>
+                              <span class={[
+                                "text-sm font-medium shrink-0",
+                                item.is_correct && "text-success",
+                                not item.is_correct && "text-error"
+                              ]}>
+                                {if(item.is_correct, do: "✓", else: "✗")}
+                                {item.points_earned}/{item.points_possible}
+                              </span>
+                            <% end %>
+                          </div>
+                          <div class="text-sm space-y-1">
+                            <div>
+                              <span class="text-secondary">{gettext("Question")}:</span>
+                              <span class="ml-1 font-jp">{student_q || "—"}</span>
+                            </div>
+                            <div>
+                              <span class="text-secondary">{gettext("Answer")}:</span>
+                              <span class="ml-1 font-jp">{student_a || "—"}</span>
+                            </div>
+                          </div>
                         </div>
                       <% end %>
                     </div>
-                  <% end %>
-
-                  <div class="space-y-2">
+                  </div>
+                <% :image_sentence_inputs -> %>
+                  <div class="space-y-3">
                     <%= for item <- group.items do %>
                       <% qd = item.step.question_data || %{}
+                      sub_questions = qd["sub_questions"] || []
 
-                      {student_q, student_a} =
+                      student_by_index =
                         case item.user_answer do
-                          nil -> {nil, nil}
-                          text -> Medoru.Tests.TestStepAnswer.split_make_question_answer(text)
+                          nil ->
+                            %{}
+
+                          text ->
+                            Map.new(Medoru.Tests.TestStepAnswer.split_image_sentence_inputs(text))
                         end %>
                       <div class="rounded-lg border border-base-300 p-3">
-                        <div class="flex items-center justify-between gap-2 mb-2">
-                          <span class="font-jp text-base-content font-medium">
-                            {qd["requirement"]}
-                          </span>
-                          <%= if @export_show_results do %>
-                            <span class={[
-                              "text-sm font-medium shrink-0",
-                              item.is_correct && "text-success",
-                              not item.is_correct && "text-error"
-                            ]}>
-                              {if(item.is_correct, do: "✓", else: "✗")}
-                              {item.points_earned}/{item.points_possible}
-                            </span>
+                        <%= if qd["image_path"] do %>
+                          <img
+                            src={qd["image_path"]}
+                            alt={gettext("Worksheet")}
+                            class="w-full max-w-md rounded-lg mb-2"
+                            loading="lazy"
+                          />
+                        <% end %>
+                        <%= if qd["example"] && qd["example"] != "" do %>
+                          <div class="text-sm mb-2">
+                            <span class="text-secondary">{gettext("Example")}:</span>
+                            <span class="ml-1 font-jp">{qd["example"]}</span>
+                          </div>
+                        <% end %>
+                        <div class="space-y-1">
+                          <%= for {sub_question, index} <- Enum.with_index(sub_questions) do %>
+                            <% points_possible = sub_question["points"] || 5
+                            student = student_by_index[index]
+
+                            detail =
+                              Enum.find(item.sub_details || [], fn d -> d.index == index end)
+
+                            sub_points = if detail, do: detail.points, else: 0 %>
+                            <div class="flex items-start justify-between gap-2 text-sm">
+                              <div>
+                                <span class="text-secondary">
+                                  {sub_question["label"] || "#{index + 1})"}
+                                </span>
+                                <span class="ml-1 font-jp">{student || "—"}</span>
+                              </div>
+                              <%= if @export_show_results do %>
+                                <span class={[
+                                  "shrink-0",
+                                  sub_points == points_possible && "text-success",
+                                  sub_points < points_possible && "text-error"
+                                ]}>
+                                  {sub_points}/{points_possible} {gettext("pts")}
+                                </span>
+                              <% end %>
+                            </div>
                           <% end %>
                         </div>
-                        <div class="text-sm space-y-1">
-                          <div>
-                            <span class="text-secondary">{gettext("Question")}:</span>
-                            <span class="ml-1 font-jp">{student_q || "—"}</span>
+                        <%= if @export_show_results do %>
+                          <div class="text-sm font-medium mt-2 pt-2 border-t border-base-200">
+                            {item.points_earned}/{item.points_possible}
                           </div>
-                          <div>
-                            <span class="text-secondary">{gettext("Answer")}:</span>
-                            <span class="ml-1 font-jp">{student_a || "—"}</span>
-                          </div>
+                        <% end %>
+                      </div>
+                    <% end %>
+                  </div>
+                <% _ -> %>
+                  <% result = group.result %>
+                  <div class="rounded-lg border border-base-300 p-3">
+                    <div class="flex items-start justify-between gap-2">
+                      <div>
+                        <div class="text-sm text-secondary mb-1">
+                          {gettext("Question %{number}", number: result.index + 1)}
+                        </div>
+                        <div class="text-base-content">
+                          {format_question_for_results(result.step, @locale)}
+                        </div>
+                        <div class="text-sm mt-1">
+                          <span class="text-secondary">{gettext("Your Answer:")}</span>
+                          <span class="ml-1 font-jp">{result.user_answer || "—"}</span>
                         </div>
                       </div>
-                    <% end %>
-                  </div>
-                </div>
-              <% else %>
-                <% result = group.result %>
-                <div class="rounded-lg border border-base-300 p-3">
-                  <div class="flex items-start justify-between gap-2">
-                    <div>
-                      <div class="text-sm text-secondary mb-1">
-                        {gettext("Question %{number}", number: result.index + 1)}
-                      </div>
-                      <div class="text-base-content">
-                        {format_question_for_results(result.step, @locale)}
-                      </div>
-                      <div class="text-sm mt-1">
-                        <span class="text-secondary">{gettext("Your Answer:")}</span>
-                        <span class="ml-1 font-jp">{result.user_answer || "—"}</span>
-                      </div>
+                      <%= if @export_show_results do %>
+                        <span class={[
+                          "text-sm font-medium shrink-0",
+                          result.is_correct && "text-success",
+                          not result.is_correct && "text-error"
+                        ]}>
+                          {if(result.is_correct, do: "✓", else: "✗")}
+                          {result.points_earned}/{result.points_possible}
+                        </span>
+                      <% end %>
                     </div>
-                    <%= if @export_show_results do %>
-                      <span class={[
-                        "text-sm font-medium shrink-0",
-                        result.is_correct && "text-success",
-                        not result.is_correct && "text-error"
-                      ]}>
-                        {if(result.is_correct, do: "✓", else: "✗")}
-                        {result.points_earned}/{result.points_possible}
-                      </span>
-                    <% end %>
                   </div>
-                </div>
               <% end %>
             <% end %>
           </div>

@@ -37,7 +37,7 @@ defmodule Medoru.Learning.WordSetCardGame do
   @doc """
   Converts the stored JSONB word snapshots (string keys) into maps with atom
   keys matching the fields the card game render expects (`:id`, `:text`,
-  `:reading`, `:meaning`, `:translations`).
+  `:reading`, `:meaning`, `:translations`, `:image_path`).
   """
   def snapshot_words(%__MODULE__{words: words}) do
     Enum.map(words, &atomize_word/1)
@@ -50,7 +50,7 @@ defmodule Medoru.Learning.WordSetCardGame do
   defp safe_atom(key) when is_atom(key), do: key
 
   defp safe_atom(key) when is_binary(key) do
-    if key in ~w(id text reading meaning translations) do
+    if key in ~w(id text reading meaning translations image_path) do
       String.to_existing_atom(key)
     else
       key

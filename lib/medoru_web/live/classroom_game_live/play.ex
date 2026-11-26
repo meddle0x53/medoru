@@ -1089,6 +1089,17 @@ defmodule MedoruWeb.ClassroomGameLive.Play do
           grid_cols_class(board_size(@game))
         ]}>
           <%= for {card_state, index} <- Enum.with_index(card_states(@session)) do %>
+            <% collected_image_path =
+              if card_state == :collected and @game.type != "kana_memory_cards" do
+                case word_at_position(
+                       @session,
+                       index,
+                       @game.memory_card_game.memory_card_game_words
+                     ) do
+                  %{image_path: path} when is_binary(path) -> path
+                  _ -> nil
+                end
+              end %>
             <button
               phx-click="flip_card"
               phx-value-position={index}
@@ -1100,7 +1111,9 @@ defmodule MedoruWeb.ClassroomGameLive.Play do
                 card_state == :flipped &&
                   "bg-base-100 border-2 border-primary text-base-content shadow-lg scale-105",
                 card_state == :collected &&
-                  "bg-success/20 border-2 border-success text-success opacity-50 cursor-default",
+                  "border-2 border-success cursor-default",
+                card_state == :collected && is_nil(collected_image_path) &&
+                  "bg-success/20 text-success opacity-50",
                 game_over?(@session) && card_state == :hidden && "opacity-60 cursor-not-allowed"
               ]}
             >
@@ -1144,7 +1157,15 @@ defmodule MedoruWeb.ClassroomGameLive.Play do
                     </div>
                   <% end %>
                 <% :collected -> %>
-                  <.icon name="hero-check" class="w-6 h-6 sm:w-8 sm:h-8" />
+                  <%= if collected_image_path do %>
+                    <img
+                      src={MedoruWeb.Uploads.thumb_url(collected_image_path)}
+                      alt=""
+                      class="absolute inset-0 w-full h-full object-cover"
+                    />
+                  <% else %>
+                    <.icon name="hero-check" class="w-6 h-6 sm:w-8 sm:h-8" />
+                  <% end %>
               <% end %>
             </button>
           <% end %>

@@ -48,6 +48,12 @@ defmodule MedoruWeb.Teacher.TestLive.Edit do
         grammar_forms = Content.list_grammar_forms()
         word_classes = Content.list_word_classes()
 
+        # Load the teacher's own lessons for optional AI extraction context
+        # (independent of classroom publication, so context is available
+        # while building a test that has not been published yet)
+        ai_context_lessons = Content.list_teacher_vocabulary_lessons_with_words(user.id)
+        ai_context_grammar_lessons = Content.list_teacher_grammar_lessons_with_steps(user.id)
+
         socket =
           socket
           |> assign(:locale, locale)
@@ -90,6 +96,15 @@ defmodule MedoruWeb.Teacher.TestLive.Edit do
           |> assign(:make_question_answer_image_loading, false)
           |> assign(:writing_fill_in_image_loading, false)
           |> assign(:image_extract_loading, false)
+          # Image sentence inputs extraction state
+          |> assign(:image_sentence_inputs_loading, false)
+          |> assign(:extracted_image_sentence_input, nil)
+          |> assign(:image_sentence_inputs_image_path, nil)
+          |> assign(:image_sentence_inputs_style, "pictures")
+          |> assign(:ai_context_lessons, ai_context_lessons)
+          |> assign(:ai_context_grammar_lessons, ai_context_grammar_lessons)
+          |> assign(:selected_ai_context_lesson_ids, [])
+          |> assign(:selected_ai_context_grammar_ids, [])
           |> allow_upload(:audio,
             accept: ~w(.mp3 .wav),
             max_entries: 1,
@@ -130,6 +145,7 @@ defmodule MedoruWeb.Teacher.TestLive.Edit do
         "fill" -> {:fill, "vocabulary"}
         "writing" -> {:writing, "vocabulary"}
         "writing_fill_in" -> {:writing_fill_in, "vocabulary"}
+        "image_sentence_inputs" -> {:image_sentence_inputs, "vocabulary"}
         "match" -> {:match, "vocabulary"}
         "order" -> {:order, "vocabulary"}
         "reading_text" -> {:reading_text, "vocabulary"}
@@ -227,7 +243,11 @@ defmodule MedoruWeb.Teacher.TestLive.Edit do
      |> assign(:extracted_grammar_make_question_answer_steps, nil)
      |> assign(:make_question_answer_image_loading, false)
      |> assign(:make_question_answer_examples, nil)
-     |> assign(:image_extract_loading, false)}
+     |> assign(:image_extract_loading, false)
+     |> assign(:image_sentence_inputs_loading, false)
+     |> assign(:extracted_image_sentence_input, nil)
+     |> assign(:image_sentence_inputs_image_path, nil)
+     |> assign(:image_sentence_inputs_style, "pictures")}
   end
 
   @impl true
@@ -471,13 +491,206 @@ defmodule MedoruWeb.Teacher.TestLive.Edit do
         {:noreply, put_flash(socket, :error, gettext("Please select an image file."))}
 
       [image_binary] ->
+        context = build_ai_context(socket)
+        req_opts = Application.get_env(:medoru, :ai_req_opts, [])
+
         {:noreply,
          socket
          |> assign(:make_question_answer_image_loading, true)
          |> assign(:error, nil)
          |> start_async(:extract_grammar_make_question_answer, fn ->
-           Medoru.AI.ImageTestSteps.extract_grammar_make_question_answer_steps(image_binary)
+           Medoru.AI.ImageTestSteps.extract_grammar_make_question_answer_steps(image_binary,
+             context: context,
+             req_opts: req_opts
+           )
          end)}
+    end
+  end
+
+  @impl true
+  def handle_event("validate_image_sentence_inputs_image", _params, socket) do
+    {:noreply, socket}
+  end
+
+  @impl true
+  def handle_event("toggle_ai_context_lesson", params, socket) do
+    lesson_id = params["lesson-id"] || params["lesson_id"]
+    selected = socket.assigns.selected_ai_context_lesson_ids
+
+    selected =
+      if lesson_id in selected,
+        do: List.delete(selected, lesson_id),
+        else: [lesson_id | selected]
+
+    {:noreply, assign(socket, :selected_ai_context_lesson_ids, selected)}
+  end
+
+  @impl true
+  def handle_event("toggle_ai_context_grammar_lesson", params, socket) do
+    lesson_id = params["lesson-id"] || params["lesson_id"]
+    selected = socket.assigns.selected_ai_context_grammar_ids
+
+    selected =
+      if lesson_id in selected,
+        do: List.delete(selected, lesson_id),
+        else: [lesson_id | selected]
+
+    {:noreply, assign(socket, :selected_ai_context_grammar_ids, selected)}
+  end
+
+  @impl true
+  def handle_event("set_image_sentence_inputs_style", %{"style" => style}, socket)
+      when style in ["pictures", "cue_words"] do
+    {:noreply, assign(socket, :image_sentence_inputs_style, style)}
+  end
+
+  @impl true
+  def handle_event("extract_image_sentence_inputs_image", _params, socket) do
+    uploads_dir = Application.get_env(:medoru, :uploads_dir)
+
+    consumed =
+      consume_uploaded_entries(socket, :test_step_image, fn %{path: path}, entry ->
+        image_binary = File.read!(path)
+        ext = Path.extname(entry.client_name) |> String.downcase()
+        filename = "#{Ecto.UUID.generate()}#{ext}"
+        dest_dir = Path.join(uploads_dir, "test_step_images")
+        File.mkdir_p!(dest_dir)
+        File.cp!(path, Path.join(dest_dir, filename))
+        {:ok, {image_binary, "/uploads/test_step_images/#{filename}"}}
+      end)
+
+    case consumed do
+      [] ->
+        {:noreply, put_flash(socket, :error, gettext("Please select an image file."))}
+
+      [{image_binary, image_path}] ->
+        context = build_ai_context(socket)
+        req_opts = Application.get_env(:medoru, :ai_req_opts, [])
+
+        extractor =
+          if socket.assigns.image_sentence_inputs_style == "cue_words" do
+            &Medoru.AI.ImageTestSteps.extract_image_cue_sentence_steps/2
+          else
+            &Medoru.AI.ImageTestSteps.extract_image_sentence_input_step/2
+          end
+
+        {:noreply,
+         socket
+         |> assign(:image_sentence_inputs_loading, true)
+         |> assign(:image_sentence_inputs_image_path, image_path)
+         |> assign(:error, nil)
+         |> start_async(:extract_image_sentence_inputs, fn ->
+           extractor.(image_binary, context: context, req_opts: req_opts)
+         end)}
+    end
+  end
+
+  @impl true
+  def handle_event("update_extracted_image_sentence_input", params, socket) do
+    # Form-based editor: the triggering input's name arrives as _target and its
+    # value under that name (fall back to the old field/value payload shape).
+    field = params["field"] || List.wrap(params["_target"]) |> List.first()
+
+    if is_nil(field) do
+      {:noreply, socket}
+    else
+      value = params["value"] || params[field] || ""
+
+      extracted = socket.assigns.extracted_image_sentence_input || %{}
+
+      updated =
+        case String.split(field, ":", parts: 3) do
+          ["example"] ->
+            Map.put(extracted, :example, value)
+
+          ["sub", index, sub_field] ->
+            index = String.to_integer(index)
+            sub_questions = Map.get(extracted, :sub_questions, [])
+
+            updated_subs =
+              List.update_at(sub_questions, index, fn sq ->
+                Map.put(sq, sub_field, normalize_extracted_sub_field(sub_field, value))
+              end)
+
+            Map.put(extracted, :sub_questions, updated_subs)
+
+          _ ->
+            extracted
+        end
+
+      {:noreply, assign(socket, :extracted_image_sentence_input, updated)}
+    end
+  end
+
+  @impl true
+  def handle_event("save_image_sentence_input_step", _params, socket) do
+    test = socket.assigns.test
+    extracted = socket.assigns.extracted_image_sentence_input
+    sub_questions = (extracted && Map.get(extracted, :sub_questions)) || []
+
+    if extracted == nil or sub_questions == [] do
+      {:noreply, put_flash(socket, :error, gettext("No step to save."))}
+    else
+      # Ensure every sub_question carries a "cue" key ("" for picture-style
+      # worksheets) so consumers can rely on it being present.
+      sub_questions = Enum.map(sub_questions, &Map.put_new(&1, "cue", ""))
+      total_points = Enum.reduce(sub_questions, 0, &(Map.get(&1, "points", 5) + &2))
+
+      attrs = %{
+        "step_type" => "grammar",
+        "question_type" => "image_sentence_inputs",
+        "question" =>
+          gettext("Look at each numbered picture and write a sentence following the example"),
+        "points" => total_points,
+        "correct_answer" =>
+          Enum.map_join(sub_questions, "\n", &Map.get(&1, "correct_answer", "")),
+        "question_data" => %{
+          "image_path" =>
+            socket.assigns.image_sentence_inputs_image_path ||
+              get_in(
+                (socket.assigns.editing_step && socket.assigns.editing_step.question_data) || %{},
+                [
+                  "image_path"
+                ]
+              ),
+          "example" => Map.get(extracted, :example, ""),
+          "sub_questions" => sub_questions
+        }
+      }
+
+      case socket.assigns.editing_step do
+        nil ->
+          attrs = Map.put(attrs, "order_index", socket.assigns.step_count)
+
+          case Tests.create_test_step(test, attrs) do
+            {:ok, _step} ->
+              finish_image_sentence_input_save(socket, gettext("Step added successfully."))
+
+            {:error, changeset} ->
+              require Logger
+
+              Logger.error(
+                "Failed to save image sentence inputs step: #{inspect(changeset.errors)}"
+              )
+
+              {:noreply, put_flash(socket, :error, gettext("Failed to save step."))}
+          end
+
+        editing_step ->
+          case Tests.update_test_step(editing_step, attrs) do
+            {:ok, _step} ->
+              finish_image_sentence_input_save(socket, gettext("Step updated successfully."))
+
+            {:error, changeset} ->
+              require Logger
+
+              Logger.error(
+                "Failed to update image sentence inputs step: #{inspect(changeset.errors)}"
+              )
+
+              {:noreply, put_flash(socket, :error, gettext("Failed to save step."))}
+          end
+      end
     end
   end
 
@@ -510,6 +723,15 @@ defmodule MedoruWeb.Teacher.TestLive.Edit do
         steps
         |> Enum.with_index()
         |> Enum.map(fn {step, i} ->
+          extracted_examples = socket.assigns.make_question_answer_examples || []
+
+          example =
+            (step["example"] || "")
+            |> case do
+              "" -> Enum.join(extracted_examples, "\n")
+              example -> example
+            end
+
           attrs = %{
             "order_index" => socket.assigns.step_count + i,
             "step_type" => "grammar",
@@ -518,6 +740,7 @@ defmodule MedoruWeb.Teacher.TestLive.Edit do
             "points" => 10,
             "correct_answer" => "N/A",
             "question_data" => %{
+              "example" => example,
               "requirement" => step["requirement"] || "",
               "expected_question" => step["expected_question"] || "",
               "expected_answer" => step["expected_answer"] || "",
@@ -838,6 +1061,24 @@ defmodule MedoruWeb.Teacher.TestLive.Edit do
             []
         end
 
+      # For image sentence inputs steps, populate the extraction-style
+      # editing UI from the saved question_data so teachers get the
+      # per-sub-question editor instead of the generic form.
+      {extracted_image_sentence_input, isi_image_path} =
+        if step.question_type == :image_sentence_inputs do
+          qd = step.question_data || %{}
+
+          extracted = %{
+            example: qd["example"] || "",
+            sub_questions: qd["sub_questions"] || [],
+            image_path: qd["image_path"]
+          }
+
+          {extracted, qd["image_path"]}
+        else
+          {nil, nil}
+        end
+
       {:noreply,
        socket
        |> assign(:show_step_form, true)
@@ -850,7 +1091,9 @@ defmodule MedoruWeb.Teacher.TestLive.Edit do
        |> assign(:selected_word, nil)
        |> assign(:selected_kanji, nil)
        |> assign(:meaning_step_type, meaning_step_type)
-       |> assign(:meaning_indices, meaning_indices)}
+       |> assign(:meaning_indices, meaning_indices)
+       |> assign(:extracted_image_sentence_input, extracted_image_sentence_input)
+       |> assign(:image_sentence_inputs_image_path, isi_image_path)}
     else
       {:noreply, put_flash(socket, :error, gettext("Step not found."))}
     end
@@ -2436,7 +2679,7 @@ defmodule MedoruWeb.Teacher.TestLive.Edit do
   @impl true
   def handle_async(:extract_grammar_make_question_answer, {:ok, {:ok, data}}, socket) do
     steps = data["steps"] || []
-    examples = data["examples"] || []
+    examples = data["examples"] || if(data["example"], do: [data["example"]], else: [])
 
     if steps == [] do
       {:noreply,
@@ -2471,6 +2714,53 @@ defmodule MedoruWeb.Teacher.TestLive.Edit do
     {:noreply,
      socket
      |> assign(:make_question_answer_image_loading, false)
+     |> assign(:error, inspect(reason))
+     |> put_flash(:error, gettext("Extraction process crashed."))}
+  end
+
+  @impl true
+  def handle_async(:extract_image_sentence_inputs, {:ok, {:ok, data}}, socket) do
+    sub_questions = data.sub_questions || []
+
+    if sub_questions == [] do
+      {:noreply,
+       socket
+       |> assign(:extracted_image_sentence_input, nil)
+       |> assign(:image_sentence_inputs_image_path, nil)
+       |> assign(:image_sentence_inputs_loading, false)
+       |> put_flash(
+         :error,
+         gettext("No sentence input exercise could be extracted from the image.")
+       )}
+    else
+      extracted = %{
+        example: data.example || "",
+        sub_questions: sub_questions,
+        image_path: socket.assigns.image_sentence_inputs_image_path
+      }
+
+      {:noreply,
+       socket
+       |> assign(:extracted_image_sentence_input, extracted)
+       |> assign(:image_sentence_inputs_loading, false)}
+    end
+  end
+
+  @impl true
+  def handle_async(:extract_image_sentence_inputs, {:ok, {:error, msg}}, socket) do
+    {:noreply,
+     socket
+     |> assign(:image_sentence_inputs_loading, false)
+     |> assign(:image_sentence_inputs_image_path, nil)
+     |> assign(:error, msg)
+     |> put_flash(:error, gettext("Extraction failed: %{message}", message: msg))}
+  end
+
+  @impl true
+  def handle_async(:extract_image_sentence_inputs, {:exit, reason}, socket) do
+    {:noreply,
+     socket
+     |> assign(:image_sentence_inputs_loading, false)
      |> assign(:error, inspect(reason))
      |> put_flash(:error, gettext("Extraction process crashed."))}
   end
@@ -2710,6 +3000,13 @@ defmodule MedoruWeb.Teacher.TestLive.Edit do
 
               <%= if @step_type == :grammar_make_question_answer && is_nil(@editing_step) && is_nil(@extracted_grammar_make_question_answer_steps) do %>
                 <div>
+                  <.ai_context_panel
+                    lessons={@ai_context_lessons}
+                    grammar_lessons={@ai_context_grammar_lessons}
+                    selected_lesson_ids={@selected_ai_context_lesson_ids}
+                    selected_grammar_ids={@selected_ai_context_grammar_ids}
+                  />
+
                   <label class="block text-sm font-medium text-base-content mb-2">
                     {gettext("Extract from Image")}
                   </label>
@@ -2768,7 +3065,112 @@ defmodule MedoruWeb.Teacher.TestLive.Edit do
                 </div>
               <% end %>
 
-              <%= if (@step_type != :grammar_pattern || is_nil(@extracted_grammar_pattern_steps)) && (@step_type != :writing_fill_in || is_nil(@extracted_writing_fill_in_steps)) && (@step_type != :grammar_make_question_answer || is_nil(@extracted_grammar_make_question_answer_steps)) do %>
+              <%= if @step_type == :image_sentence_inputs && is_nil(@editing_step) && is_nil(@extracted_image_sentence_input) do %>
+                <div class="space-y-4">
+                  <.ai_context_panel
+                    lessons={@ai_context_lessons}
+                    grammar_lessons={@ai_context_grammar_lessons}
+                    selected_lesson_ids={@selected_ai_context_lesson_ids}
+                    selected_grammar_ids={@selected_ai_context_grammar_ids}
+                  />
+
+                  <div>
+                    <div class="text-xs font-medium text-base-content mb-1">
+                      {gettext("Worksheet style")}
+                    </div>
+                    <div class="flex gap-2">
+                      <%= for {style, label} <- [{"pictures", gettext("Numbered pictures")}, {"cue_words", gettext("Cue words")}] do %>
+                        <button
+                          type="button"
+                          phx-click="set_image_sentence_inputs_style"
+                          phx-value-style={style}
+                          class={[
+                            "badge badge-lg cursor-pointer transition-colors",
+                            @image_sentence_inputs_style == style && "badge-primary",
+                            @image_sentence_inputs_style != style && "badge-outline"
+                          ]}
+                        >
+                          {label}
+                        </button>
+                      <% end %>
+                    </div>
+                  </div>
+
+                  <div>
+                    <label class="block text-sm font-medium text-base-content mb-2">
+                      {gettext("Extract from Image")}
+                    </label>
+                    <form
+                      id="image-sentence-inputs-image-form"
+                      phx-change="validate_image_sentence_inputs_image"
+                      phx-submit="extract_image_sentence_inputs_image"
+                      class="space-y-3"
+                    >
+                      <div
+                        class="border-2 border-dashed border-base-300 rounded-xl p-6 text-center hover:border-primary/50 transition-colors cursor-pointer"
+                        phx-drop-target={@uploads.test_step_image.ref}
+                      >
+                        <.live_file_input upload={@uploads.test_step_image} class="hidden" />
+                        <div phx-click={JS.dispatch("click", to: "##{@uploads.test_step_image.ref}")}>
+                          <.icon name="hero-photo" class="w-8 h-8 mx-auto text-base-300 mb-2" />
+                          <p class="text-sm text-base-content font-medium">
+                            {gettext("Click or drag an image here")}
+                          </p>
+                          <p class="text-xs text-secondary mt-1">
+                            {gettext("JPG, PNG, WebP up to 5MB")}
+                          </p>
+                        </div>
+                      </div>
+
+                      <%= for entry <- @uploads.test_step_image.entries do %>
+                        <div class="flex items-center gap-3 p-2 bg-base-200 rounded-lg">
+                          <.icon name="hero-document" class="w-4 h-4 text-primary" />
+                          <span class="text-sm flex-1 truncate">{entry.client_name}</span>
+                          <button
+                            type="button"
+                            phx-click="cancel_test_step_image_upload"
+                            phx-value-ref={entry.ref}
+                            class="text-secondary hover:text-error"
+                          >
+                            <.icon name="hero-x-mark" class="w-4 h-4" />
+                          </button>
+                        </div>
+
+                        <%= for err <- upload_errors(@uploads.test_step_image, entry) do %>
+                          <p class="text-error text-xs">{error_to_string(err)}</p>
+                        <% end %>
+                      <% end %>
+
+                      <div class="flex justify-end">
+                        <button
+                          type="submit"
+                          class="btn btn-accent btn-sm"
+                          disabled={@uploads.test_step_image.entries == []}
+                        >
+                          <.icon name="hero-sparkles" class="w-4 h-4 mr-1" />
+                          {gettext("Extract Steps")}
+                        </button>
+                      </div>
+                    </form>
+                  </div>
+                </div>
+              <% end %>
+              <%= if (@step_type != :grammar_pattern || is_nil(@extracted_grammar_pattern_steps)) && (@step_type != :writing_fill_in || is_nil(@extracted_writing_fill_in_steps)) && (@step_type != :grammar_make_question_answer || is_nil(@extracted_grammar_make_question_answer_steps)) && (@step_type != :image_sentence_inputs || is_nil(@extracted_image_sentence_input)) do %>
+                <% editing_image_path =
+                  @editing_step && get_in(@editing_step.question_data || %{}, ["image_path"]) %>
+                <%= if @editing_step && @editing_step.question_type == :image_sentence_inputs &&
+                        editing_image_path do %>
+                  <div class="mb-4">
+                    <img
+                      src={editing_image_path}
+                      alt=""
+                      class="rounded-lg max-h-48 border border-base-200 object-contain"
+                    />
+                    <%= if example = get_in(@editing_step.question_data || %{}, ["example"]) do %>
+                      <p class="text-sm text-secondary mt-2">{example}</p>
+                    <% end %>
+                  </div>
+                <% end %>
                 <.form
                   for={@step_form}
                   as={:step}
@@ -3790,6 +4192,127 @@ defmodule MedoruWeb.Teacher.TestLive.Edit do
                   </div>
                 </div>
               <% end %>
+              <%= if @step_type == :image_sentence_inputs && @extracted_image_sentence_input do %>
+                <.form
+                  for={%{}}
+                  as={:image_sentence_inputs}
+                  id="image-sentence-inputs-form"
+                  phx-change="update_extracted_image_sentence_input"
+                  class="space-y-6"
+                >
+                  <%= if @extracted_image_sentence_input.image_path do %>
+                    <img
+                      src={@extracted_image_sentence_input.image_path}
+                      alt={gettext("Worksheet")}
+                      class="w-full max-w-md rounded-xl border border-base-200"
+                    />
+                  <% end %>
+
+                  <div>
+                    <label class="label text-xs py-0">
+                      <span class="label-text">{gettext("Example")}</span>
+                    </label>
+                    <textarea
+                      name="example"
+                      phx-debounce="300"
+                      class="textarea textarea-bordered textarea-sm w-full font-jp"
+                      rows="2"
+                    ><%= @extracted_image_sentence_input.example %></textarea>
+                  </div>
+
+                  <div class="space-y-4">
+                    <h4 class="font-medium">
+                      {gettext("Sub-questions")}
+                      <span class="badge badge-primary badge-sm ml-2">
+                        {length(@extracted_image_sentence_input.sub_questions)}
+                      </span>
+                    </h4>
+
+                    <%= for {sub_question, index} <-
+                        Enum.with_index(@extracted_image_sentence_input.sub_questions) do %>
+                      <div class="bg-base-100 border border-base-200 rounded-lg p-4 space-y-3">
+                        <div class="flex items-center gap-3">
+                          <input
+                            type="text"
+                            name={"sub:#{index}:label"}
+                            value={sub_question["label"] || "#{index + 1})"}
+                            phx-debounce="300"
+                            class="input input-bordered input-sm w-20 font-jp"
+                          />
+                          <input
+                            type="number"
+                            name={"sub:#{index}:points"}
+                            min="1"
+                            value={sub_question["points"] || 5}
+                            phx-debounce="300"
+                            class="input input-bordered input-sm w-20"
+                          />
+                          <span class="text-xs text-secondary">{gettext("points")}</span>
+                        </div>
+
+                        <div>
+                          <label class="label text-xs py-0">
+                            <span class="label-text">{gettext("Cue")}</span>
+                          </label>
+                          <input
+                            type="text"
+                            name={"sub:#{index}:cue"}
+                            value={sub_question["cue"] || ""}
+                            phx-debounce="300"
+                            placeholder={gettext("Cue word (cue-word worksheets)")}
+                            class="input input-bordered input-sm w-full font-jp"
+                          />
+                        </div>
+
+                        <div>
+                          <label class="label text-xs py-0">
+                            <span class="label-text">{gettext("Correct Answer")}</span>
+                          </label>
+                          <textarea
+                            name={"sub:#{index}:correct_answer"}
+                            phx-debounce="300"
+                            class="textarea textarea-bordered textarea-sm w-full font-jp"
+                            rows="2"
+                          ><%= sub_question["correct_answer"] || "" %></textarea>
+                        </div>
+
+                        <div>
+                          <label class="label text-xs py-0">
+                            <span class="label-text">
+                              {gettext("Alternative Answers (optional)")}
+                            </span>
+                          </label>
+                          <textarea
+                            name={"sub:#{index}:alt_answers"}
+                            phx-debounce="300"
+                            class="textarea textarea-bordered textarea-sm w-full font-jp"
+                            rows="2"
+                            placeholder={gettext("One per line")}
+                          ><%= Enum.join(sub_question["alt_answers"] || [], "\n") %></textarea>
+                        </div>
+                      </div>
+                    <% end %>
+                  </div>
+
+                  <div class="flex justify-end gap-3">
+                    <button
+                      type="button"
+                      phx-click="close_step_form"
+                      class="btn btn-ghost"
+                    >
+                      {gettext("Cancel")}
+                    </button>
+                    <button
+                      type="button"
+                      phx-click="save_image_sentence_input_step"
+                      class="btn btn-primary"
+                    >
+                      <.icon name="hero-plus" class="w-5 h-5 mr-2" />
+                      {gettext("Save Step")}
+                    </button>
+                  </div>
+                </.form>
+              <% end %>
             </div>
           </div>
         </div>
@@ -3800,12 +4323,153 @@ defmodule MedoruWeb.Teacher.TestLive.Edit do
 
   # Helper functions
 
+  attr :lessons, :list, required: true
+  attr :grammar_lessons, :list, required: true
+  attr :selected_lesson_ids, :list, required: true
+  attr :selected_grammar_ids, :list, required: true
+
+  defp ai_context_panel(assigns) do
+    ~H"""
+    <%= if @lessons != [] or @grammar_lessons != [] do %>
+      <div class="bg-base-200 rounded-lg p-4 space-y-3 mb-4">
+        <div class="text-sm text-secondary">
+          {gettext("Optional: include lesson context in the AI extraction")}
+        </div>
+
+        <%= if @lessons != [] do %>
+          <div>
+            <div class="text-xs font-medium text-base-content mb-1">
+              {gettext("Vocabulary lessons")}
+            </div>
+            <div class="flex flex-wrap gap-2">
+              <%= for lesson <- @lessons do %>
+                <% selected = lesson.id in @selected_lesson_ids %>
+                <button
+                  type="button"
+                  phx-click="toggle_ai_context_lesson"
+                  phx-value-lesson-id={lesson.id}
+                  class={[
+                    "badge badge-lg cursor-pointer transition-colors",
+                    selected && "badge-primary",
+                    not selected && "badge-outline"
+                  ]}
+                >
+                  {lesson.title}
+                </button>
+              <% end %>
+            </div>
+          </div>
+        <% end %>
+
+        <%= if @grammar_lessons != [] do %>
+          <div>
+            <div class="text-xs font-medium text-base-content mb-1">
+              {gettext("Grammar lessons")}
+            </div>
+            <div class="flex flex-wrap gap-2">
+              <%= for lesson <- @grammar_lessons do %>
+                <% selected = lesson.id in @selected_grammar_ids %>
+                <button
+                  type="button"
+                  phx-click="toggle_ai_context_grammar_lesson"
+                  phx-value-lesson-id={lesson.id}
+                  class={[
+                    "badge badge-lg cursor-pointer transition-colors",
+                    selected && "badge-primary",
+                    not selected && "badge-outline"
+                  ]}
+                >
+                  {lesson.title}
+                </button>
+              <% end %>
+            </div>
+          </div>
+        <% end %>
+      </div>
+    <% end %>
+    """
+  end
+
+  defp finish_image_sentence_input_save(socket, message) do
+    test = socket.assigns.test
+    steps = Tests.list_test_steps(test.id)
+    test = Tests.get_test!(test.id)
+
+    {:noreply,
+     socket
+     |> assign(:show_step_form, false)
+     |> assign(:step_changeset, nil)
+     |> assign(:step_form, nil)
+     |> assign(:steps, steps)
+     |> assign(:step_count, length(steps))
+     |> assign(:test, test)
+     |> assign(:extracted_image_sentence_input, nil)
+     |> assign(:image_sentence_inputs_image_path, nil)
+     |> reset_attempts_flash(test, message)}
+  end
+
+  defp normalize_extracted_sub_field("alt_answers", value) when is_binary(value) do
+    value
+    |> String.split("\n")
+    |> Enum.map(&String.trim/1)
+    |> Enum.reject(&(&1 == ""))
+  end
+
+  defp normalize_extracted_sub_field("points", value) when is_binary(value) do
+    case Integer.parse(String.trim(value)) do
+      {n, _} when n > 0 -> n
+      _ -> 5
+    end
+  end
+
+  defp normalize_extracted_sub_field(_field, value), do: value
+
+  defp build_ai_context(socket) do
+    lessons =
+      socket.assigns.ai_context_lessons
+      |> Enum.filter(&(&1.id in socket.assigns.selected_ai_context_lesson_ids))
+
+    grammar_lessons =
+      socket.assigns.ai_context_grammar_lessons
+      |> Enum.filter(&(&1.id in socket.assigns.selected_ai_context_grammar_ids))
+
+    vocab_parts =
+      for lesson <- lessons do
+        words =
+          for clw <- lesson.custom_lesson_words || [],
+              word = clw.word do
+            "#{word.text} (#{word.reading}) — #{word.meaning}"
+          end
+
+        "Lesson \"#{lesson.title}\":\n" <> Enum.join(words, "\n")
+      end
+
+    grammar_parts =
+      for lesson <- grammar_lessons do
+        steps =
+          for step <- lesson.grammar_lesson_steps || [] do
+            explanation =
+              (step.explanation || "")
+              |> String.slice(0, 300)
+
+            "- #{step.title}: #{explanation}"
+          end
+
+        "Grammar lesson \"#{lesson.title}\":\n" <> Enum.join(steps, "\n")
+      end
+
+    (vocab_parts ++ grammar_parts)
+    |> Enum.reject(&(&1 == ""))
+    |> Enum.join("\n\n")
+  end
+
   defp format_question_type(:multichoice), do: gettext("Multiple Choice")
   defp format_question_type(:picture_multichoice), do: gettext("Picture Multiple Choice")
   defp format_question_type(:reading_text), do: gettext("Reading")
   defp format_question_type(:fill), do: gettext("Fill in Blank")
   defp format_question_type(:writing), do: gettext("Writing")
   defp format_question_type(:writing_fill_in), do: gettext("Writing Fill In")
+  defp format_question_type(:image_sentence_inputs), do: gettext("Image Sentence Inputs")
   defp format_question_type(:grammar_make_question_answer), do: gettext("Make Question & Answer")
   defp format_question_type(:listening), do: gettext("Listening")
   defp format_question_type(other), do: to_string(other)
