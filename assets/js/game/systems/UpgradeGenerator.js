@@ -144,6 +144,12 @@ export function isValidFor(player, card) {
       if (next === current) return false
     }
   }
+  // Profile overrides are no-ops when that charm is already socketed (charm
+  // scaling is applied on top of the base again — identical values).
+  if (card.type === 'weapon_profile' && card.effect?.charmId &&
+      (player.weapon?.socketCharmIds || []).includes(card.effect.charmId)) return false
+  if (card.type === 'shield_profile' && card.effect?.charmId &&
+      (player.shield?.socketCharmIds || []).includes(card.effect.charmId)) return false
   return true
 }
 

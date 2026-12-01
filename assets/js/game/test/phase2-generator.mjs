@@ -95,6 +95,11 @@ console.log('weighting')
   const stab = UPGRADES_BY_ID['quick_stab_unlock']
   check('weapon profile family raises weight', computeWeight(sharpOwner, stab) > computeWeight(fresh, stab),
     `${computeWeight(sharpOwner, stab)} vs ${computeWeight(fresh, stab)}`)
+  const sharpCard = UPGRADES_BY_ID['sharp_weapon']
+  const socketed = freshPlayer()
+  socketed.weapon.socketCharmIds[0] = 'sharp_charm_sword'
+  check('sharp_weapon not offered when charm socketed', !isValidFor(socketed, sharpCard))
+  check('sharp_weapon offered without charm', isValidFor(fresh, sharpCard))
 }
 
 console.log('knowledge effects (generator side)')

@@ -643,7 +643,7 @@ defmodule MedoruWeb.UserWhiteBoardLive do
                               >
                                 {gettext("Reply")}
                               </button>
-                              <%= if comment.user_id == @current_scope.current_user.id do %>
+                              <%= if @current_scope.current_user && comment.user_id == @current_scope.current_user.id do %>
                                 <button
                                   phx-click="delete_comment"
                                   phx-value-id={comment.id}

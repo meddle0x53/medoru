@@ -285,11 +285,17 @@ defmodule MedoruWeb.KanjiMasterLive do
           data-start-coins={@start_coins}
           data-start-lives="20"
           data-start-hints="5"
-          data-question-template={gettext("Draw the kanji in %{word}（%{reading}）— %{meaning}")}
+          data-question-template={
+            gettext("Draw the kanji in %{word}（%{reading}）— %{meaning}",
+              word: "%{word}",
+              reading: "%{reading}",
+              meaning: "%{meaning}"
+            )
+          }
           data-question-fallback={gettext("Draw the kanji with these readings")}
           data-kun-label={gettext("KUN")}
           data-on-label={gettext("ON")}
-          data-status-stroke-label={gettext("Stroke %{n}")}
+          data-status-stroke-label={gettext("Stroke %{n}", n: "%{n}")}
           data-status-none-label={gettext("No upgrade")}
           data-perfect-label={gettext("Perfect!")}
           data-boss-label={gettext("Boss")}

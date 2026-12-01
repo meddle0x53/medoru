@@ -1,10 +1,10 @@
-const CACHE_NAME = "medoru-v597";
+const CACHE_NAME = "medoru-v600";
 const STATIC_ASSETS = [
   "/manifest.json",
   "/assets/css/app.css",
   "/assets/js/app.js",
   "/assets/js/phaser.min.js",
-  "/assets/js/game.js?v=631",
+  "/assets/js/game.js?v=634",
   "/images/pwa-icon-192.png",
   "/images/pwa-icon-512.png",
 ];

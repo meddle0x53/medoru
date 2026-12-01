@@ -43,6 +43,9 @@ config :phoenix,
 # OpenAI configuration (mocked in tests)
 config :medoru, :openai_api_key, nil
 config :medoru, :openai_model, "gpt-4o-mini"
+# Read-through ETS caching in Medoru.Grammar.ReadingConverter is disabled in
+# tests so async tests inserting words/kanji don't see stale cache entries.
+config :medoru, :cache_reading_converter, false
 config :medoru, :openai_tts_model, "gpt-4o-mini-tts"
 config :medoru, :openai_tts_voice, "shimmer"
 config :medoru, :openai_tts_speed, 0.9

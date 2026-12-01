@@ -482,6 +482,19 @@ defmodule MedoruWeb.UserWhiteBoardLiveTest do
       refute html =~ "Delete me"
     end
 
+    test "guest can view a post with comments", %{conn: conn} do
+      owner = owner_fixture()
+      post = post_fixture(%{user: owner, visibility: "public"})
+
+      {:ok, _comment} =
+        WhiteBoard.create_comment(%{post_id: post.id, user_id: owner.id, content: "Guest visible"})
+
+      {:ok, _view, html} = live(conn, ~p"/users/#{owner.id}/white-board")
+
+      assert html =~ "Guest visible"
+      refute html =~ "phx-click=\"delete_comment\""
+    end
+
     test "guest cannot see comment form", %{conn: conn} do
       owner = owner_fixture()
       post_fixture(%{user: owner, visibility: "public"})

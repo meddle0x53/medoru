@@ -130,7 +130,17 @@ defmodule MedoruWeb.GameApiController do
     save_data = params["save_data"] || %{}
     version = params["version"] || 1
 
-    case GameSaves.save_user_save(user.id, %{save_data: save_data, version: version}) do
+    # Meta progression (currencies, roll inventory, learned abilities) is
+    # monotonic across devices: merge with max/union instead of letting a
+    # stale blob from another device clobber it. Everything else stays
+    # last-writer-wins.
+    merged_data =
+      case GameSaves.get_user_save(user.id) do
+        nil -> save_data
+        existing -> merge_meta(existing.save_data || %{}, save_data)
+      end
+
+    case GameSaves.save_user_save(user.id, %{save_data: merged_data, version: version}) do
       {:ok, save} ->
         json(conn, %{status: "ok", updated_at: save.updated_at})
 
@@ -141,6 +151,48 @@ defmodule MedoruWeb.GameApiController do
         conn
         |> put_status(:unprocessable_entity)
         |> json(%{status: "error", errors: errors})
+    end
+  end
+
+  # Meta keys that only ever grow (or shrink through explicit, promptly
+  # uploaded events) are merged across devices so last-writer-wins on the
+  # whole blob cannot erase purchases made on another device.
+  @meta_numeric_keys ["ouroScales", "ouroEssence", "ouroSource"]
+  @meta_map_keys ["rollInventory", "purchasedRolls"]
+
+  defp merge_meta(existing, incoming) do
+    base = Map.merge(existing, incoming)
+
+    base =
+      Enum.reduce(@meta_numeric_keys, base, fn key, acc ->
+        case {existing[key], incoming[key]} do
+          {a, b} when is_number(a) and is_number(b) -> Map.put(acc, key, max(a, b))
+          _ -> acc
+        end
+      end)
+
+    base =
+      Enum.reduce(@meta_map_keys, base, fn key, acc ->
+        case {existing[key], incoming[key]} do
+          {a, b} when is_map(a) and is_map(b) ->
+            counts =
+              Map.merge(a, b, fn _k, x, y ->
+                if is_number(x) and is_number(y), do: max(x, y), else: y
+              end)
+
+            Map.put(acc, key, counts)
+
+          _ ->
+            acc
+        end
+      end)
+
+    case {existing["knownActionIds"], incoming["knownActionIds"]} do
+      {a, b} when is_list(a) and is_list(b) ->
+        Map.put(base, "knownActionIds", Enum.uniq(a ++ b))
+
+      _ ->
+        base
     end
   end
 end

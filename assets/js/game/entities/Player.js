@@ -875,6 +875,15 @@ export default class Player extends Character {
         for (const tier of ['common', 'uncommon', 'rare', 'epic']) {
           if (typeof loadout.rollInventory[tier] !== 'number') loadout.rollInventory[tier] = 0
         }
+        // Refill model: home-shop (scales) purchases are permanent — the
+        // inventory refills to this baseline every run. Pre-refill saves only
+        // had the inventory, so seed the baseline from it.
+        if (!loadout.purchasedRolls || typeof loadout.purchasedRolls !== 'object') {
+          loadout.purchasedRolls = { ...loadout.rollInventory }
+        }
+        for (const tier of ['common', 'uncommon', 'rare', 'epic']) {
+          if (typeof loadout.purchasedRolls[tier] !== 'number') loadout.purchasedRolls[tier] = 0
+        }
         // Migration: ensure Use Item is active by default (it has its own slot).
         if (!Array.isArray(loadout.activeActionIds)) {
           loadout.activeActionIds = ['forward_slash', 'setup_defence', 'shield_parry', 'use_item']
@@ -1754,8 +1763,11 @@ export default class Player extends Character {
       unlockedAbilityIds: this.loadout?.unlockedAbilityIds ?? getDefaultUnlockedAbilityIds(),
       permanentWeaponLevel: this.loadout?.permanentWeaponLevel ?? 0,
       permanentShieldLevel: this.loadout?.permanentShieldLevel ?? 0,
-      // Rolls inventory survives runs and death (meta progression).
-      rollInventory: this.loadout?.rollInventory || { common: 0, uncommon: 0, rare: 0, epic: 0 },
+      // Roll refill model: home-shop purchases are permanent meta and the
+      // inventory refills to that baseline every run; gold-bought rolls are
+      // one-shot and do not refill.
+      purchasedRolls: this.loadout?.purchasedRolls || { common: 0, uncommon: 0, rare: 0, epic: 0 },
+      rollInventory: { ...(this.loadout?.purchasedRolls || { common: 0, uncommon: 0, rare: 0, epic: 0 }) },
       // Charms purchased with Ouro Essence (meta currency) persist across
       // runs; in-run gold purchases stay run-scoped.
       permanentCharmIds: this.loadout?.permanentCharmIds ?? [],
@@ -2056,6 +2068,15 @@ export default class Player extends Character {
       this.loadout.rollInventory = { common: 0, uncommon: 0, rare: 0, epic: 0 }
     }
     this.loadout.rollInventory[tier] = (this.loadout.rollInventory[tier] || 0) + 1
+    // Scales (home shop) purchases are permanent meta: they raise the
+    // per-run refill baseline in addition to the current inventory. Gold
+    // (rest camp) purchases are one-shot and stay run-scoped.
+    if (currency === 'scales') {
+      if (!this.loadout.purchasedRolls || typeof this.loadout.purchasedRolls !== 'object') {
+        this.loadout.purchasedRolls = { common: 0, uncommon: 0, rare: 0, epic: 0 }
+      }
+      this.loadout.purchasedRolls[tier] = (this.loadout.purchasedRolls[tier] || 0) + 1
+    }
     this.saveLoadout()
     return { ok: true, tier, price, currency }
   }
@@ -2068,6 +2089,10 @@ export default class Player extends Character {
     if ((inventory[tier] || 0) <= 0) return { ok: false, reason: 'No rolls of that tier in inventory.' }
     inventory[tier] -= 1
     this.saveLoadout()
+    // Consumption must reach the server promptly: the server merges roll
+    // counts with max, so a delayed upload from another device could
+    // otherwise resurrect an already-spent roll.
+    this.uploadSave()
     return { ok: true, tier }
   }
 

@@ -91,10 +91,18 @@ export function apply(player, upgradeId) {
       break
     }
     case 'weapon_profile': {
+      // A socketed charm already applies its scaling — the override would be
+      // a no-op, so refuse instead of silently wasting the card.
+      if (effect.charmId && (player.weapon?.socketCharmIds || []).includes(effect.charmId)) {
+        return { ok: false, reason: 'That charm is already socketed in your weapon.' }
+      }
       loadout.weaponProfileOverride = effect.charmId || null
       break
     }
     case 'shield_profile': {
+      if (effect.charmId && (player.shield?.socketCharmIds || []).includes(effect.charmId)) {
+        return { ok: false, reason: 'That charm is already socketed in your shield.' }
+      }
       loadout.shieldProfileOverride = effect.charmId || null
       break
     }

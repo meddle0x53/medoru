@@ -63,6 +63,12 @@ console.log('weapon profile conversion')
   check('heavy excluded after sharp', !heavy.ok, heavy.reason)
   check('fire excluded after sharp', !apply(p, 'fire_weapon').ok)
   check('override charm id stored', p.loadout.weaponProfileOverride === 'sharp_charm_sword')
+  const socketed = freshPlayer()
+  socketed.weapon.socketCharmIds[0] = 'sharp_charm_sword'
+  const dead = apply(socketed, 'sharp_weapon')
+  check('sharp_weapon refused when charm socketed', !dead.ok, dead.reason)
+  check('no override stored when refused', socketed.loadout.weaponProfileOverride === null,
+    String(socketed.loadout.weaponProfileOverride))
 }
 
 console.log('ability modifiers')
@@ -113,19 +119,26 @@ console.log('rolls')
   check('buy rare w/ scales', p.buyRoll('rare', 'scales').ok)
   check('scales deducted 18', p.loadout.ouroScales === s0 - 18, `${p.loadout.ouroScales}`)
   check('inventory rare 1', p.loadout.rollInventory.rare === 1)
+  check('scales purchase raises refill baseline', p.loadout.purchasedRolls.rare === 1)
   check('buy common w/ gold', p.buyRoll('common', 'gold').ok)
   check('gold deducted 50', p.loadout.gold === 950)
+  check('gold purchase does NOT raise baseline', p.loadout.purchasedRolls.common === 0,
+    JSON.stringify(p.loadout.purchasedRolls))
   p.loadout.ouroScales = 3
   check('insufficient funds', !p.buyRoll('epic', 'scales').ok)
   p.loadout.ouroScales = 82
 
   check('no activeRoll state', p.loadout.activeRoll === undefined)
   check('useRoll decrements inventory', p.useRoll('rare').ok && p.loadout.rollInventory.rare === 0)
+  check('useRoll leaves baseline intact', p.loadout.purchasedRolls.rare === 1)
   check('useRoll refuses empty inventory', !p.useRoll('rare').ok)
   check('useRoll validates tier', !p.useRoll('legendary').ok)
 
   p.resetToFreshHero()
-  check('reset keeps rollInventory', p.loadout.rollInventory.rare === 0 && p.loadout.rollInventory.common === 1, JSON.stringify(p.loadout.rollInventory))
+  check('reset refills inventory from baseline (used rare roll back)',
+    p.loadout.rollInventory.rare === 1 && p.loadout.rollInventory.common === 0,
+    JSON.stringify(p.loadout.rollInventory))
+  check('baseline survives reset', p.loadout.purchasedRolls.rare === 1)
   check('reset leaves no activeRoll', p.loadout.activeRoll === undefined)
   check('reset wipes runUpgrades', Array.isArray(p.loadout.runUpgrades) && p.loadout.runUpgrades.length === 0)
   check('reset wipes kanjiTiers', JSON.stringify(p.loadout.kanjiTiers) === '{}')

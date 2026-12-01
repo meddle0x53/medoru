@@ -77,6 +77,33 @@ const ShareAsPicture = {
       this.el.disabled = true
       this.el.innerHTML = `<span class="loading loading-spinner loading-xs"></span>`
 
+      // Pre-flight: fetch every image inside the target first. html-to-image
+      // swallows per-image fetch failures and leaves a blank in the PNG, so
+      // log each image's status here to make such failures visible.
+      const imgs = target.querySelectorAll("img")
+      await Promise.all(
+        Array.from(imgs).map(async (img) => {
+          const src = img.currentSrc || img.src
+          if (!src || src.startsWith("data:")) return
+          try {
+            const r = await fetch(src)
+            if (!r.ok) {
+              console.error(`[export] image fetch ${r.status} for ${src}`)
+            } else {
+              console.log(`[export] image fetch OK ${r.status} for ${src}`)
+            }
+          } catch (err) {
+            console.error(`[export] image fetch FAILED: ${err.message} for ${src}`)
+          }
+        })
+      )
+
+      Array.from(imgs).forEach((img) => {
+        if ((img.currentSrc || img.src) && img.naturalWidth === 0) {
+          console.warn("[export] image not loaded in DOM:", img.currentSrc || img.src)
+        }
+      })
+
       try {
         const dataUrl = await toPng(target, {
           pixelRatio: 2,

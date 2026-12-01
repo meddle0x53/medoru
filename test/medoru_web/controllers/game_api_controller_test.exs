@@ -71,6 +71,89 @@ defmodule MedoruWeb.GameApiControllerTest do
       assert save.save_data["ouroScales"] == 99
       assert save.version == 2
     end
+
+    test "merges meta currencies with max instead of clobbering", %{conn: conn, user: user} do
+      GameSaves.save_user_save(user.id, %{
+        save_data: %{"ouroScales" => 50, "ouroEssence" => 10, "ouroSource" => 3},
+        version: 1
+      })
+
+      # A stale blob from another device that never saw the purchases.
+      conn =
+        post(conn, ~p"/api/game/save", %{
+          "save_data" => %{"ouroScales" => 20, "ouroEssence" => 30, "ouroSource" => 1},
+          "version" => 1
+        })
+
+      assert json_response(conn, 200)["status"] == "ok"
+
+      save = GameSaves.get_user_save(user.id)
+      assert save.save_data["ouroScales"] == 50
+      assert save.save_data["ouroEssence"] == 30
+      assert save.save_data["ouroSource"] == 3
+    end
+
+    test "merges roll inventory per tier with max", %{conn: conn, user: user} do
+      GameSaves.save_user_save(user.id, %{
+        save_data: %{
+          "rollInventory" => %{"common" => 2, "rare" => 1},
+          "purchasedRolls" => %{"common" => 3}
+        },
+        version: 1
+      })
+
+      conn =
+        post(conn, ~p"/api/game/save", %{
+          "save_data" => %{
+            "rollInventory" => %{"common" => 0, "uncommon" => 3},
+            "purchasedRolls" => %{"rare" => 2}
+          },
+          "version" => 1
+        })
+
+      assert json_response(conn, 200)["status"] == "ok"
+
+      save = GameSaves.get_user_save(user.id)
+      assert save.save_data["rollInventory"] == %{"common" => 2, "uncommon" => 3, "rare" => 1}
+      assert save.save_data["purchasedRolls"] == %{"common" => 3, "rare" => 2}
+    end
+
+    test "unions known ability ids", %{conn: conn, user: user} do
+      GameSaves.save_user_save(user.id, %{
+        save_data: %{"knownActionIds" => ["a", "b"]},
+        version: 1
+      })
+
+      conn =
+        post(conn, ~p"/api/game/save", %{
+          "save_data" => %{"knownActionIds" => ["b", "c"]},
+          "version" => 1
+        })
+
+      assert json_response(conn, 200)["status"] == "ok"
+
+      save = GameSaves.get_user_save(user.id)
+      assert Enum.sort(save.save_data["knownActionIds"]) == ["a", "b", "c"]
+    end
+
+    test "non-meta keys stay last-writer-wins", %{conn: conn, user: user} do
+      GameSaves.save_user_save(user.id, %{
+        save_data: %{"gold" => 500, "mapIndex" => 2},
+        version: 1
+      })
+
+      conn =
+        post(conn, ~p"/api/game/save", %{
+          "save_data" => %{"gold" => 5, "mapIndex" => 3},
+          "version" => 1
+        })
+
+      assert json_response(conn, 200)["status"] == "ok"
+
+      save = GameSaves.get_user_save(user.id)
+      assert save.save_data["gold"] == 5
+      assert save.save_data["mapIndex"] == 3
+    end
   end
 
   describe "POST /api/game/run-result" do
