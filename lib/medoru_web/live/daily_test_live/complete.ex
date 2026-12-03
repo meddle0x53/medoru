@@ -255,6 +255,21 @@ defmodule MedoruWeb.DailyTestLive.Complete do
           _ -> question
         end
 
+      String.starts_with?(question, "__MSG_WHAT_WORD_MEANS__|") ->
+        case String.split(question, "|") do
+          [_, meaning] ->
+            gettext("Which Japanese word means '%{meaning}'?", meaning: meaning)
+
+          _ ->
+            question
+        end
+
+      String.starts_with?(question, "__MSG_TYPE_WORD_FOR_MEANING__|") ->
+        case String.split(question, "|") do
+          [_, meaning] -> gettext("Type the Japanese word for '%{meaning}'", meaning: meaning)
+          _ -> question
+        end
+
       true ->
         question
     end

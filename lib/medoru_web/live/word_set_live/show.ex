@@ -677,6 +677,29 @@ defmodule MedoruWeb.WordSetLive.Show do
           </div>
         <% end %>
 
+        <%!-- Flashcards Section --%>
+        <div class="card bg-base-100 border border-base-300 mb-8">
+          <div class="card-body">
+            <h2 class="text-lg font-semibold text-base-content mb-4">
+              {gettext("Flashcards")}
+            </h2>
+            <div class="flex flex-col sm:flex-row items-start sm:items-center gap-4">
+              <p class="text-secondary flex-1">
+                {gettext(
+                  "Flip through the words of this set as flashcards with word, reading, audio, picture and meanings."
+                )}
+              </p>
+              <.link
+                navigate={~p"/words/sets/#{@word_set.id}/flashcards"}
+                class="px-4 py-2 bg-primary hover:bg-primary/90 text-primary-content rounded-lg font-medium transition-colors"
+              >
+                <.icon name="hero-rectangle-stack" class="w-4 h-4 inline mr-1" />
+                {gettext("Study")}
+              </.link>
+            </div>
+          </div>
+        </div>
+
         <%!-- Words List --%>
         <div class="card bg-base-100 border border-base-300">
           <div class="card-body">

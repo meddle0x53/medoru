@@ -968,6 +968,19 @@ body:has(.classroom-chat-tab) footer {
   transform: rotateY(0deg);
 }
 
+/* Flashcard viewer: every card must be the SAME fixed size regardless of
+   content. The stage sets a fixed width; capping the grid row at the
+   container height lets the 5/7 aspect-ratio win over content (same trick
+   as the square variant above), and the faces clip whatever overflows. */
+#flashcard-stage .word-book-card-inner {
+  min-height: 0;
+  grid-template-rows: minmax(0, 1fr);
+}
+
+#flashcard-stage .word-book-card-face {
+  overflow: hidden;
+}
+
 /* Word Book public presentation (flipbook) */
 
 .wb-present {

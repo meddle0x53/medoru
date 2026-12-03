@@ -42,6 +42,11 @@ defmodule MedoruWeb.WordBookCard do
     default: nil,
     doc: "optional book-level text shown above the word on every card face"
 
+  attr :flipped, :any,
+    default: nil,
+    doc:
+      "nil = uncontrolled CSS flip on click (default); true/false = caller controls the flip state and click handling"
+
   @doc """
   Renders one flippable vocabulary card for the given word.
   """
@@ -51,8 +56,12 @@ defmodule MedoruWeb.WordBookCard do
       <div class="word-book-card">
         <div
           id={"#{@id}-inner"}
-          class={["word-book-card-inner", shape_class(@card_shape)]}
-          phx-click={JS.toggle_class("word-book-card-flipped")}
+          class={[
+            "word-book-card-inner",
+            shape_class(@card_shape),
+            @flipped == true && "word-book-card-flipped"
+          ]}
+          phx-click={@flipped == nil && JS.toggle_class("word-book-card-flipped")}
         >
           <div
             id={"#{@id}-front"}

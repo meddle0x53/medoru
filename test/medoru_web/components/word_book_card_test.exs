@@ -69,6 +69,35 @@ defmodule MedoruWeb.WordBookCardTest do
     assert html =~ "event.stopPropagation()"
   end
 
+  test "flipped attr controls the flipped class and disables the JS toggle" do
+    word = %Word{id: Ecto.UUID.generate(), text: "水", reading: "みず", meaning: "water"}
+
+    controlled =
+      render_component(&MedoruWeb.WordBookCard.card/1,
+        id: "ctl-card",
+        word: word,
+        flipped: true
+      )
+
+    assert controlled =~ ~r/word-book-card-inner[^"]*word-book-card-flipped/
+    refute controlled =~ ~s(phx-click="[[&quot;toggle&quot;)
+
+    unflipped =
+      render_component(&MedoruWeb.WordBookCard.card/1,
+        id: "ctl-card",
+        word: word,
+        flipped: false
+      )
+
+    refute unflipped =~ ~r/word-book-card-inner[^"]*word-book-card-flipped/
+
+    uncontrolled =
+      render_component(&MedoruWeb.WordBookCard.card/1, id: "unctl-card", word: word)
+
+    refute uncontrolled =~ ~r/word-book-card-inner[^"]*word-book-card-flipped/
+    assert uncontrolled =~ "toggle"
+  end
+
   test "reading-only face does not leak example sentences" do
     word = %Word{
       id: Ecto.UUID.generate(),

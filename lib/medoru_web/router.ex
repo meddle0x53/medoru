@@ -51,6 +51,7 @@ defmodule MedoruWeb.Router do
       live "/:id/test-config", WordSetLive.TestConfig
       live "/:id/test", WordSetLive.Test
       live "/:id/cards", WordSetLive.CardGame
+      live "/:id/flashcards", WordSetLive.Flashcards
     end
   end
 

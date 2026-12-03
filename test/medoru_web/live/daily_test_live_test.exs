@@ -350,6 +350,41 @@ defmodule MedoruWeb.DailyTestLiveTest do
       assert answer.is_correct
     end
 
+    test "completion page translates meaning-first question keys", %{
+      conn: conn,
+      daily_test: daily_test
+    } do
+      {:ok, view, _html} = live(conn, ~p"/daily-test")
+
+      mc_step =
+        Enum.find(daily_test.test_steps, &(&1.question_data["type"] == "meaning_to_word"))
+
+      view
+      |> element("button[phx-value-answer='#{mc_step.correct_answer}']")
+      |> render_click()
+
+      view
+      |> element("button", "Submit Answer")
+      |> render_click()
+
+      view
+      |> element("input[phx-change='update_answer']")
+      |> render_change(%{"text_answer" => mc_step.question_data["word_text"]})
+
+      result =
+        view
+        |> element("form#meaning-to-text-form")
+        |> render_submit(%{})
+
+      assert {:error, {:live_redirect, %{to: "/daily-test/complete"}}} = result
+
+      {:ok, _view, html} = live(conn, ~p"/daily-test/complete")
+
+      assert html =~ "Which Japanese word means"
+      refute html =~ "__MSG_WHAT_WORD_MEANS__"
+      refute html =~ "__MSG_TYPE_WORD_FOR_MEANING__"
+    end
+
     test "meaning_to_text submits via the form on Enter", %{
       conn: conn,
       user: user,

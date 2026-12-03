@@ -136,6 +136,21 @@ defmodule Medoru.Learning.WordSets do
   end
 
   @doc """
+  Returns all words of a word set, ordered by position.
+  """
+  def list_words_for_set(id) do
+    Repo.all(
+      from(w in Word,
+        join: wsw in WordSetWord,
+        on: wsw.word_id == w.id,
+        where: wsw.word_set_id == ^id,
+        order_by: [asc: wsw.position],
+        preload: [:word_kanjis]
+      )
+    )
+  end
+
+  @doc """
   Returns the IDs of word sets owned by the given user that contain the given word.
   """
   def list_word_set_ids_for_word(user_id, word_id) do

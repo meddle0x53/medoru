@@ -69,7 +69,7 @@ msgstr ""
 #: lib/medoru_web/live/teacher/custom_lesson_live/edit.ex:688
 #: lib/medoru_web/live/word_book_live/design.ex:588
 #: lib/medoru_web/live/word_book_live/show.ex:524
-#: lib/medoru_web/live/word_set_live/show.ex:715
+#: lib/medoru_web/live/word_set_live/show.ex:738
 #, elixir-autogen, elixir-format
 msgid "Add Words"
 msgstr ""
@@ -167,7 +167,7 @@ msgstr ""
 
 #: lib/medoru_web/live/classroom_live/custom_lesson_test.ex:839
 #: lib/medoru_web/live/lesson_test_live/show.ex:756
-#: lib/medoru_web/live/lesson_test_live/show.ex:1276
+#: lib/medoru_web/live/lesson_test_live/show.ex:1290
 #: lib/medoru_web/live/word_live/show.html.heex:10
 #: lib/medoru_web/live/word_live/show.html.heex:10
 #: lib/medoru_web/live/word_live/show.html.heex:306
@@ -189,9 +189,9 @@ msgstr ""
 msgid "Back to Lessons"
 msgstr ""
 
-#: lib/medoru_web/live/classroom_live/test.ex:1664
-#: lib/medoru_web/live/classroom_live/test_results.ex:338
-#: lib/medoru_web/live/classroom_live/test_results.ex:642
+#: lib/medoru_web/live/classroom_live/test.ex:1758
+#: lib/medoru_web/live/classroom_live/test_results.ex:415
+#: lib/medoru_web/live/classroom_live/test_results.ex:813
 #, elixir-autogen, elixir-format
 msgid "Back to Tests"
 msgstr ""
@@ -246,7 +246,7 @@ msgstr ""
 #: lib/medoru_web/live/admin/word_live/form/form_template.html.heex:793
 #: lib/medoru_web/live/admin/word_live/form/form_template.html.heex:963
 #: lib/medoru_web/live/admin/word_live/index/index.html.heex:71
-#: lib/medoru_web/live/classroom_game_live/play.ex:1275
+#: lib/medoru_web/live/classroom_game_live/play.ex:1296
 #: lib/medoru_web/live/classroom_live/show.ex:1995
 #: lib/medoru_web/live/dashboard_live.html.heex:544
 #: lib/medoru_web/live/dashboard_live.html.heex:544
@@ -280,10 +280,11 @@ msgstr ""
 #: lib/medoru_web/live/teacher/kanji_falling_game_live/form.html.heex:343
 #: lib/medoru_web/live/teacher/radical_hunt_game_live/form.html.heex:134
 #: lib/medoru_web/live/teacher/radical_hunt_game_live/form.html.heex:134
-#: lib/medoru_web/live/teacher/test_live/edit.ex:3445
-#: lib/medoru_web/live/teacher/test_live/edit.ex:3551
-#: lib/medoru_web/live/teacher/test_live/edit.ex:3648
-#: lib/medoru_web/live/teacher/test_live/edit.ex:3780
+#: lib/medoru_web/live/teacher/test_live/edit.ex:3847
+#: lib/medoru_web/live/teacher/test_live/edit.ex:3953
+#: lib/medoru_web/live/teacher/test_live/edit.ex:4050
+#: lib/medoru_web/live/teacher/test_live/edit.ex:4182
+#: lib/medoru_web/live/teacher/test_live/edit.ex:4303
 #: lib/medoru_web/live/teacher/test_live/new.ex:177
 #: lib/medoru_web/live/teacher/test_live/show.ex:195
 #: lib/medoru_web/live/teacher/words_falling_game_live/form.html.heex:344
@@ -358,22 +359,22 @@ msgid "Continue your Japanese learning journey."
 msgstr ""
 
 #: lib/medoru_web/live/daily_test_live/daily_test_live.html.heex:122
-#: lib/medoru_web/live/daily_test_live/daily_test_live.html.heex:206
-#: lib/medoru_web/live/daily_test_live/daily_test_live.html.heex:257
-#: lib/medoru_web/live/daily_test_live/daily_test_live.html.heex:343
-#: lib/medoru_web/live/daily_test_live/daily_test_live.html.heex:427
-#: lib/medoru_web/live/kanji_master_live.ex:439
-#: lib/medoru_web/live/lesson_test_live/show.ex:1203
+#: lib/medoru_web/live/daily_test_live/daily_test_live.html.heex:212
+#: lib/medoru_web/live/daily_test_live/daily_test_live.html.heex:262
+#: lib/medoru_web/live/daily_test_live/daily_test_live.html.heex:348
+#: lib/medoru_web/live/daily_test_live/daily_test_live.html.heex:432
+#: lib/medoru_web/live/kanji_master_live.ex:445
+#: lib/medoru_web/live/lesson_test_live/show.ex:1217
 #: lib/medoru_web/live/teacher/classroom_live/test_preview.ex:1048
 #: lib/medoru_web/live/word_set_live/test.html.heex:206
-#: lib/medoru_web/live/word_set_live/test.html.heex:297
-#: lib/medoru_web/live/word_set_live/test.html.heex:451
-#: lib/medoru_web/live/word_set_live/test.html.heex:635
+#: lib/medoru_web/live/word_set_live/test.html.heex:302
+#: lib/medoru_web/live/word_set_live/test.html.heex:456
+#: lib/medoru_web/live/word_set_live/test.html.heex:640
 #, elixir-autogen, elixir-format
 msgid "Continue →"
 msgstr ""
 
-#: lib/medoru_web/live/classroom_live/test_results.ex:401
+#: lib/medoru_web/live/classroom_live/test_results.ex:478
 #: lib/medoru_web/live/lesson_test_live/complete.ex:70
 #: lib/medoru_web/live/teacher/classroom_live/test_preview.ex:622
 #: lib/medoru_web/live/word_set_live/test.html.heex:21
@@ -381,14 +382,14 @@ msgstr ""
 msgid "Correct"
 msgstr ""
 
-#: lib/medoru_web/live/classroom_live/test_results.ex:475
+#: lib/medoru_web/live/classroom_live/test_results.ex:580
 #, elixir-autogen, elixir-format
 msgid "Correct Answer:"
 msgstr ""
 
 #: lib/medoru_web/live/classroom_live/custom_lesson_test.ex:1167
-#: lib/medoru_web/live/daily_test_live/daily_test_live.html.heex:661
-#: lib/medoru_web/live/lesson_test_live/show.ex:1291
+#: lib/medoru_web/live/daily_test_live/daily_test_live.html.heex:666
+#: lib/medoru_web/live/lesson_test_live/show.ex:1305
 #, elixir-autogen, elixir-format
 msgid "Correct! Well done."
 msgstr ""
@@ -479,8 +480,8 @@ msgstr ""
 
 #: lib/medoru_web/components/layouts.ex:102
 #: lib/medoru_web/components/layouts.ex:242
-#: lib/medoru_web/live/daily_card_game_live.ex:343
-#: lib/medoru_web/live/daily_card_game_live.ex:377
+#: lib/medoru_web/live/daily_card_game_live.ex:353
+#: lib/medoru_web/live/daily_card_game_live.ex:387
 #: lib/medoru_web/live/daily_kanji_test_live.ex:86
 #: lib/medoru_web/live/daily_radical_hunt_live/index.html.heex:21
 #: lib/medoru_web/live/lesson_test_live/complete.ex:112
@@ -557,8 +558,8 @@ msgstr ""
 msgid "Error recording answer"
 msgstr ""
 
-#: lib/medoru_web/live/classroom_live/test.ex:872
-#: lib/medoru_web/live/classroom_live/test.ex:956
+#: lib/medoru_web/live/classroom_live/test.ex:895
+#: lib/medoru_web/live/classroom_live/test.ex:979
 #: lib/medoru_web/live/daily_test_live.ex:213
 #: lib/medoru_web/live/daily_test_live.ex:308
 #: lib/medoru_web/live/daily_test_live.ex:347
@@ -576,13 +577,13 @@ msgstr ""
 msgid "Examples (one per line, max 5)"
 msgstr ""
 
-#: lib/medoru_web/live/classroom_live/test_results.ex:372
+#: lib/medoru_web/live/classroom_live/test_results.ex:449
 #, elixir-autogen, elixir-format
 msgid "Excellent!"
 msgstr ""
 
 #: lib/medoru_web/live/classroom_live/custom_lesson.ex:1108
-#: lib/medoru_web/live/classroom_live/test_results.ex:486
+#: lib/medoru_web/live/classroom_live/test_results.ex:591
 #, elixir-autogen, elixir-format
 msgid "Explanation:"
 msgstr ""
@@ -639,23 +640,24 @@ msgstr ""
 msgid "Failed to start test."
 msgstr ""
 
-#: lib/medoru_web/live/classroom_live/test.ex:1490
+#: lib/medoru_web/live/classroom_live/test.ex:1584
 #, elixir-autogen, elixir-format
 msgid "Failed to submit answer."
 msgstr ""
 
-#: lib/medoru_web/live/classroom_live/test.ex:551
-#: lib/medoru_web/live/classroom_live/test.ex:759
-#: lib/medoru_web/live/classroom_live/test.ex:796
-#: lib/medoru_web/live/classroom_live/test.ex:869
-#: lib/medoru_web/live/classroom_live/test.ex:953
-#: lib/medoru_web/live/classroom_live/test.ex:1037
-#: lib/medoru_web/live/classroom_live/test.ex:1078
-#: lib/medoru_web/live/classroom_live/test.ex:1118
-#: lib/medoru_web/live/classroom_live/test.ex:1159
-#: lib/medoru_web/live/classroom_live/test.ex:1206
-#: lib/medoru_web/live/classroom_live/test.ex:1261
-#: lib/medoru_web/live/classroom_live/test.ex:1308
+#: lib/medoru_web/live/classroom_live/test.ex:552
+#: lib/medoru_web/live/classroom_live/test.ex:782
+#: lib/medoru_web/live/classroom_live/test.ex:819
+#: lib/medoru_web/live/classroom_live/test.ex:892
+#: lib/medoru_web/live/classroom_live/test.ex:976
+#: lib/medoru_web/live/classroom_live/test.ex:1060
+#: lib/medoru_web/live/classroom_live/test.ex:1101
+#: lib/medoru_web/live/classroom_live/test.ex:1141
+#: lib/medoru_web/live/classroom_live/test.ex:1182
+#: lib/medoru_web/live/classroom_live/test.ex:1229
+#: lib/medoru_web/live/classroom_live/test.ex:1284
+#: lib/medoru_web/live/classroom_live/test.ex:1331
+#: lib/medoru_web/live/classroom_live/test.ex:1390
 #, elixir-autogen, elixir-format
 msgid "Failed to submit answer. Please try again."
 msgstr ""
@@ -670,12 +672,12 @@ msgstr ""
 msgid "Failed to update word."
 msgstr ""
 
-#: lib/medoru_web/live/classroom_live/test.ex:2035
+#: lib/medoru_web/live/classroom_live/test.ex:2174
 #, elixir-autogen, elixir-format
 msgid "Finish Test"
 msgstr ""
 
-#: lib/medoru_web/live/classroom_live/test_results.ex:374
+#: lib/medoru_web/live/classroom_live/test_results.ex:451
 #, elixir-autogen, elixir-format
 msgid "Good Job!"
 msgstr ""
@@ -689,8 +691,8 @@ msgstr ""
 #: lib/medoru_web/live/daily_test_live/daily_test_live.html.heex:104
 #: lib/medoru_web/live/learned_kanji_live/practice_challenge.html.heex:164
 #: lib/medoru_web/live/learned_kanji_live/practice_challenge.html.heex:164
-#: lib/medoru_web/live/lesson_test_live/show.ex:1149
-#: lib/medoru_web/live/lesson_test_live/show.ex:1184
+#: lib/medoru_web/live/lesson_test_live/show.ex:1162
+#: lib/medoru_web/live/lesson_test_live/show.ex:1198
 #: lib/medoru_web/live/lesson_test_live/writing_component.ex:130
 #, elixir-autogen, elixir-format
 msgid "Hint"
@@ -701,15 +703,15 @@ msgstr ""
 msgid "Inactive"
 msgstr ""
 
-#: lib/medoru_web/live/classroom_live/test.ex:1813
-#: lib/medoru_web/live/classroom_live/test_results.ex:405
-#: lib/medoru_web/live/lesson_test_live/show.ex:874
+#: lib/medoru_web/live/classroom_live/test.ex:1907
+#: lib/medoru_web/live/classroom_live/test_results.ex:482
+#: lib/medoru_web/live/lesson_test_live/show.ex:887
 #: lib/medoru_web/live/teacher/classroom_live/test_preview.ex:626
 #: lib/medoru_web/live/teacher/classroom_live/test_preview.ex:762
 #: lib/medoru_web/live/word_set_live/test.html.heex:25
-#: lib/medoru_web/live/word_set_live/test.html.heex:281
-#: lib/medoru_web/live/word_set_live/test.html.heex:429
-#: lib/medoru_web/live/word_set_live/test.html.heex:619
+#: lib/medoru_web/live/word_set_live/test.html.heex:286
+#: lib/medoru_web/live/word_set_live/test.html.heex:434
+#: lib/medoru_web/live/word_set_live/test.html.heex:624
 #, elixir-autogen, elixir-format
 msgid "Incorrect"
 msgstr ""
@@ -765,7 +767,7 @@ msgstr ""
 msgid "Kanji Learned"
 msgstr ""
 
-#: lib/medoru_web/live/classroom_live/test_results.ex:376
+#: lib/medoru_web/live/classroom_live/test_results.ex:453
 #, elixir-autogen, elixir-format
 msgid "Keep Practicing!"
 msgstr ""
@@ -856,7 +858,7 @@ msgstr ""
 msgid "Maximum 500 characters"
 msgstr ""
 
-#: lib/medoru_web/live/classroom_live/test.ex:1951
+#: lib/medoru_web/live/classroom_live/test.ex:2045
 #: lib/medoru_web/live/teacher/classroom_live/test_preview.ex:855
 #, elixir-autogen, elixir-format
 msgid "Meaning (in English):"
@@ -896,7 +898,7 @@ msgstr ""
 msgid "New Custom Lesson"
 msgstr ""
 
-#: lib/medoru_web/live/classroom_live/test.ex:2038
+#: lib/medoru_web/live/classroom_live/test.ex:2177
 #, elixir-autogen, elixir-format
 msgid "Next Question"
 msgstr ""
@@ -929,7 +931,7 @@ msgstr ""
 msgid "No lessons yet"
 msgstr ""
 
-#: lib/medoru_web/live/classroom_live/test.ex:2053
+#: lib/medoru_web/live/classroom_live/test.ex:2192
 #, elixir-autogen, elixir-format
 msgid "No questions available."
 msgstr ""
@@ -942,8 +944,8 @@ msgstr ""
 msgid "No words found"
 msgstr ""
 
-#: lib/medoru_web/live/classroom_live/test_results.ex:442
-#: lib/medoru_web/live/classroom_live/test_results.ex:469
+#: lib/medoru_web/live/classroom_live/test_results.ex:546
+#: lib/medoru_web/live/classroom_live/test_results.ex:574
 #, elixir-autogen, elixir-format
 msgid "Not answered"
 msgstr ""
@@ -959,7 +961,7 @@ msgstr ""
 msgid "Not published"
 msgstr ""
 
-#: lib/medoru_web/live/lesson_test_live/show.ex:1301
+#: lib/medoru_web/live/lesson_test_live/show.ex:1315
 #, elixir-autogen, elixir-format
 msgid "Not quite. Try again later!"
 msgstr ""
@@ -993,7 +995,7 @@ msgstr ""
 msgid "Pick up where you left off with your lessons."
 msgstr ""
 
-#: lib/medoru_web/live/classroom_live/test.ex:895
+#: lib/medoru_web/live/classroom_live/test.ex:918
 #: lib/medoru_web/live/daily_test_live.ex:257
 #: lib/medoru_web/live/lesson_test_live/show.ex:613
 #: lib/medoru_web/live/teacher/classroom_live/test_preview.ex:315
@@ -1071,7 +1073,7 @@ msgid "Published to classroom!"
 msgstr ""
 
 #: lib/medoru_web/live/classroom_live/custom_lesson_test.ex:874
-#: lib/medoru_web/live/classroom_live/test.ex:1687
+#: lib/medoru_web/live/classroom_live/test.ex:1781
 #: lib/medoru_web/live/daily_test_live/daily_test_live.html.heex:47
 #: lib/medoru_web/live/lesson_test_live/show.ex:769
 #: lib/medoru_web/live/teacher/classroom_live/test_preview.ex:684
@@ -1080,18 +1082,18 @@ msgstr ""
 msgid "Question %{current} of %{total}"
 msgstr ""
 
-#: lib/medoru_web/live/classroom_live/test_results.ex:397
-#: lib/medoru_web/live/classroom_live/test_results.ex:612
+#: lib/medoru_web/live/classroom_live/test_results.ex:474
+#: lib/medoru_web/live/classroom_live/test_results.ex:783
 #, elixir-autogen, elixir-format
 msgid "Question %{number}"
 msgstr ""
 
-#: lib/medoru_web/live/classroom_live/test_results.ex:383
+#: lib/medoru_web/live/classroom_live/test_results.ex:460
 #, elixir-autogen, elixir-format
 msgid "Question Review"
 msgstr ""
 
-#: lib/medoru_web/live/classroom_live/test.ex:1965
+#: lib/medoru_web/live/classroom_live/test.ex:2059
 #: lib/medoru_web/live/teacher/classroom_live/test_preview.ex:870
 #, elixir-autogen, elixir-format
 msgid "Reading (in Hiragana):"
@@ -1123,7 +1125,7 @@ msgstr ""
 #: lib/medoru_web/live/kanji_falling_game_live/play.html.heex:25
 #: lib/medoru_web/live/kanji_falling_game_live/play.html.heex:530
 #: lib/medoru_web/live/kanji_falling_game_live/play.html.heex:530
-#: lib/medoru_web/live/kanji_master_live.ex:464
+#: lib/medoru_web/live/kanji_master_live.ex:470
 #: lib/medoru_web/live/lesson_test_live/complete.ex:56
 #: lib/medoru_web/live/teacher/classroom_live/test_preview.ex:634
 #: lib/medoru_web/live/word_set_live/test.html.heex:31
@@ -1166,7 +1168,7 @@ msgid "Settings"
 msgstr ""
 
 #: lib/medoru_web/live/classroom_live/custom_lesson_test.ex:931
-#: lib/medoru_web/live/classroom_live/test.ex:1906
+#: lib/medoru_web/live/classroom_live/test.ex:2000
 #, elixir-autogen, elixir-format
 msgid "Show Hint"
 msgstr ""
@@ -1199,21 +1201,21 @@ msgstr ""
 msgid "Sign out"
 msgstr ""
 
-#: lib/medoru_web/live/classroom_live/test.ex:2047
+#: lib/medoru_web/live/classroom_live/test.ex:2186
 #: lib/medoru_web/live/daily_test_live/daily_test_live.html.heex:114
-#: lib/medoru_web/live/daily_test_live/daily_test_live.html.heex:198
-#: lib/medoru_web/live/daily_test_live/daily_test_live.html.heex:249
-#: lib/medoru_web/live/daily_test_live/daily_test_live.html.heex:335
-#: lib/medoru_web/live/daily_test_live/daily_test_live.html.heex:419
-#: lib/medoru_web/live/daily_test_live/daily_test_live.html.heex:624
-#: lib/medoru_web/live/lesson_test_live/show.ex:1158
-#: lib/medoru_web/live/lesson_test_live/show.ex:1193
-#: lib/medoru_web/live/lesson_test_live/show.ex:1222
-#: lib/medoru_web/live/lesson_test_live/show.ex:1240
-#: lib/medoru_web/live/lesson_test_live/show.ex:1260
+#: lib/medoru_web/live/daily_test_live/daily_test_live.html.heex:202
+#: lib/medoru_web/live/daily_test_live/daily_test_live.html.heex:254
+#: lib/medoru_web/live/daily_test_live/daily_test_live.html.heex:340
+#: lib/medoru_web/live/daily_test_live/daily_test_live.html.heex:424
+#: lib/medoru_web/live/daily_test_live/daily_test_live.html.heex:629
+#: lib/medoru_web/live/lesson_test_live/show.ex:1171
+#: lib/medoru_web/live/lesson_test_live/show.ex:1207
+#: lib/medoru_web/live/lesson_test_live/show.ex:1236
+#: lib/medoru_web/live/lesson_test_live/show.ex:1254
+#: lib/medoru_web/live/lesson_test_live/show.ex:1274
 #: lib/medoru_web/live/teacher/classroom_live/test_preview.ex:1037
-#: lib/medoru_web/live/word_set_live/test.html.heex:262
-#: lib/medoru_web/live/word_set_live/test.html.heex:410
+#: lib/medoru_web/live/word_set_live/test.html.heex:266
+#: lib/medoru_web/live/word_set_live/test.html.heex:415
 #, elixir-autogen, elixir-format
 msgid "Skip →"
 msgstr ""
@@ -1243,20 +1245,21 @@ msgstr ""
 #: lib/medoru_web/live/classroom_live/custom_lesson_test.ex:1038
 #: lib/medoru_web/live/classroom_live/custom_lesson_test.ex:1104
 #: lib/medoru_web/live/classroom_live/custom_lesson_test.ex:1150
-#: lib/medoru_web/live/daily_test_live/daily_test_live.html.heex:190
-#: lib/medoru_web/live/daily_test_live/daily_test_live.html.heex:241
-#: lib/medoru_web/live/daily_test_live/daily_test_live.html.heex:327
-#: lib/medoru_web/live/daily_test_live/daily_test_live.html.heex:411
-#: lib/medoru_web/live/daily_test_live/daily_test_live.html.heex:616
-#: lib/medoru_web/live/lesson_test_live/show.ex:1139
-#: lib/medoru_web/live/lesson_test_live/show.ex:1174
-#: lib/medoru_web/live/lesson_test_live/show.ex:1214
-#: lib/medoru_web/live/lesson_test_live/show.ex:1232
-#: lib/medoru_web/live/lesson_test_live/show.ex:1252
+#: lib/medoru_web/live/daily_test_live/daily_test_live.html.heex:194
+#: lib/medoru_web/live/daily_test_live/daily_test_live.html.heex:246
+#: lib/medoru_web/live/daily_test_live/daily_test_live.html.heex:332
+#: lib/medoru_web/live/daily_test_live/daily_test_live.html.heex:416
+#: lib/medoru_web/live/daily_test_live/daily_test_live.html.heex:621
+#: lib/medoru_web/live/lesson_test_live/show.ex:881
+#: lib/medoru_web/live/lesson_test_live/show.ex:1152
+#: lib/medoru_web/live/lesson_test_live/show.ex:1188
+#: lib/medoru_web/live/lesson_test_live/show.ex:1228
+#: lib/medoru_web/live/lesson_test_live/show.ex:1246
+#: lib/medoru_web/live/lesson_test_live/show.ex:1266
 #: lib/medoru_web/live/teacher/classroom_live/test_preview.ex:1028
-#: lib/medoru_web/live/word_set_live/test.html.heex:254
-#: lib/medoru_web/live/word_set_live/test.html.heex:402
-#: lib/medoru_web/live/word_set_live/test.html.heex:599
+#: lib/medoru_web/live/word_set_live/test.html.heex:258
+#: lib/medoru_web/live/word_set_live/test.html.heex:407
+#: lib/medoru_web/live/word_set_live/test.html.heex:604
 #, elixir-autogen, elixir-format
 msgid "Submit Answer"
 msgstr ""
@@ -1267,14 +1270,14 @@ msgid "Test Complete - %{title}"
 msgstr ""
 
 #: lib/medoru_web/live/classroom_live/custom_lesson_test.ex:1186
-#: lib/medoru_web/live/daily_test_live/daily_test_live.html.heex:637
-#: lib/medoru_web/live/lesson_test_live/show.ex:1268
+#: lib/medoru_web/live/daily_test_live/daily_test_live.html.heex:642
+#: lib/medoru_web/live/lesson_test_live/show.ex:1282
 #, elixir-autogen, elixir-format
 msgid "Test Complete!"
 msgstr ""
 
-#: lib/medoru_web/live/classroom_live/test_results.ex:341
-#: lib/medoru_web/live/classroom_live/test_results.ex:544
+#: lib/medoru_web/live/classroom_live/test_results.ex:418
+#: lib/medoru_web/live/classroom_live/test_results.ex:649
 #, elixir-autogen, elixir-format
 msgid "Test Results"
 msgstr ""
@@ -1312,34 +1315,34 @@ msgstr ""
 msgid "Time"
 msgstr ""
 
-#: lib/medoru_web/live/classroom_live/test.ex:1604
+#: lib/medoru_web/live/classroom_live/test.ex:1698
 #, elixir-autogen, elixir-format
 msgid "Time's up! Your test was auto-submitted."
 msgstr ""
 
-#: lib/medoru_web/live/classroom_live/test.ex:687
+#: lib/medoru_web/live/classroom_live/test.ex:710
 #: lib/medoru_web/live/lesson_test_live/show.ex:455
 #, elixir-autogen, elixir-format
 msgid "Try again - follow the red guide"
 msgstr ""
 
-#: lib/medoru_web/live/classroom_live/test.ex:1972
+#: lib/medoru_web/live/classroom_live/test.ex:2066
 #: lib/medoru_web/live/lesson_test_live/reading_text_component.ex:205
 #: lib/medoru_web/live/teacher/classroom_live/test_preview.ex:877
 #, elixir-autogen, elixir-format
 msgid "Type the hiragana reading..."
 msgstr ""
 
-#: lib/medoru_web/live/classroom_game_live/play.ex:1239
-#: lib/medoru_web/live/classroom_live/test.ex:1958
-#: lib/medoru_web/live/daily_card_game_live.ex:513
+#: lib/medoru_web/live/classroom_game_live/play.ex:1260
+#: lib/medoru_web/live/classroom_live/test.ex:2052
+#: lib/medoru_web/live/daily_card_game_live.ex:546
 #: lib/medoru_web/live/teacher/classroom_live/test_preview.ex:862
-#: lib/medoru_web/live/word_set_live/card_game.ex:443
+#: lib/medoru_web/live/word_set_live/card_game.ex:482
 #, elixir-autogen, elixir-format
 msgid "Type the meaning..."
 msgstr ""
 
-#: lib/medoru_web/live/classroom_live/test.ex:2025
+#: lib/medoru_web/live/classroom_live/test.ex:2164
 #, elixir-autogen, elixir-format
 msgid "Type your answer..."
 msgstr ""
@@ -1410,16 +1413,16 @@ msgstr ""
 #: lib/medoru_web/live/classroom_live/custom_lesson_complete.ex:280
 #: lib/medoru_web/live/classroom_live/custom_lesson_test.ex:989
 #: lib/medoru_web/live/classroom_live/grammar_components.ex:356
-#: lib/medoru_web/live/lesson_test_live/show.ex:1028
+#: lib/medoru_web/live/lesson_test_live/show.ex:1041
 #: lib/medoru_web/live/moderator/dashboard_live/dashboard.html.heex:40
 #: lib/medoru_web/live/teacher/custom_lesson_live/edit.ex:553
 #: lib/medoru_web/live/teacher/game_live/form.ex:573
 #: lib/medoru_web/live/teacher/game_live/show.ex:202
-#: lib/medoru_web/live/teacher/test_live/edit.ex:3496
+#: lib/medoru_web/live/teacher/test_live/edit.ex:3898
 #: lib/medoru_web/live/teacher/test_live/grammar_step_form.ex:611
 #: lib/medoru_web/live/teacher/words_falling_game_live/show.html.heex:72
 #: lib/medoru_web/live/teacher/words_falling_game_live/show.html.heex:72
-#: lib/medoru_web/live/word_set_live/show.ex:685
+#: lib/medoru_web/live/word_set_live/show.ex:708
 #, elixir-autogen, elixir-format
 msgid "Words"
 msgstr ""
@@ -1509,20 +1512,20 @@ msgstr ""
 msgid "You have left the classroom."
 msgstr ""
 
-#: lib/medoru_web/live/lesson_test_live/show.ex:1270
+#: lib/medoru_web/live/lesson_test_live/show.ex:1284
 #, elixir-autogen, elixir-format
 msgid "You've completed all questions in this lesson test."
 msgstr ""
 
-#: lib/medoru_web/live/classroom_live/test_results.ex:441
-#: lib/medoru_web/live/classroom_live/test_results.ex:463
-#: lib/medoru_web/live/classroom_live/test_results.ex:468
-#: lib/medoru_web/live/classroom_live/test_results.ex:618
+#: lib/medoru_web/live/classroom_live/test_results.ex:545
+#: lib/medoru_web/live/classroom_live/test_results.ex:568
+#: lib/medoru_web/live/classroom_live/test_results.ex:573
+#: lib/medoru_web/live/classroom_live/test_results.ex:789
 #, elixir-autogen, elixir-format
 msgid "Your Answer:"
 msgstr ""
 
-#: lib/medoru_web/live/classroom_live/test_results.ex:347
+#: lib/medoru_web/live/classroom_live/test_results.ex:424
 #, elixir-autogen, elixir-format
 msgid "Your Score"
 msgstr ""
@@ -1655,7 +1658,7 @@ msgstr ""
 #: lib/medoru_web/live/classroom_live/custom_lesson_test.ex:583
 #: lib/medoru_web/live/daily_test_live.ex:804
 #: lib/medoru_web/live/daily_test_live/complete.ex:224
-#: lib/medoru_web/live/lesson_test_live/show.ex:1332
+#: lib/medoru_web/live/lesson_test_live/show.ex:1346
 #, elixir-autogen, elixir-format
 msgid "How do you read '%{word}'?"
 msgstr ""
@@ -1672,7 +1675,7 @@ msgstr ""
 
 #: lib/medoru_web/live/daily_test_live.ex:810
 #: lib/medoru_web/live/daily_test_live/complete.ex:230
-#: lib/medoru_web/live/lesson_test_live/show.ex:1336
+#: lib/medoru_web/live/lesson_test_live/show.ex:1350
 #, elixir-autogen, elixir-format
 msgid "Type the meaning and reading for '%{word}'"
 msgstr ""
@@ -1680,7 +1683,7 @@ msgstr ""
 #: lib/medoru_web/live/classroom_live/custom_lesson_test.ex:575
 #: lib/medoru_web/live/daily_test_live.ex:798
 #: lib/medoru_web/live/daily_test_live/complete.ex:218
-#: lib/medoru_web/live/lesson_test_live/show.ex:1328
+#: lib/medoru_web/live/lesson_test_live/show.ex:1342
 #, elixir-autogen, elixir-format
 msgid "What does '%{word}' mean?"
 msgstr ""
@@ -1963,7 +1966,7 @@ msgstr ""
 #: lib/medoru_web/live/word_live/index.html.heex:177
 #: lib/medoru_web/live/word_live/index.html.heex:251
 #: lib/medoru_web/live/word_live/index.html.heex:251
-#: lib/medoru_web/live/word_set_live/show.ex:843
+#: lib/medoru_web/live/word_set_live/show.ex:866
 #, elixir-autogen, elixir-format
 msgid "Search"
 msgstr ""
@@ -2187,20 +2190,20 @@ msgstr ""
 msgid "Strokes"
 msgstr ""
 
-#: lib/medoru_web/live/classroom_game_live/play.ex:1282
-#: lib/medoru_web/live/daily_card_game_live.ex:530
+#: lib/medoru_web/live/classroom_game_live/play.ex:1303
+#: lib/medoru_web/live/daily_card_game_live.ex:563
 #: lib/medoru_web/live/daily_kanji_test_live.ex:187
 #: lib/medoru_web/live/lesson_test_live/writing_component.ex:138
-#: lib/medoru_web/live/word_set_live/card_game.ex:460
+#: lib/medoru_web/live/word_set_live/card_game.ex:499
 #, elixir-autogen, elixir-format
 msgid "Submit"
 msgstr ""
 
 #: lib/medoru_web/live/classroom_live/custom_lesson_test.ex:609
-#: lib/medoru_web/live/classroom_live/test_results.ex:281
+#: lib/medoru_web/live/classroom_live/test_results.ex:358
 #: lib/medoru_web/live/daily_test_live.ex:816
 #: lib/medoru_web/live/daily_test_live/complete.ex:236
-#: lib/medoru_web/live/lesson_test_live/show.ex:1316
+#: lib/medoru_web/live/lesson_test_live/show.ex:1330
 #: lib/medoru_web/live/lesson_test_live/writing_component.ex:232
 #: lib/medoru_web/live/lesson_test_live/writing_component.ex:240
 #, elixir-autogen, elixir-format
@@ -2251,21 +2254,21 @@ msgstr ""
 
 #: lib/medoru_web/live/classroom_live/custom_lesson_test.ex:600
 #: lib/medoru_web/live/classroom_live/custom_lesson_test.ex:690
-#: lib/medoru_web/live/lesson_test_live/show.ex:1324
-#: lib/medoru_web/live/lesson_test_live/show.ex:1427
+#: lib/medoru_web/live/lesson_test_live/show.ex:1338
+#: lib/medoru_web/live/lesson_test_live/show.ex:1441
 #, elixir-autogen, elixir-format
 msgid "Which word is read as '%{reading}'?"
 msgstr ""
 
 #: lib/medoru_web/live/classroom_live/custom_lesson_test.ex:592
 #: lib/medoru_web/live/classroom_live/custom_lesson_test.ex:678
-#: lib/medoru_web/live/lesson_test_live/show.ex:1320
+#: lib/medoru_web/live/lesson_test_live/show.ex:1334
 #, elixir-autogen, elixir-format
 msgid "Which word means '%{meaning}'?"
 msgstr ""
 
-#: lib/medoru_web/live/daily_test_live/daily_test_live.html.heex:274
-#: lib/medoru_web/live/daily_test_live/daily_test_live.html.heex:358
+#: lib/medoru_web/live/daily_test_live/daily_test_live.html.heex:279
+#: lib/medoru_web/live/daily_test_live/daily_test_live.html.heex:363
 #: lib/medoru_web/live/lesson_test_live/reading_text_component.ex:85
 #, elixir-autogen, elixir-format
 msgid "Hint: Starts with \"%{hint}\""
@@ -2277,9 +2280,9 @@ msgstr ""
 msgid "Meaning (English):"
 msgstr ""
 
-#: lib/medoru_web/live/classroom_live/test.ex:1742
-#: lib/medoru_web/live/daily_test_live/daily_test_live.html.heex:289
-#: lib/medoru_web/live/daily_test_live/daily_test_live.html.heex:472
+#: lib/medoru_web/live/classroom_live/test.ex:1836
+#: lib/medoru_web/live/daily_test_live/daily_test_live.html.heex:294
+#: lib/medoru_web/live/daily_test_live/daily_test_live.html.heex:477
 #: lib/medoru_web/live/lesson_test_live/reading_text_component.ex:99
 #: lib/medoru_web/live/teacher/classroom_live/test_preview.ex:730
 #: lib/medoru_web/live/teacher/classroom_live/test_preview.ex:789
@@ -2303,15 +2306,15 @@ msgstr ""
 msgid "Reading (Hiragana):"
 msgstr ""
 
-#: lib/medoru_web/live/classroom_live/test.ex:1737
-#: lib/medoru_web/live/classroom_live/test.ex:1816
-#: lib/medoru_web/live/classroom_live/test.ex:1839
+#: lib/medoru_web/live/classroom_live/test.ex:1831
+#: lib/medoru_web/live/classroom_live/test.ex:1910
+#: lib/medoru_web/live/classroom_live/test.ex:1933
 #: lib/medoru_web/live/daily_test_live/daily_test_live.html.heex:156
-#: lib/medoru_web/live/daily_test_live/daily_test_live.html.heex:293
-#: lib/medoru_web/live/daily_test_live/daily_test_live.html.heex:377
-#: lib/medoru_web/live/daily_test_live/daily_test_live.html.heex:467
+#: lib/medoru_web/live/daily_test_live/daily_test_live.html.heex:298
+#: lib/medoru_web/live/daily_test_live/daily_test_live.html.heex:382
+#: lib/medoru_web/live/daily_test_live/daily_test_live.html.heex:472
 #: lib/medoru_web/live/lesson_test_live/reading_text_component.ex:104
-#: lib/medoru_web/live/lesson_test_live/show.ex:877
+#: lib/medoru_web/live/lesson_test_live/show.ex:890
 #: lib/medoru_web/live/teacher/classroom_live/test_preview.ex:725
 #: lib/medoru_web/live/teacher/classroom_live/test_preview.ex:791
 #: lib/medoru_web/live/teacher/classroom_live/test_preview.ex:930
@@ -2325,7 +2328,7 @@ msgstr ""
 msgid "Tip: Use hiragana. Long vowels can be written as おう or おお, えい or ええ"
 msgstr ""
 
-#: lib/medoru_web/live/daily_test_live/daily_test_live.html.heex:307
+#: lib/medoru_web/live/daily_test_live/daily_test_live.html.heex:312
 #: lib/medoru_web/live/lesson_test_live/reading_text_component.ex:128
 #: lib/medoru_web/live/lesson_test_live/reading_text_component.ex:180
 #, elixir-autogen, elixir-format
@@ -2399,11 +2402,11 @@ msgstr ""
 #: lib/medoru_web/live/kanji_live/show.html.heex:188
 #: lib/medoru_web/live/kanji_live/show.html.heex:188
 #: lib/medoru_web/live/kanji_live/show.html.heex:188
-#: lib/medoru_web/live/kanji_master_live.ex:717
-#: lib/medoru_web/live/kanji_master_live.ex:749
+#: lib/medoru_web/live/kanji_master_live.ex:723
+#: lib/medoru_web/live/kanji_master_live.ex:755
 #: lib/medoru_web/live/teacher/classroom_live/show.ex:591
 #: lib/medoru_web/live/word_book_live/show.ex:375
-#: lib/medoru_web/live/word_set_live/show.ex:983
+#: lib/medoru_web/live/word_set_live/show.ex:1006
 #, elixir-autogen, elixir-format
 msgid "Close"
 msgstr ""
@@ -2417,9 +2420,9 @@ msgstr ""
 #: lib/medoru_web/live/radical_hunt_game_live/play.html.heex:140
 #: lib/medoru_web/live/radical_hunt_game_live/play.html.heex:140
 #: lib/medoru_web/live/teacher/classroom_live/test_preview.ex:748
-#: lib/medoru_web/live/word_set_live/test.html.heex:271
-#: lib/medoru_web/live/word_set_live/test.html.heex:419
-#: lib/medoru_web/live/word_set_live/test.html.heex:609
+#: lib/medoru_web/live/word_set_live/test.html.heex:276
+#: lib/medoru_web/live/word_set_live/test.html.heex:424
+#: lib/medoru_web/live/word_set_live/test.html.heex:614
 #, elixir-autogen, elixir-format
 msgid "Correct!"
 msgstr ""
@@ -2675,7 +2678,7 @@ msgstr ""
 msgid "Browse and learn Japanese words organized by JLPT level"
 msgstr ""
 
-#: lib/medoru_web/components/word_book_card.ex:461
+#: lib/medoru_web/components/word_book_card.ex:470
 #: lib/medoru_web/live/word_live/show.html.heex:106
 #: lib/medoru_web/live/word_live/show.html.heex:106
 #, elixir-autogen, elixir-format
@@ -2707,8 +2710,8 @@ msgstr ""
 #: lib/medoru_web/live/admin/word_live/form/form_template.html.heex:719
 #: lib/medoru_web/live/admin/word_live/form/relations_modal.html.heex:17
 #: lib/medoru_web/live/admin/word_live/index/index.html.heex:202
-#: lib/medoru_web/live/classroom_game_live/play.ex:1225
-#: lib/medoru_web/live/daily_card_game_live.ex:495
+#: lib/medoru_web/live/classroom_game_live/play.ex:1246
+#: lib/medoru_web/live/daily_card_game_live.ex:528
 #: lib/medoru_web/live/moderator/word_live/form/form_template.html.heex:346
 #: lib/medoru_web/live/moderator/word_live/form/form_template.html.heex:382
 #: lib/medoru_web/live/moderator/word_live/index/index.html.heex:109
@@ -2717,7 +2720,7 @@ msgstr ""
 #: lib/medoru_web/live/teacher/grammar_lesson_live/from_image.ex:507
 #: lib/medoru_web/live/teacher/radical_hunt_game_live/show.html.heex:53
 #: lib/medoru_web/live/teacher/radical_hunt_game_live/show.html.heex:53
-#: lib/medoru_web/live/word_set_live/card_game.ex:425
+#: lib/medoru_web/live/word_set_live/card_game.ex:464
 #: lib/medoru_web/live/word_set_live/test.html.heex:92
 #, elixir-autogen, elixir-format
 msgid "Meaning"
@@ -3255,7 +3258,7 @@ msgstr ""
 #: lib/medoru_web/live/kanji_falling_game_live/play.html.heex:187
 #: lib/medoru_web/live/kanji_falling_game_live/play.html.heex:632
 #: lib/medoru_web/live/kanji_falling_game_live/play.html.heex:632
-#: lib/medoru_web/live/kanji_master_live.ex:521
+#: lib/medoru_web/live/kanji_master_live.ex:527
 #: lib/medoru_web/live/messages_live/new_group.ex:113
 #: lib/medoru_web/live/radical_hunt_game_live/play.html.heex:277
 #: lib/medoru_web/live/radical_hunt_game_live/play.html.heex:277
@@ -3432,6 +3435,7 @@ msgstr ""
 #: lib/medoru_web/live/teacher/kanji_falling_game_live/show.html.heex:148
 #: lib/medoru_web/live/teacher/radical_hunt_game_live/show.html.heex:117
 #: lib/medoru_web/live/teacher/radical_hunt_game_live/show.html.heex:117
+#: lib/medoru_web/live/teacher/test_live/edit.ex:4250
 #: lib/medoru_web/live/teacher/test_live/publish.ex:526
 #: lib/medoru_web/live/test_live/index.html.heex:73
 #: lib/medoru_web/live/test_live/index.html.heex:73
@@ -3459,6 +3463,7 @@ msgstr ""
 #: lib/medoru_web/live/classroom_live/show.ex:1775
 #: lib/medoru_web/live/classroom_live/show.ex:1922
 #: lib/medoru_web/live/classroom_live/show.ex:2335
+#: lib/medoru_web/live/classroom_live/test_results.ex:763
 #: lib/medoru_web/live/kana_falling_game_live/play.html.heex:122
 #: lib/medoru_web/live/kana_falling_game_live/play.html.heex:122
 #: lib/medoru_web/live/kanji_falling_game_live/play.html.heex:125
@@ -3775,7 +3780,7 @@ msgstr ""
 msgid "Test Status"
 msgstr ""
 
-#: lib/medoru_web/live/teacher/test_live/edit.ex:2515
+#: lib/medoru_web/live/teacher/test_live/edit.ex:2805
 #: lib/medoru_web/live/teacher/test_live/show.ex:297
 #, elixir-autogen, elixir-format
 msgid "Test Steps"
@@ -3837,8 +3842,10 @@ msgstr ""
 msgid "Unlimited"
 msgstr ""
 
-#: lib/medoru_web/live/daily_test_live/daily_test_live.html.heex:646
+#: lib/medoru_web/live/daily_card_game_live.ex:401
+#: lib/medoru_web/live/daily_test_live/daily_test_live.html.heex:651
 #: lib/medoru_web/live/teacher/test_live/index.ex:369
+#: lib/medoru_web/live/word_set_live/card_game.ex:337
 #, elixir-autogen, elixir-format
 msgid "View Results"
 msgstr ""
@@ -3919,17 +3926,17 @@ msgstr ""
 msgid "✓ Done"
 msgstr ""
 
-#: lib/medoru_web/live/teacher/test_live/edit.ex:3162
+#: lib/medoru_web/live/teacher/test_live/edit.ex:3564
 #, elixir-autogen, elixir-format
 msgid "2 points for meaning only"
 msgstr ""
 
-#: lib/medoru_web/live/teacher/test_live/edit.ex:3160
+#: lib/medoru_web/live/teacher/test_live/edit.ex:3562
 #, elixir-autogen, elixir-format
 msgid "3 points total: 2 for meaning + 1 for reading"
 msgstr ""
 
-#: lib/medoru_web/live/teacher/test_live/edit.ex:3260
+#: lib/medoru_web/live/teacher/test_live/edit.ex:3662
 #, elixir-autogen, elixir-format
 msgid "4-8 options required"
 msgstr ""
@@ -3938,7 +3945,7 @@ msgstr ""
 #: lib/medoru_web/live/admin/kanji_live/form/form_template.html.heex:395
 #: lib/medoru_web/live/moderator/kanji_live/form/form_template.html.heex:269
 #: lib/medoru_web/live/teacher/grammar_lesson_live/form/form_template.html.heex:735
-#: lib/medoru_web/live/teacher/test_live/edit.ex:3373
+#: lib/medoru_web/live/teacher/test_live/edit.ex:3775
 #: lib/medoru_web/live/teacher/test_live/grammar_step_form.ex:539
 #: lib/medoru_web/live/word_book_live/edit_words.ex:388
 #: lib/medoru_web/live/word_dictionary_live/index.html.heex:122
@@ -3954,29 +3961,29 @@ msgstr ""
 msgid "Add"
 msgstr ""
 
-#: lib/medoru_web/live/teacher/test_live/edit.ex:3308
+#: lib/medoru_web/live/teacher/test_live/edit.ex:3710
 #, elixir-autogen, elixir-format
 msgid "Add %{count} more option(s)"
 msgstr ""
 
-#: lib/medoru_web/live/teacher/test_live/edit.ex:2522
-#: lib/medoru_web/live/teacher/test_live/edit.ex:2546
-#: lib/medoru_web/live/teacher/test_live/edit.ex:3451
+#: lib/medoru_web/live/teacher/test_live/edit.ex:2812
+#: lib/medoru_web/live/teacher/test_live/edit.ex:2836
+#: lib/medoru_web/live/teacher/test_live/edit.ex:3853
 #, elixir-autogen, elixir-format
 msgid "Add Step"
 msgstr ""
 
-#: lib/medoru_web/live/teacher/test_live/edit.ex:1054
+#: lib/medoru_web/live/teacher/test_live/edit.ex:1297
 #, elixir-autogen, elixir-format
 msgid "Add at least one step before marking ready."
 msgstr ""
 
-#: lib/medoru_web/live/teacher/test_live/edit.ex:3155
+#: lib/medoru_web/live/teacher/test_live/edit.ex:3557
 #, elixir-autogen, elixir-format
 msgid "Also require reading in hiragana"
 msgstr ""
 
-#: lib/medoru_web/live/teacher/test_live/edit.ex:3257
+#: lib/medoru_web/live/teacher/test_live/edit.ex:3659
 #, elixir-autogen, elixir-format
 msgid "Answer Options"
 msgstr ""
@@ -3991,12 +3998,12 @@ msgstr ""
 msgid "Back to Test"
 msgstr ""
 
-#: lib/medoru_web/live/teacher/test_live/edit.ex:3244
+#: lib/medoru_web/live/teacher/test_live/edit.ex:3646
 #, elixir-autogen, elixir-format
 msgid "Changes will update the correct option after 3 seconds of inactivity."
 msgstr ""
 
-#: lib/medoru_web/live/teacher/test_live/edit.ex:2556
+#: lib/medoru_web/live/teacher/test_live/edit.ex:2846
 #, elixir-autogen, elixir-format
 msgid "Choose the type of question you want to add."
 msgstr ""
@@ -4006,10 +4013,11 @@ msgstr ""
 msgid "Choose which classrooms can access this test."
 msgstr ""
 
-#: lib/medoru_web/live/teacher/test_live/edit.ex:2900
-#: lib/medoru_web/live/teacher/test_live/edit.ex:3234
-#: lib/medoru_web/live/teacher/test_live/edit.ex:3511
-#: lib/medoru_web/live/teacher/test_live/edit.ex:3608
+#: lib/medoru_web/live/teacher/test_live/edit.ex:3302
+#: lib/medoru_web/live/teacher/test_live/edit.ex:3636
+#: lib/medoru_web/live/teacher/test_live/edit.ex:3913
+#: lib/medoru_web/live/teacher/test_live/edit.ex:4010
+#: lib/medoru_web/live/teacher/test_live/edit.ex:4269
 #: lib/medoru_web/live/teacher/test_live/grammar_step_form.ex:434
 #: lib/medoru_web/live/teacher/test_live/grammar_step_form.ex:628
 #: lib/medoru_web/live/teacher/test_live/writing_fill_in_step_form.ex:80
@@ -4017,12 +4025,12 @@ msgstr ""
 msgid "Correct Answer"
 msgstr ""
 
-#: lib/medoru_web/live/teacher/test_live/edit.ex:3186
+#: lib/medoru_web/live/teacher/test_live/edit.ex:3588
 #, elixir-autogen, elixir-format
 msgid "Custom Meaning Answer"
 msgstr ""
 
-#: lib/medoru_web/live/teacher/test_live/edit.ex:3220
+#: lib/medoru_web/live/teacher/test_live/edit.ex:3622
 #, elixir-autogen, elixir-format
 msgid "Default from word database. Edit if you want a different reading accepted."
 msgstr ""
@@ -4046,45 +4054,45 @@ msgid "Due:"
 msgstr ""
 
 #: lib/medoru_web/live/teacher/grammar_lesson_live/form/form_template.html.heex:323
-#: lib/medoru_web/live/teacher/test_live/edit.ex:2575
+#: lib/medoru_web/live/teacher/test_live/edit.ex:2865
 #, elixir-autogen, elixir-format
 msgid "Edit Step"
 msgstr ""
 
-#: lib/medoru_web/live/teacher/test_live/edit.ex:3194
+#: lib/medoru_web/live/teacher/test_live/edit.ex:3596
 #, elixir-autogen, elixir-format
 msgid "Enter custom meaning..."
 msgstr ""
 
-#: lib/medoru_web/live/teacher/test_live/edit.ex:3217
+#: lib/medoru_web/live/teacher/test_live/edit.ex:3619
 #, elixir-autogen, elixir-format
 msgid "Enter hiragana reading (e.g., あおい)..."
 msgstr ""
 
-#: lib/medoru_web/live/teacher/test_live/edit.ex:2906
-#: lib/medoru_web/live/teacher/test_live/edit.ex:3239
+#: lib/medoru_web/live/teacher/test_live/edit.ex:3308
+#: lib/medoru_web/live/teacher/test_live/edit.ex:3641
 #, elixir-autogen, elixir-format
 msgid "Enter the correct answer..."
 msgstr ""
 
-#: lib/medoru_web/live/teacher/test_live/edit.ex:2893
-#: lib/medoru_web/live/teacher/test_live/edit.ex:2942
+#: lib/medoru_web/live/teacher/test_live/edit.ex:3295
+#: lib/medoru_web/live/teacher/test_live/edit.ex:3344
 #, elixir-autogen, elixir-format
 msgid "Enter your question..."
 msgstr ""
 
-#: lib/medoru_web/live/teacher/test_live/edit.ex:3434
+#: lib/medoru_web/live/teacher/test_live/edit.ex:3836
 #, elixir-autogen, elixir-format
 msgid "Explain the correct answer..."
 msgstr ""
 
-#: lib/medoru_web/live/teacher/test_live/edit.ex:3428
+#: lib/medoru_web/live/teacher/test_live/edit.ex:3830
 #, elixir-autogen, elixir-format
 msgid "Explanation (shown after answering)"
 msgstr ""
 
 #: lib/medoru_web/live/teacher/grammar_lesson_live/form.ex:354
-#: lib/medoru_web/live/teacher/test_live/edit.ex:1023
+#: lib/medoru_web/live/teacher/test_live/edit.ex:1266
 #, elixir-autogen, elixir-format
 msgid "Failed to delete step."
 msgstr ""
@@ -4099,7 +4107,7 @@ msgstr ""
 msgid "Failed to republish test."
 msgstr ""
 
-#: lib/medoru_web/live/teacher/test_live/edit.ex:797
+#: lib/medoru_web/live/teacher/test_live/edit.ex:1020
 #, elixir-autogen, elixir-format
 msgid "Failed to save step. Please check the form."
 msgstr ""
@@ -4109,22 +4117,22 @@ msgstr ""
 msgid "Failed to unpublish test."
 msgstr ""
 
-#: lib/medoru_web/live/teacher/test_live/edit.ex:1064
+#: lib/medoru_web/live/teacher/test_live/edit.ex:1307
 #, elixir-autogen, elixir-format
 msgid "Failed to update test status."
 msgstr ""
 
-#: lib/medoru_web/live/teacher/test_live/edit.ex:3806
+#: lib/medoru_web/live/teacher/test_live/edit.ex:4469
 #, elixir-autogen, elixir-format
 msgid "Fill in Blank"
 msgstr ""
 
-#: lib/medoru_web/live/teacher/test_live/edit.ex:3421
+#: lib/medoru_web/live/teacher/test_live/edit.ex:3823
 #, elixir-autogen, elixir-format
 msgid "Give students a hint..."
 msgstr ""
 
-#: lib/medoru_web/live/teacher/test_live/edit.ex:3416
+#: lib/medoru_web/live/teacher/test_live/edit.ex:3818
 #, elixir-autogen, elixir-format
 msgid "Hint (optional)"
 msgstr ""
@@ -4134,7 +4142,7 @@ msgstr ""
 msgid "Invite code: %{code}"
 msgstr ""
 
-#: lib/medoru_web/live/teacher/test_live/edit.ex:3060
+#: lib/medoru_web/live/teacher/test_live/edit.ex:3462
 #, elixir-autogen, elixir-format
 msgid "Link to Word (optional)"
 msgstr ""
@@ -4151,17 +4159,17 @@ msgstr ""
 msgid "Max attempts prevent excessive retakes"
 msgstr ""
 
-#: lib/medoru_web/live/teacher/test_live/edit.ex:3069
+#: lib/medoru_web/live/teacher/test_live/edit.ex:3471
 #, elixir-autogen, elixir-format
 msgid "Meaning search detected"
 msgstr ""
 
-#: lib/medoru_web/live/teacher/test_live/edit.ex:3803
+#: lib/medoru_web/live/teacher/test_live/edit.ex:4466
 #, elixir-autogen, elixir-format
 msgid "Multiple Choice"
 msgstr ""
 
-#: lib/medoru_web/live/teacher/test_live/edit.ex:2577
+#: lib/medoru_web/live/teacher/test_live/edit.ex:2867
 #, elixir-autogen, elixir-format
 msgid "New %{type} Step"
 msgstr ""
@@ -4172,8 +4180,8 @@ msgid "No Classrooms Yet"
 msgstr ""
 
 #: lib/medoru_web/live/teacher/classroom_live/generate_kanji_drawing_test.ex:426
-#: lib/medoru_web/live/teacher/test_live/edit.ex:3007
-#: lib/medoru_web/live/teacher/test_live/edit.ex:3018
+#: lib/medoru_web/live/teacher/test_live/edit.ex:3409
+#: lib/medoru_web/live/teacher/test_live/edit.ex:3420
 #, elixir-autogen, elixir-format
 msgid "No stroke data"
 msgstr ""
@@ -4218,10 +4226,10 @@ msgstr ""
 msgid "Publishing Options"
 msgstr ""
 
-#: lib/medoru_web/live/classroom_live/test_results.ex:594
-#: lib/medoru_web/live/teacher/test_live/edit.ex:2886
-#: lib/medoru_web/live/teacher/test_live/edit.ex:2936
-#: lib/medoru_web/live/teacher/test_live/edit.ex:3487
+#: lib/medoru_web/live/classroom_live/test_results.ex:700
+#: lib/medoru_web/live/teacher/test_live/edit.ex:3288
+#: lib/medoru_web/live/teacher/test_live/edit.ex:3338
+#: lib/medoru_web/live/teacher/test_live/edit.ex:3889
 #: lib/medoru_web/live/teacher/test_live/grammar_step_form.ex:75
 #: lib/medoru_web/live/teacher/test_live/grammar_step_form.ex:360
 #: lib/medoru_web/live/teacher/test_live/grammar_step_form.ex:578
@@ -4242,28 +4250,28 @@ msgstr ""
 #: lib/medoru_web/live/teacher/classroom_live/show.ex:1058
 #: lib/medoru_web/live/teacher/custom_lesson_live/from_image.ex:369
 #: lib/medoru_web/live/teacher/grammar_lesson_live/from_image.ex:494
-#: lib/medoru_web/live/teacher/test_live/edit.ex:3805
+#: lib/medoru_web/live/teacher/test_live/edit.ex:4468
 #: lib/medoru_web/live/word_set_live/test.html.heex:104
 #, elixir-autogen, elixir-format
 msgid "Reading"
 msgstr ""
 
-#: lib/medoru_web/live/teacher/test_live/edit.ex:3206
+#: lib/medoru_web/live/teacher/test_live/edit.ex:3608
 #, elixir-autogen, elixir-format
 msgid "Reading Answer (Hiragana)"
 msgstr ""
 
-#: lib/medoru_web/live/teacher/test_live/edit.ex:3065
+#: lib/medoru_web/live/teacher/test_live/edit.ex:3467
 #, elixir-autogen, elixir-format
 msgid "Reading search detected"
 msgstr ""
 
-#: lib/medoru_web/live/teacher/test_live/edit.ex:3014
+#: lib/medoru_web/live/teacher/test_live/edit.ex:3416
 #, elixir-autogen, elixir-format
 msgid "Ready for writing"
 msgstr ""
 
-#: lib/medoru_web/live/teacher/test_live/edit.ex:3297
+#: lib/medoru_web/live/teacher/test_live/edit.ex:3699
 #, elixir-autogen, elixir-format
 msgid "Remove option"
 msgstr ""
@@ -4276,7 +4284,7 @@ msgstr ""
 
 #: lib/medoru_web/live/teacher/kanji_falling_game_live/form.html.heex:224
 #: lib/medoru_web/live/teacher/kanji_falling_game_live/form.html.heex:224
-#: lib/medoru_web/live/teacher/test_live/edit.ex:2950
+#: lib/medoru_web/live/teacher/test_live/edit.ex:3352
 #, elixir-autogen, elixir-format
 msgid "Select Kanji"
 msgstr ""
@@ -4291,29 +4299,31 @@ msgstr ""
 msgid "Status:"
 msgstr ""
 
-#: lib/medoru_web/live/teacher/test_live/edit.ex:787
+#: lib/medoru_web/live/teacher/test_live/edit.ex:667
+#: lib/medoru_web/live/teacher/test_live/edit.ex:1010
 #, elixir-autogen, elixir-format
 msgid "Step added successfully."
 msgstr ""
 
 #: lib/medoru_web/live/teacher/grammar_lesson_live/form.ex:351
-#: lib/medoru_web/live/teacher/test_live/edit.ex:1020
+#: lib/medoru_web/live/teacher/test_live/edit.ex:1263
 #, elixir-autogen, elixir-format
 msgid "Step deleted."
 msgstr ""
 
-#: lib/medoru_web/live/teacher/test_live/edit.ex:855
-#: lib/medoru_web/live/teacher/test_live/edit.ex:1026
+#: lib/medoru_web/live/teacher/test_live/edit.ex:1098
+#: lib/medoru_web/live/teacher/test_live/edit.ex:1269
 #, elixir-autogen, elixir-format
 msgid "Step not found."
 msgstr ""
 
-#: lib/medoru_web/live/teacher/test_live/edit.ex:994
+#: lib/medoru_web/live/teacher/test_live/edit.ex:682
+#: lib/medoru_web/live/teacher/test_live/edit.ex:1237
 #, elixir-autogen, elixir-format
 msgid "Step updated successfully."
 msgstr ""
 
-#: lib/medoru_web/live/teacher/test_live/edit.ex:1045
+#: lib/medoru_web/live/teacher/test_live/edit.ex:1288
 #, elixir-autogen, elixir-format
 msgid "Steps reordered."
 msgstr ""
@@ -4323,12 +4333,12 @@ msgstr ""
 msgid "Steps:"
 msgstr ""
 
-#: lib/medoru_web/live/teacher/test_live/edit.ex:3027
+#: lib/medoru_web/live/teacher/test_live/edit.ex:3429
 #, elixir-autogen, elixir-format
 msgid "Stroke Order Preview"
 msgstr ""
 
-#: lib/medoru_web/live/teacher/test_live/edit.ex:3197
+#: lib/medoru_web/live/teacher/test_live/edit.ex:3599
 #, elixir-autogen, elixir-format
 msgid "Students must match this exactly (case-insensitive)"
 msgstr ""
@@ -4343,7 +4353,7 @@ msgstr ""
 msgid "Test Summary"
 msgstr ""
 
-#: lib/medoru_web/live/teacher/test_live/edit.ex:1060
+#: lib/medoru_web/live/teacher/test_live/edit.ex:1303
 #, elixir-autogen, elixir-format
 msgid "Test marked as ready for publishing."
 msgstr ""
@@ -4374,13 +4384,13 @@ msgstr ""
 msgid "Test unpublished from classroom."
 msgstr ""
 
-#: lib/medoru_web/live/teacher/test_live/edit.ex:3042
+#: lib/medoru_web/live/teacher/test_live/edit.ex:3444
 #, elixir-autogen, elixir-format
 msgid "This kanji doesn't have stroke data. Writing validation will not work for this step."
 msgstr ""
 
-#: lib/medoru_web/live/teacher/test_live/edit.ex:1092
-#: lib/medoru_web/live/teacher/test_live/edit.ex:1314
+#: lib/medoru_web/live/teacher/test_live/edit.ex:1335
+#: lib/medoru_web/live/teacher/test_live/edit.ex:1557
 #, elixir-autogen, elixir-format
 msgid "This option already exists."
 msgstr ""
@@ -4400,17 +4410,17 @@ msgstr ""
 msgid "Tips"
 msgstr ""
 
-#: lib/medoru_web/live/teacher/test_live/edit.ex:3365
+#: lib/medoru_web/live/teacher/test_live/edit.ex:3767
 #, elixir-autogen, elixir-format
 msgid "Type a wrong answer and press Enter..."
 msgstr ""
 
-#: lib/medoru_web/live/teacher/test_live/edit.ex:2957
+#: lib/medoru_web/live/teacher/test_live/edit.ex:3359
 #, elixir-autogen, elixir-format
 msgid "Type kanji character, meaning, or reading..."
 msgstr ""
 
-#: lib/medoru_web/live/teacher/test_live/edit.ex:3079
+#: lib/medoru_web/live/teacher/test_live/edit.ex:3481
 #: lib/medoru_web/live/teacher/words_falling_game_live/form.html.heex:248
 #: lib/medoru_web/live/teacher/words_falling_game_live/form.html.heex:248
 #, elixir-autogen, elixir-format
@@ -4422,17 +4432,17 @@ msgstr ""
 msgid "Unpublish this test from %{name}?"
 msgstr ""
 
-#: lib/medoru_web/live/teacher/test_live/edit.ex:3449
+#: lib/medoru_web/live/teacher/test_live/edit.ex:3851
 #, elixir-autogen, elixir-format
 msgid "Update Step"
 msgstr ""
 
-#: lib/medoru_web/live/teacher/test_live/edit.ex:3177
+#: lib/medoru_web/live/teacher/test_live/edit.ex:3579
 #, elixir-autogen, elixir-format
 msgid "Use default meaning as answer"
 msgstr ""
 
-#: lib/medoru_web/live/teacher/test_live/edit.ex:3807
+#: lib/medoru_web/live/teacher/test_live/edit.ex:4470
 #, elixir-autogen, elixir-format
 msgid "Writing"
 msgstr ""
@@ -4452,12 +4462,12 @@ msgstr ""
 msgid "You need to create a classroom before you can publish tests."
 msgstr ""
 
-#: lib/medoru_web/live/teacher/test_live/edit.ex:3281
+#: lib/medoru_web/live/teacher/test_live/edit.ex:3683
 #, elixir-autogen, elixir-format
 msgid "correct"
 msgstr ""
 
-#: lib/medoru_web/live/teacher/test_live/edit.ex:3208
+#: lib/medoru_web/live/teacher/test_live/edit.ex:3610
 #, elixir-autogen, elixir-format
 msgid "students must also enter this"
 msgstr ""
@@ -4561,7 +4571,7 @@ msgstr ""
 #: lib/medoru_web/live/admin/user_live/index/index.html.heex:20
 #: lib/medoru_web/live/grammar_definition_live/index.html.heex:52
 #: lib/medoru_web/live/grammar_definition_live/index.html.heex:52
-#: lib/medoru_web/live/word_set_live/show.ex:690
+#: lib/medoru_web/live/word_set_live/show.ex:713
 #, elixir-autogen, elixir-format
 msgid "Filter by type:"
 msgstr ""
@@ -4884,7 +4894,7 @@ msgstr ""
 msgid "You can only upload one file"
 msgstr ""
 
-#: lib/medoru_web/live/classroom_live/test.ex:1693
+#: lib/medoru_web/live/classroom_live/test.ex:1787
 #: lib/medoru_web/live/daily_test_live/daily_test_live.html.heex:52
 #, elixir-autogen, elixir-format
 msgid " complete"
@@ -5243,11 +5253,14 @@ msgstr ""
 #: lib/medoru_web/live/admin/word_live/form/form_template.html.heex:428
 #: lib/medoru_web/live/classroom_live/custom_lesson_test.ex:974
 #: lib/medoru_web/live/classroom_live/grammar_components.ex:348
-#: lib/medoru_web/live/lesson_test_live/show.ex:1014
+#: lib/medoru_web/live/classroom_live/test.ex:2121
+#: lib/medoru_web/live/classroom_live/test_results.ex:737
+#: lib/medoru_web/live/lesson_test_live/show.ex:1027
 #: lib/medoru_web/live/moderator/grammar_definition_live/form/form_template.html.heex:592
 #: lib/medoru_web/live/moderator/word_live/form/form_template.html.heex:359
 #: lib/medoru_web/live/moderator/word_live/form/form_template.html.heex:395
 #: lib/medoru_web/live/teacher/grammar_lesson_live/form/form_template.html.heex:745
+#: lib/medoru_web/live/teacher/test_live/edit.ex:4213
 #: lib/medoru_web/live/writing_fill_in_components.ex:45
 #, elixir-autogen, elixir-format
 msgid "Example"
@@ -5411,7 +5424,7 @@ msgstr ""
 msgid "Include kanji writing practice"
 msgstr ""
 
-#: lib/medoru_web/live/admin/kanji_live/form.ex:629
+#: lib/medoru_web/live/admin/kanji_live/form.ex:638
 #: lib/medoru_web/live/admin/lesson_live/form.ex:108
 #: lib/medoru_web/live/admin/word_live/form.ex:1196
 #: lib/medoru_web/live/moderator/kanji_live/form.ex:284
@@ -5471,7 +5484,7 @@ msgstr ""
 msgid "Kanji Management"
 msgstr ""
 
-#: lib/medoru_web/live/admin/kanji_live/form.ex:580
+#: lib/medoru_web/live/admin/kanji_live/form.ex:589
 #: lib/medoru_web/live/moderator/kanji_live/form.ex:252
 #, elixir-autogen, elixir-format
 msgid "Kanji created successfully."
@@ -5483,7 +5496,7 @@ msgstr ""
 msgid "Kanji deleted successfully."
 msgstr ""
 
-#: lib/medoru_web/live/admin/kanji_live/form.ex:598
+#: lib/medoru_web/live/admin/kanji_live/form.ex:607
 #: lib/medoru_web/live/moderator/kanji_live/form.ex:265
 #, elixir-autogen, elixir-format
 msgid "Kanji updated successfully."
@@ -5559,7 +5572,7 @@ msgstr ""
 msgid "Lesson updated successfully."
 msgstr ""
 
-#: lib/medoru_web/live/teacher/test_live/edit.ex:3810
+#: lib/medoru_web/live/teacher/test_live/edit.ex:4474
 #, elixir-autogen, elixir-format
 msgid "Listening"
 msgstr ""
@@ -5627,7 +5640,7 @@ msgstr ""
 #: lib/medoru_web/live/moderator/grammar_definition_live/form/form_template.html.heex:644
 #: lib/medoru_web/live/moderator/word_live/form/form_template.html.heex:57
 #: lib/medoru_web/live/moderator/word_live/form/form_template.html.heex:162
-#: lib/medoru_web/live/word_set_live/test.html.heex:355
+#: lib/medoru_web/live/word_set_live/test.html.heex:360
 #, elixir-autogen, elixir-format
 msgid "Meaning (English)"
 msgstr ""
@@ -5762,7 +5775,7 @@ msgid "Not Started"
 msgstr ""
 
 #: lib/medoru_web/live/classroom_live/custom_lesson_test.ex:1177
-#: lib/medoru_web/live/daily_test_live/daily_test_live.html.heex:672
+#: lib/medoru_web/live/daily_test_live/daily_test_live.html.heex:677
 #, elixir-autogen, elixir-format
 msgid "Not quite. Keep going!"
 msgstr ""
@@ -6002,7 +6015,7 @@ msgstr ""
 
 #: lib/medoru_web/live/admin/kanji_live/form/form_template.html.heex:363
 #: lib/medoru_web/live/admin/kanji_live/form/form_template.html.heex:448
-#: lib/medoru_web/live/classroom_game_live/play.ex:1202
+#: lib/medoru_web/live/classroom_game_live/play.ex:1223
 #: lib/medoru_web/live/moderator/kanji_live/form/form_template.html.heex:237
 #: lib/medoru_web/live/moderator/kanji_live/form/form_template.html.heex:318
 #, elixir-autogen, elixir-format
@@ -6357,7 +6370,7 @@ msgstr ""
 msgid "You've already completed your daily review today. Great job keeping up with your studies!"
 msgstr ""
 
-#: lib/medoru_web/live/daily_test_live/daily_test_live.html.heex:640
+#: lib/medoru_web/live/daily_test_live/daily_test_live.html.heex:645
 #, elixir-autogen, elixir-format
 msgid "You've completed all questions in today's daily review."
 msgstr ""
@@ -6477,12 +6490,12 @@ msgstr ""
 msgid "Could not start test."
 msgstr ""
 
-#: lib/medoru_web/live/classroom_live/test.ex:1579
+#: lib/medoru_web/live/classroom_live/test.ex:1673
 #, elixir-autogen, elixir-format
 msgid "Failed to complete test."
 msgstr ""
 
-#: lib/medoru_web/live/classroom_live/test.ex:1611
+#: lib/medoru_web/live/classroom_live/test.ex:1705
 #, elixir-autogen, elixir-format
 msgid "Failed to submit test."
 msgstr ""
@@ -7167,7 +7180,7 @@ msgstr ""
 msgid "year"
 msgstr ""
 
-#: lib/medoru_web/live/teacher/test_live/edit.ex:3004
+#: lib/medoru_web/live/teacher/test_live/edit.ex:3406
 #, elixir-autogen, elixir-format
 msgid "%{count} strokes"
 msgstr ""
@@ -7199,7 +7212,7 @@ msgstr ""
 msgid "All %{count} words that have been learned"
 msgstr ""
 
-#: lib/medoru_web/live/teacher/test_live/edit.ex:3255
+#: lib/medoru_web/live/teacher/test_live/edit.ex:3657
 #, elixir-autogen, elixir-format
 msgid "Answer Options (must be words with images)"
 msgstr ""
@@ -7237,12 +7250,12 @@ msgstr ""
 msgid "Draw kanji with correct stroke order (3 points)"
 msgstr ""
 
-#: lib/medoru_web/live/teacher/test_live/edit.ex:1673
+#: lib/medoru_web/live/teacher/test_live/edit.ex:1916
 #, elixir-autogen, elixir-format
 msgid "Draw the kanji for '%{meaning}'"
 msgstr ""
 
-#: lib/medoru_web/live/teacher/test_live/edit.ex:54
+#: lib/medoru_web/live/teacher/test_live/edit.ex:60
 #, elixir-autogen, elixir-format
 msgid "Edit %{title}"
 msgstr ""
@@ -7257,7 +7270,7 @@ msgstr ""
 msgid "Failed to restore lesson."
 msgstr ""
 
-#: lib/medoru_web/live/classroom_live/test.ex:457
+#: lib/medoru_web/live/classroom_live/test.ex:458
 #, elixir-autogen, elixir-format
 msgid "Failed to skip question. Please try again."
 msgstr ""
@@ -7273,7 +7286,7 @@ msgstr ""
 msgid "File is too large (max 500KB)"
 msgstr ""
 
-#: lib/medoru_web/live/teacher/test_live/edit.ex:1374
+#: lib/medoru_web/live/teacher/test_live/edit.ex:1617
 #, elixir-autogen, elixir-format
 msgid "How do you read '%{meaning}'?"
 msgstr ""
@@ -7301,7 +7314,7 @@ msgstr ""
 msgid "Kanji Writing"
 msgstr ""
 
-#: lib/medoru_web/live/teacher/test_live/edit.ex:1653
+#: lib/medoru_web/live/teacher/test_live/edit.ex:1896
 #, elixir-autogen, elixir-format
 msgid "Kun: %{readings}"
 msgstr ""
@@ -7311,12 +7324,12 @@ msgstr ""
 msgid "Lesson restored successfully."
 msgstr ""
 
-#: lib/medoru_web/live/teacher/test_live/edit.ex:3058
+#: lib/medoru_web/live/teacher/test_live/edit.ex:3460
 #, elixir-autogen, elixir-format
 msgid "Link to Word (required for picture questions)"
 msgstr ""
 
-#: lib/medoru_web/live/teacher/test_live/edit.ex:4155
+#: lib/medoru_web/live/teacher/test_live/edit.ex:4819
 #, elixir-autogen, elixir-format
 msgid "Missing word links for %{count} option(s). Please search and select words for all options."
 msgstr ""
@@ -7326,17 +7339,17 @@ msgstr ""
 msgid "No words learned yet"
 msgstr ""
 
-#: lib/medoru_web/live/teacher/test_live/edit.ex:1656
+#: lib/medoru_web/live/teacher/test_live/edit.ex:1899
 #, elixir-autogen, elixir-format
 msgid "On: %{on_readings}, Kun: %{kun_readings}"
 msgstr ""
 
-#: lib/medoru_web/live/teacher/test_live/edit.ex:1650
+#: lib/medoru_web/live/teacher/test_live/edit.ex:1893
 #, elixir-autogen, elixir-format
 msgid "On: %{readings}"
 msgstr ""
 
-#: lib/medoru_web/live/teacher/test_live/edit.ex:3804
+#: lib/medoru_web/live/teacher/test_live/edit.ex:4467
 #, elixir-autogen, elixir-format
 msgid "Picture Multiple Choice"
 msgstr ""
@@ -7376,7 +7389,7 @@ msgstr ""
 msgid "School Level %{level} Kanji"
 msgstr ""
 
-#: lib/medoru_web/live/teacher/test_live/edit.ex:3318
+#: lib/medoru_web/live/teacher/test_live/edit.ex:3720
 #, elixir-autogen, elixir-format
 msgid "Search for a word with image to add as option"
 msgstr ""
@@ -7404,12 +7417,12 @@ msgstr ""
 msgid "Start learning by completing lessons or browsing vocabulary."
 msgstr ""
 
-#: lib/medoru_web/live/teacher/test_live/edit.ex:4213
+#: lib/medoru_web/live/teacher/test_live/edit.ex:4877
 #, elixir-autogen, elixir-format
 msgid "The following words don't have images: %{words}. Please select words with images."
 msgstr ""
 
-#: lib/medoru_web/live/classroom_live/test_results.ex:366
+#: lib/medoru_web/live/classroom_live/test_results.ex:443
 #, elixir-autogen, elixir-format
 msgid "Time spent:"
 msgstr ""
@@ -7426,7 +7439,7 @@ msgstr ""
 msgid "Type both the English meaning and hiragana reading"
 msgstr ""
 
-#: lib/medoru_web/live/teacher/test_live/edit.ex:3325
+#: lib/medoru_web/live/teacher/test_live/edit.ex:3727
 #, elixir-autogen, elixir-format
 msgid "Type to search words with images..."
 msgstr ""
@@ -7435,7 +7448,7 @@ msgstr ""
 #: lib/medoru_web/live/moderator/word_live/form.ex:354
 #: lib/medoru_web/live/teacher/kana_falling_game_live/form.ex:405
 #: lib/medoru_web/live/teacher/kanji_falling_game_live/form.ex:433
-#: lib/medoru_web/live/teacher/test_live/edit.ex:3862
+#: lib/medoru_web/live/teacher/test_live/edit.ex:4526
 #: lib/medoru_web/live/teacher/words_falling_game_live/form.ex:494
 #, elixir-autogen, elixir-format
 msgid "Upload failed"
@@ -7452,8 +7465,8 @@ msgstr ""
 msgid "View Profile"
 msgstr ""
 
-#: lib/medoru_web/live/teacher/test_live/edit.ex:1378
-#: lib/medoru_web/live/teacher/test_live/edit.ex:1382
+#: lib/medoru_web/live/teacher/test_live/edit.ex:1621
+#: lib/medoru_web/live/teacher/test_live/edit.ex:1625
 #, elixir-autogen, elixir-format
 msgid "What is the meaning of '%{word}'?"
 msgstr ""
@@ -7485,7 +7498,7 @@ msgstr ""
 #: lib/medoru_web/live/moderator/word_live/form.ex:352
 #: lib/medoru_web/live/teacher/kana_falling_game_live/form.ex:403
 #: lib/medoru_web/live/teacher/kanji_falling_game_live/form.ex:431
-#: lib/medoru_web/live/teacher/test_live/edit.ex:3860
+#: lib/medoru_web/live/teacher/test_live/edit.ex:4524
 #: lib/medoru_web/live/teacher/words_falling_game_live/form.ex:492
 #, elixir-autogen, elixir-format
 msgid "You can only upload 1 file"
@@ -7935,7 +7948,7 @@ msgstr ""
 msgid "Back to Grammar Forms"
 msgstr ""
 
-#: lib/medoru_web/live/word_set_live/show.ex:799
+#: lib/medoru_web/live/word_set_live/show.ex:822
 #, elixir-autogen, elixir-format
 msgid "Back to My Word Sets"
 msgstr ""
@@ -7946,8 +7959,8 @@ msgstr ""
 msgid "Back to Word Classes"
 msgstr ""
 
-#: lib/medoru_web/live/word_set_live/card_game.ex:281
-#: lib/medoru_web/live/word_set_live/card_game.ex:307
+#: lib/medoru_web/live/word_set_live/card_game.ex:293
+#: lib/medoru_web/live/word_set_live/card_game.ex:319
 #: lib/medoru_web/live/word_set_live/test.html.heex:131
 #: lib/medoru_web/live/word_set_live/test.html.heex:149
 #, elixir-autogen, elixir-format
@@ -7990,7 +8003,7 @@ msgstr ""
 msgid "Change"
 msgstr ""
 
-#: lib/medoru_web/live/word_set_live/test.html.heex:476
+#: lib/medoru_web/live/word_set_live/test.html.heex:481
 #, elixir-autogen, elixir-format
 msgid "Choose the correct answer"
 msgstr ""
@@ -8299,14 +8312,14 @@ msgstr ""
 #: lib/medoru_web/live/classroom_live/grammar_components.ex:340
 #: lib/medoru_web/live/grammar_definition_live/show.html.heex:124
 #: lib/medoru_web/live/grammar_definition_live/show.html.heex:124
-#: lib/medoru_web/live/lesson_test_live/show.ex:1020
+#: lib/medoru_web/live/lesson_test_live/show.ex:1033
 #: lib/medoru_web/live/moderator/grammar_definition_live/form/form_template.html.heex:567
 #: lib/medoru_web/live/moderator/grammar_definition_live/index/index.html.heex:123
 #: lib/medoru_web/live/teacher/grammar_lesson_live/form/form_template.html.heex:928
 #: lib/medoru_web/live/teacher/grammar_lesson_live/from_image.ex:467
-#: lib/medoru_web/live/teacher/test_live/edit.ex:3463
-#: lib/medoru_web/live/teacher/test_live/edit.ex:3570
-#: lib/medoru_web/live/teacher/test_live/edit.ex:3666
+#: lib/medoru_web/live/teacher/test_live/edit.ex:3865
+#: lib/medoru_web/live/teacher/test_live/edit.ex:3972
+#: lib/medoru_web/live/teacher/test_live/edit.ex:4068
 #: lib/medoru_web/live/teacher/test_live/grammar_step_form.ex:596
 #: lib/medoru_web/live/teacher/test_live/grammar_step_form.ex:683
 #: lib/medoru_web/live/teacher/test_live/writing_fill_in_step_form.ex:47
@@ -8501,7 +8514,7 @@ msgstr ""
 msgid "Grammar Pattern"
 msgstr ""
 
-#: lib/medoru_web/components/step_builder_components.ex:298
+#: lib/medoru_web/components/step_builder_components.ex:306
 #, elixir-autogen, elixir-format
 msgid "Grammar Questions"
 msgstr ""
@@ -8547,16 +8560,16 @@ msgid "Grant this user access to manage words and kanji via the moderator dashbo
 msgstr ""
 
 #: lib/medoru_web/live/classroom_live/custom_lesson_test.ex:940
-#: lib/medoru_web/live/classroom_live/test.ex:1911
+#: lib/medoru_web/live/classroom_live/test.ex:2005
 #, elixir-autogen, elixir-format
 msgid "Hint:"
 msgstr ""
 
 #: lib/medoru_web/live/classroom_live/custom_lesson_test.ex:650
-#: lib/medoru_web/live/classroom_live/test.ex:2088
-#: lib/medoru_web/live/lesson_test_live/show.ex:1372
+#: lib/medoru_web/live/classroom_live/test.ex:2230
+#: lib/medoru_web/live/lesson_test_live/show.ex:1386
 #: lib/medoru_web/live/teacher/classroom_live/test_preview.ex:590
-#: lib/medoru_web/live/word_set_live/test.html.heex:471
+#: lib/medoru_web/live/word_set_live/test.html.heex:476
 #, elixir-autogen, elixir-format
 msgid "How do you read this word?"
 msgstr ""
@@ -8576,7 +8589,7 @@ msgstr ""
 msgid "Incorrect. Attempt %{current}/4. Points: %{points}"
 msgstr ""
 
-#: lib/medoru_web/live/classroom_live/test.ex:1025
+#: lib/medoru_web/live/classroom_live/test.ex:1048
 #, elixir-autogen, elixir-format
 msgid "Incorrect. Try again! (%{current}/4 attempts)"
 msgstr ""
@@ -8831,7 +8844,7 @@ msgstr ""
 
 #: lib/medoru_web/live/word_book_live/edit_words.ex:424
 #: lib/medoru_web/live/word_set_live/edit_words.ex:313
-#: lib/medoru_web/live/word_set_live/show.ex:708
+#: lib/medoru_web/live/word_set_live/show.ex:731
 #, elixir-autogen, elixir-format
 msgid "No words yet"
 msgstr ""
@@ -8879,7 +8892,7 @@ msgid "Please enter a Japanese sentence/word before validating."
 msgstr ""
 
 #: lib/medoru_web/live/classroom_live/custom_lesson_test.ex:176
-#: lib/medoru_web/live/classroom_live/test.ex:824
+#: lib/medoru_web/live/classroom_live/test.ex:847
 #: lib/medoru_web/live/daily_test_live.ex:179
 #: lib/medoru_web/live/daily_test_live.ex:319
 #: lib/medoru_web/live/daily_test_live.ex:358
@@ -8996,6 +9009,7 @@ msgid "Save Lesson"
 msgstr ""
 
 #: lib/medoru_web/live/teacher/grammar_lesson_live/form/form_template.html.heex:819
+#: lib/medoru_web/live/teacher/test_live/edit.ex:4311
 #, elixir-autogen, elixir-format
 msgid "Save Step"
 msgstr ""
@@ -9174,10 +9188,10 @@ msgstr ""
 
 #: lib/medoru_web/live/teacher/classroom_live/test_preview.ex:779
 #: lib/medoru_web/live/word_set_live/test.html.heex:83
-#: lib/medoru_web/live/word_set_live/test.html.heex:283
-#: lib/medoru_web/live/word_set_live/test.html.heex:432
-#: lib/medoru_web/live/word_set_live/test.html.heex:436
-#: lib/medoru_web/live/word_set_live/test.html.heex:621
+#: lib/medoru_web/live/word_set_live/test.html.heex:288
+#: lib/medoru_web/live/word_set_live/test.html.heex:437
+#: lib/medoru_web/live/word_set_live/test.html.heex:441
+#: lib/medoru_web/live/word_set_live/test.html.heex:626
 #, elixir-autogen, elixir-format
 msgid "The correct answer is: %{answer}"
 msgstr ""
@@ -9248,8 +9262,8 @@ msgstr ""
 
 #: lib/medoru_web/live/classroom_live/custom_lesson_test.ex:659
 #: lib/medoru_web/live/lesson_test_live/reading_text_component.ex:67
-#: lib/medoru_web/live/lesson_test_live/show.ex:1381
-#: lib/medoru_web/live/word_set_live/test.html.heex:313
+#: lib/medoru_web/live/lesson_test_live/show.ex:1395
+#: lib/medoru_web/live/word_set_live/test.html.heex:318
 #, elixir-autogen, elixir-format
 msgid "Type the meaning and reading:"
 msgstr ""
@@ -9332,7 +9346,7 @@ msgstr ""
 msgid "Vocabulary"
 msgstr ""
 
-#: lib/medoru_web/components/step_builder_components.ex:220
+#: lib/medoru_web/components/step_builder_components.ex:228
 #, elixir-autogen, elixir-format
 msgid "Vocabulary Questions"
 msgstr ""
@@ -9342,18 +9356,18 @@ msgstr ""
 msgid "Vocabulary lesson"
 msgstr ""
 
-#: lib/medoru_web/live/word_set_live/test.html.heex:272
-#: lib/medoru_web/live/word_set_live/test.html.heex:420
-#: lib/medoru_web/live/word_set_live/test.html.heex:610
+#: lib/medoru_web/live/word_set_live/test.html.heex:277
+#: lib/medoru_web/live/word_set_live/test.html.heex:425
+#: lib/medoru_web/live/word_set_live/test.html.heex:615
 #, elixir-autogen, elixir-format
 msgid "Well done."
 msgstr ""
 
 #: lib/medoru_web/live/classroom_live/custom_lesson_test.ex:641
 #: lib/medoru_web/live/classroom_live/custom_lesson_test.ex:668
-#: lib/medoru_web/live/lesson_test_live/show.ex:1363
-#: lib/medoru_web/live/lesson_test_live/show.ex:1390
-#: lib/medoru_web/live/word_set_live/test.html.heex:469
+#: lib/medoru_web/live/lesson_test_live/show.ex:1377
+#: lib/medoru_web/live/lesson_test_live/show.ex:1404
+#: lib/medoru_web/live/word_set_live/test.html.heex:474
 #, elixir-autogen, elixir-format
 msgid "What does this word mean?"
 msgstr ""
@@ -9596,7 +9610,7 @@ msgstr ""
 
 #: lib/medoru_web/components/grammar_chat_preview.ex:42
 #: lib/medoru_web/components/grammar_chat_preview.ex:107
-#: lib/medoru_web/components/word_book_card.ex:317
+#: lib/medoru_web/components/word_book_card.ex:326
 #: lib/medoru_web/live/admin/grammar_definition_live/form/form_template.html.heex:136
 #: lib/medoru_web/live/grammar_definition_live/index.html.heex:215
 #: lib/medoru_web/live/grammar_definition_live/index.html.heex:215
@@ -9608,7 +9622,7 @@ msgstr ""
 #: lib/medoru_web/live/word_book_live/show.ex:505
 #: lib/medoru_web/live/word_set_live/index.ex:472
 #: lib/medoru_web/live/word_set_live/show.ex:502
-#: lib/medoru_web/live/word_set_live/show.ex:861
+#: lib/medoru_web/live/word_set_live/show.ex:884
 #, elixir-autogen, elixir-format
 msgid "word"
 msgid_plural "words"
@@ -9630,18 +9644,18 @@ msgstr ""
 msgid "食べて\n行って\n買って"
 msgstr ""
 
-#: lib/medoru_web/live/word_set_live/test.html.heex:364
+#: lib/medoru_web/live/word_set_live/test.html.heex:369
 #, elixir-autogen, elixir-format
 msgid "Enter meaning..."
 msgstr ""
 
-#: lib/medoru_web/live/word_set_live/test.html.heex:380
+#: lib/medoru_web/live/word_set_live/test.html.heex:385
 #, elixir-autogen, elixir-format
 msgid "Enter reading..."
 msgstr ""
 
-#: lib/medoru_web/live/word_set_live/test.html.heex:338
-#: lib/medoru_web/live/word_set_live/test.html.heex:372
+#: lib/medoru_web/live/word_set_live/test.html.heex:343
+#: lib/medoru_web/live/word_set_live/test.html.heex:377
 #, elixir-autogen, elixir-format
 msgid "Reading (Hiragana)"
 msgstr ""
@@ -9657,7 +9671,7 @@ msgid "Confirm"
 msgstr ""
 
 #: lib/medoru_web/live/classroom_live/show.ex:1979
-#: lib/medoru_web/live/word_set_live/show.ex:808
+#: lib/medoru_web/live/word_set_live/show.ex:831
 #, elixir-autogen, elixir-format
 msgid "Copy to Word Set"
 msgstr ""
@@ -9687,14 +9701,14 @@ msgstr ""
 msgid "Words copied to new word set: %{name}"
 msgstr ""
 
-#: lib/medoru_web/live/daily_card_game_live.ex:404
+#: lib/medoru_web/live/daily_card_game_live.ex:427
 #: lib/medoru_web/live/daily_kanji_test_live.ex:112
 #: lib/medoru_web/live/radical_hunt_game_live/play.html.heex:238
 #: lib/medoru_web/live/radical_hunt_game_live/play.html.heex:238
 #: lib/medoru_web/live/teacher/grammar_lesson_live/form/form_template.html.heex:938
 #: lib/medoru_web/live/word_book_live/design.ex:325
-#: lib/medoru_web/live/word_set_live/card_game.ex:334
-#: lib/medoru_web/live/word_set_live/show.ex:901
+#: lib/medoru_web/live/word_set_live/card_game.ex:363
+#: lib/medoru_web/live/word_set_live/show.ex:924
 #, elixir-autogen, elixir-format
 msgid "Back"
 msgstr ""
@@ -9704,7 +9718,7 @@ msgstr ""
 msgid "Cannot copy: would exceed maximum word limit"
 msgstr ""
 
-#: lib/medoru_web/live/word_set_live/show.ex:912
+#: lib/medoru_web/live/word_set_live/show.ex:935
 #, elixir-autogen, elixir-format
 msgid "Copy"
 msgstr ""
@@ -9714,12 +9728,12 @@ msgstr ""
 msgid "Copy to"
 msgstr ""
 
-#: lib/medoru_web/live/word_set_live/show.ex:811
+#: lib/medoru_web/live/word_set_live/show.ex:834
 #, elixir-autogen, elixir-format
 msgid "Copy words from '%{source}' to another word set"
 msgstr ""
 
-#: lib/medoru_web/live/word_set_live/show.ex:835
+#: lib/medoru_web/live/word_set_live/show.ex:858
 #, elixir-autogen, elixir-format
 msgid "Enter word set name..."
 msgstr ""
@@ -9729,17 +9743,17 @@ msgstr ""
 msgid "Failed to copy words"
 msgstr ""
 
-#: lib/medoru_web/live/word_set_live/show.ex:870
+#: lib/medoru_web/live/word_set_live/show.ex:893
 #, elixir-autogen, elixir-format
 msgid "No word sets found"
 msgstr ""
 
-#: lib/medoru_web/live/word_set_live/show.ex:825
+#: lib/medoru_web/live/word_set_live/show.ex:848
 #, elixir-autogen, elixir-format
 msgid "Search for word set"
 msgstr ""
 
-#: lib/medoru_web/live/word_set_live/show.ex:877
+#: lib/medoru_web/live/word_set_live/show.ex:900
 #, elixir-autogen, elixir-format
 msgid "Selected word set"
 msgstr ""
@@ -9749,7 +9763,7 @@ msgstr ""
 msgid "Words copied to '%{name}'"
 msgstr ""
 
-#: lib/medoru_web/live/teacher/test_live/edit.ex:2915
+#: lib/medoru_web/live/teacher/test_live/edit.ex:3317
 #, elixir-autogen, elixir-format
 msgid "1-7 options required"
 msgstr ""
@@ -9760,7 +9774,7 @@ msgstr ""
 msgid "Accepted formats: MP3, WAV, WebM. Max size: 2MB"
 msgstr ""
 
-#: lib/medoru_web/live/teacher/test_live/edit.ex:2833
+#: lib/medoru_web/live/teacher/test_live/edit.ex:3235
 #, elixir-autogen, elixir-format
 msgid "Audio File"
 msgstr ""
@@ -9771,22 +9785,22 @@ msgstr ""
 msgid "Current pronunciation:"
 msgstr ""
 
-#: lib/medoru_web/live/teacher/test_live/edit.ex:2922
+#: lib/medoru_web/live/teacher/test_live/edit.ex:3324
 #, elixir-autogen, elixir-format
 msgid "Enter one wrong answer per line..."
 msgstr ""
 
-#: lib/medoru_web/live/teacher/test_live/edit.ex:2875
+#: lib/medoru_web/live/teacher/test_live/edit.ex:3277
 #, elixir-autogen, elixir-format
 msgid "Existing audio file"
 msgstr ""
 
-#: lib/medoru_web/live/teacher/test_live/edit.ex:3859
+#: lib/medoru_web/live/teacher/test_live/edit.ex:4523
 #, elixir-autogen, elixir-format
 msgid "File is too large (max 10MB)"
 msgstr ""
 
-#: lib/medoru_web/live/teacher/test_live/edit.ex:2913
+#: lib/medoru_web/live/teacher/test_live/edit.ex:3315
 #, elixir-autogen, elixir-format
 msgid "Incorrect Answers"
 msgstr ""
@@ -9795,18 +9809,18 @@ msgstr ""
 #: lib/medoru_web/live/moderator/word_live/form.ex:353
 #: lib/medoru_web/live/teacher/kana_falling_game_live/form.ex:404
 #: lib/medoru_web/live/teacher/kanji_falling_game_live/form.ex:432
-#: lib/medoru_web/live/teacher/test_live/edit.ex:3861
+#: lib/medoru_web/live/teacher/test_live/edit.ex:4525
 #: lib/medoru_web/live/teacher/words_falling_game_live/form.ex:493
 #, elixir-autogen, elixir-format
 msgid "Invalid file type"
 msgstr ""
 
-#: lib/medoru_web/components/step_builder_components.ex:283
+#: lib/medoru_web/components/step_builder_components.ex:291
 #, elixir-autogen, elixir-format
 msgid "Listening Questions"
 msgstr ""
 
-#: lib/medoru_web/live/teacher/test_live/edit.ex:2847
+#: lib/medoru_web/live/teacher/test_live/edit.ex:3249
 #, elixir-autogen, elixir-format
 msgid "MP3 or WAV, max 10MB"
 msgstr ""
@@ -9818,7 +9832,7 @@ msgstr ""
 msgid "Pronunciation"
 msgstr ""
 
-#: lib/medoru_web/live/teacher/test_live/edit.ex:2844
+#: lib/medoru_web/live/teacher/test_live/edit.ex:3246
 #, elixir-autogen, elixir-format
 msgid "Upload Audio"
 msgstr ""
@@ -9835,11 +9849,11 @@ msgstr ""
 msgid "Writing Challenge"
 msgstr ""
 
-#: lib/medoru_web/components/word_book_card.ex:453
+#: lib/medoru_web/components/word_book_card.ex:462
 #: lib/medoru_web/live/admin/word_live/form/form_template.html.heex:196
 #: lib/medoru_web/live/admin/word_live/form/form_template.html.heex:650
 #: lib/medoru_web/live/classroom_live/custom_lesson.ex:855
-#: lib/medoru_web/live/classroom_live/test.ex:1892
+#: lib/medoru_web/live/classroom_live/test.ex:1986
 #: lib/medoru_web/live/moderator/word_live/form/form_template.html.heex:187
 #: lib/medoru_web/live/teacher/classroom_live/test_preview.ex:820
 #: lib/medoru_web/live/word_live/show.html.heex:45
@@ -10217,7 +10231,7 @@ msgstr ""
 msgid "Either meaning OR pronunciation (not both)"
 msgstr ""
 
-#: lib/medoru_web/live/classroom_game_live/play.ex:1161
+#: lib/medoru_web/live/classroom_game_live/play.ex:1182
 #, elixir-autogen, elixir-format
 msgid "Enter the correct answer to collect these cards."
 msgstr ""
@@ -10376,13 +10390,13 @@ msgstr ""
 msgid "Game Name"
 msgstr ""
 
-#: lib/medoru_web/live/daily_card_game_live.ex:359
+#: lib/medoru_web/live/daily_card_game_live.ex:369
 #: lib/medoru_web/live/kana_falling_game_live/play.html.heex:445
 #: lib/medoru_web/live/kana_falling_game_live/play.html.heex:445
 #: lib/medoru_web/live/kanji_falling_game_live/play.html.heex:561
 #: lib/medoru_web/live/kanji_falling_game_live/play.html.heex:561
-#: lib/medoru_web/live/kanji_master_live.ex:459
-#: lib/medoru_web/live/word_set_live/card_game.ex:290
+#: lib/medoru_web/live/kanji_master_live.ex:465
+#: lib/medoru_web/live/word_set_live/card_game.ex:302
 #: lib/medoru_web/live/words_falling_game_live/play.html.heex:552
 #: lib/medoru_web/live/words_falling_game_live/play.html.heex:552
 #, elixir-autogen, elixir-format
@@ -10800,9 +10814,9 @@ msgstr ""
 msgid "Manage your classrooms, tests, and lessons"
 msgstr ""
 
-#: lib/medoru_web/live/classroom_game_live/play.ex:1158
-#: lib/medoru_web/live/daily_card_game_live.ex:458
-#: lib/medoru_web/live/word_set_live/card_game.ex:388
+#: lib/medoru_web/live/classroom_game_live/play.ex:1179
+#: lib/medoru_web/live/daily_card_game_live.ex:491
+#: lib/medoru_web/live/word_set_live/card_game.ex:427
 #, elixir-autogen, elixir-format
 msgid "Match Found!"
 msgstr ""
@@ -10874,7 +10888,7 @@ msgstr ""
 #: lib/medoru_web/live/classroom_game_live/play.ex:1007
 #: lib/medoru_web/live/teacher/game_live/show.ex:133
 #: lib/medoru_web/live/word_set_live/card_game.ex:46
-#: lib/medoru_web/live/word_set_live/card_game.ex:235
+#: lib/medoru_web/live/word_set_live/card_game.ex:247
 #, elixir-autogen, elixir-format
 msgid "Memory Card Game"
 msgstr ""
@@ -11058,8 +11072,8 @@ msgstr ""
 #: lib/medoru_web/live/kanji_falling_game_live/play.html.heex:650
 #: lib/medoru_web/live/radical_hunt_game_live/play.html.heex:231
 #: lib/medoru_web/live/radical_hunt_game_live/play.html.heex:231
-#: lib/medoru_web/live/word_set_live/card_game.ex:275
-#: lib/medoru_web/live/word_set_live/card_game.ex:301
+#: lib/medoru_web/live/word_set_live/card_game.ex:287
+#: lib/medoru_web/live/word_set_live/card_game.ex:313
 #: lib/medoru_web/live/words_falling_game_live/play.html.heex:565
 #: lib/medoru_web/live/words_falling_game_live/play.html.heex:565
 #, elixir-autogen, elixir-format
@@ -11133,7 +11147,7 @@ msgstr ""
 msgid "Private"
 msgstr ""
 
-#: lib/medoru_web/live/classroom_game_live/play.ex:1247
+#: lib/medoru_web/live/classroom_game_live/play.ex:1268
 #, elixir-autogen, elixir-format
 msgid "Pronunciation (reading)"
 msgstr ""
@@ -11453,7 +11467,7 @@ msgstr ""
 msgid "Type the reading in hiragana"
 msgstr ""
 
-#: lib/medoru_web/live/classroom_game_live/play.ex:1261
+#: lib/medoru_web/live/classroom_game_live/play.ex:1282
 #, elixir-autogen, elixir-format
 msgid "Type the reading in hiragana..."
 msgstr ""
@@ -11465,7 +11479,7 @@ msgid "Type the reading of the falling kanji before it reaches the danger line!"
 msgstr ""
 
 #: lib/medoru_web/live/lesson_test_live/reading_text_component.ex:63
-#: lib/medoru_web/live/word_set_live/test.html.heex:309
+#: lib/medoru_web/live/word_set_live/test.html.heex:314
 #, elixir-autogen, elixir-format
 msgid "Type the reading:"
 msgstr ""
@@ -11486,7 +11500,7 @@ msgstr ""
 msgid "Type the romaji of the falling kana before it reaches the danger line!"
 msgstr ""
 
-#: lib/medoru_web/live/classroom_game_live/play.ex:1216
+#: lib/medoru_web/live/classroom_game_live/play.ex:1237
 #, elixir-autogen, elixir-format
 msgid "Type the romaji..."
 msgstr ""
@@ -12776,7 +12790,7 @@ msgstr ""
 msgid "All tags"
 msgstr ""
 
-#: lib/medoru_web/live/daily_card_game_live.ex:328
+#: lib/medoru_web/live/daily_card_game_live.ex:338
 #: lib/medoru_web/live/daily_kanji_test_live.ex:41
 #: lib/medoru_web/live/daily_radical_hunt_live/index.html.heex:12
 #, elixir-autogen, elixir-format
@@ -12869,8 +12883,8 @@ msgstr ""
 msgid "Attach file"
 msgstr ""
 
-#: lib/medoru_web/live/daily_card_game_live.ex:387
-#: lib/medoru_web/live/word_set_live/card_game.ex:317
+#: lib/medoru_web/live/daily_card_game_live.ex:410
+#: lib/medoru_web/live/word_set_live/card_game.ex:346
 #, elixir-autogen, elixir-format
 msgid "Attempts"
 msgstr ""
@@ -12900,8 +12914,8 @@ msgstr ""
 msgid "Back to Challenges"
 msgstr ""
 
-#: lib/medoru_web/live/daily_card_game_live.ex:337
-#: lib/medoru_web/live/daily_card_game_live.ex:371
+#: lib/medoru_web/live/daily_card_game_live.ex:347
+#: lib/medoru_web/live/daily_card_game_live.ex:381
 #: lib/medoru_web/live/daily_radical_hunt_live/index.html.heex:18
 #: lib/medoru_web/live/daily_radical_hunt_live/index.html.heex:255
 #, elixir-autogen, elixir-format
@@ -12983,7 +12997,7 @@ msgstr ""
 msgid "Category"
 msgstr ""
 
-#: lib/medoru_web/live/daily_card_game_live.ex:353
+#: lib/medoru_web/live/daily_card_game_live.ex:363
 #: lib/medoru_web/live/daily_kanji_test_live.ex:49
 #, elixir-autogen, elixir-format
 msgid "Challenge Complete!"
@@ -13196,7 +13210,7 @@ msgstr ""
 
 #: lib/medoru_web/live/daily_card_game_live.ex:20
 #: lib/medoru_web/live/daily_card_game_live.ex:39
-#: lib/medoru_web/live/daily_card_game_live.ex:305
+#: lib/medoru_web/live/daily_card_game_live.ex:315
 #, elixir-autogen, elixir-format
 msgid "Daily Card Challenge"
 msgstr ""
@@ -13686,8 +13700,8 @@ msgstr ""
 msgid "Get started by adding your first grammar point."
 msgstr ""
 
-#: lib/medoru_web/live/daily_card_game_live.ex:527
-#: lib/medoru_web/live/word_set_live/card_game.ex:457
+#: lib/medoru_web/live/daily_card_game_live.ex:560
+#: lib/medoru_web/live/word_set_live/card_game.ex:496
 #, elixir-autogen, elixir-format
 msgid "Give Up"
 msgstr ""
@@ -14017,8 +14031,8 @@ msgstr ""
 msgid "Marked %{kanji} kanji and %{words} words as learned!"
 msgstr ""
 
-#: lib/medoru_web/live/daily_card_game_live.ex:311
-#: lib/medoru_web/live/word_set_live/card_game.ex:245
+#: lib/medoru_web/live/daily_card_game_live.ex:321
+#: lib/medoru_web/live/word_set_live/card_game.ex:257
 #, elixir-autogen, elixir-format
 msgid "Match word pairs and type their meanings to collect them!"
 msgstr ""
@@ -14274,8 +14288,8 @@ msgstr ""
 msgid "Order"
 msgstr ""
 
-#: lib/medoru_web/live/daily_card_game_live.ex:397
-#: lib/medoru_web/live/word_set_live/card_game.ex:327
+#: lib/medoru_web/live/daily_card_game_live.ex:420
+#: lib/medoru_web/live/word_set_live/card_game.ex:356
 #, elixir-autogen, elixir-format
 msgid "Pairs"
 msgstr ""
@@ -14839,16 +14853,16 @@ msgstr ""
 msgid "Type a kanji..."
 msgstr ""
 
-#: lib/medoru_web/live/daily_card_game_live.ex:464
-#: lib/medoru_web/live/word_set_live/card_game.ex:394
+#: lib/medoru_web/live/daily_card_game_live.ex:497
+#: lib/medoru_web/live/word_set_live/card_game.ex:433
 #, elixir-autogen, elixir-format
 msgid "Type the meaning to collect these cards."
 msgstr ""
 
 #: lib/medoru_web/live/lesson_test_live/reading_text_component.ex:61
 #: lib/medoru_web/live/lesson_test_live/reading_text_component.ex:65
-#: lib/medoru_web/live/word_set_live/test.html.heex:307
-#: lib/medoru_web/live/word_set_live/test.html.heex:311
+#: lib/medoru_web/live/word_set_live/test.html.heex:312
+#: lib/medoru_web/live/word_set_live/test.html.heex:316
 #, elixir-autogen, elixir-format
 msgid "Type the meaning:"
 msgstr ""
@@ -15028,8 +15042,8 @@ msgstr ""
 msgid "Write the kanji for"
 msgstr ""
 
-#: lib/medoru_web/live/daily_card_game_live.ex:147
-#: lib/medoru_web/live/word_set_live/card_game.ex:150
+#: lib/medoru_web/live/daily_card_game_live.ex:148
+#: lib/medoru_web/live/word_set_live/card_game.ex:152
 #, elixir-autogen, elixir-format
 msgid "Wrong meaning. Try again!"
 msgstr ""
@@ -15090,7 +15104,7 @@ msgstr ""
 msgid "You don't have any word sets yet."
 msgstr ""
 
-#: lib/medoru_web/live/daily_card_game_live.ex:330
+#: lib/medoru_web/live/daily_card_game_live.ex:340
 #, elixir-autogen, elixir-format
 msgid "You have already completed today's card challenge."
 msgstr ""
@@ -15100,13 +15114,13 @@ msgstr ""
 msgid "You have already completed today's kanji challenge."
 msgstr ""
 
-#: lib/medoru_web/live/daily_card_game_live.ex:355
-#: lib/medoru_web/live/word_set_live/card_game.ex:263
+#: lib/medoru_web/live/daily_card_game_live.ex:365
+#: lib/medoru_web/live/word_set_live/card_game.ex:275
 #, elixir-autogen, elixir-format
 msgid "You matched all pairs and knew all the meanings!"
 msgstr ""
 
-#: lib/medoru_web/live/daily_card_game_live.ex:361
+#: lib/medoru_web/live/daily_card_game_live.ex:371
 #, elixir-autogen, elixir-format
 msgid "You ran out of attempts. Try again tomorrow!"
 msgstr ""
@@ -15155,7 +15169,7 @@ msgstr ""
 msgid "completed today"
 msgstr ""
 
-#: lib/medoru_web/live/daily_card_game_live.ex:318
+#: lib/medoru_web/live/daily_card_game_live.ex:328
 #: lib/medoru_web/live/daily_challenges_live.ex:55
 #, elixir-autogen, elixir-format
 msgid "day streak"
@@ -15543,9 +15557,9 @@ msgstr ""
 msgid "grammar learned"
 msgstr ""
 
-#: lib/medoru_web/live/teacher/test_live/edit.ex:345
-#: lib/medoru_web/live/teacher/test_live/edit.ex:453
-#: lib/medoru_web/live/teacher/test_live/edit.ex:561
+#: lib/medoru_web/live/teacher/test_live/edit.ex:365
+#: lib/medoru_web/live/teacher/test_live/edit.ex:473
+#: lib/medoru_web/live/teacher/test_live/edit.ex:784
 #, elixir-autogen, elixir-format
 msgid "%{count} steps added!"
 msgstr ""
@@ -15555,8 +15569,9 @@ msgstr ""
 msgid "AI Word Enrichment"
 msgstr ""
 
-#: lib/medoru_web/live/teacher/test_live/edit.ex:3527
-#: lib/medoru_web/live/teacher/test_live/edit.ex:3624
+#: lib/medoru_web/live/teacher/test_live/edit.ex:3929
+#: lib/medoru_web/live/teacher/test_live/edit.ex:4026
+#: lib/medoru_web/live/teacher/test_live/edit.ex:4282
 #, elixir-autogen, elixir-format
 msgid "Alternative Answers (optional)"
 msgstr ""
@@ -15585,9 +15600,9 @@ msgstr ""
 
 #: lib/medoru_web/live/classroom_live/custom_lesson_test.ex:1002
 #: lib/medoru_web/live/classroom_live/grammar_components.ex:370
-#: lib/medoru_web/live/lesson_test_live/show.ex:1040
-#: lib/medoru_web/live/teacher/test_live/edit.ex:303
-#: lib/medoru_web/live/teacher/test_live/edit.ex:3490
+#: lib/medoru_web/live/lesson_test_live/show.ex:1053
+#: lib/medoru_web/live/teacher/test_live/edit.ex:323
+#: lib/medoru_web/live/teacher/test_live/edit.ex:3892
 #: lib/medoru_web/live/teacher/test_live/grammar_step_form.ex:586
 #, elixir-autogen, elixir-format
 msgid "Build a sentence following the example"
@@ -15605,9 +15620,10 @@ msgstr ""
 
 #: lib/medoru_web/live/teacher/custom_lesson_live/from_image.ex:251
 #: lib/medoru_web/live/teacher/grammar_lesson_live/from_image.ex:294
-#: lib/medoru_web/live/teacher/test_live/edit.ex:2610
-#: lib/medoru_web/live/teacher/test_live/edit.ex:2670
-#: lib/medoru_web/live/teacher/test_live/edit.ex:2730
+#: lib/medoru_web/live/teacher/test_live/edit.ex:2900
+#: lib/medoru_web/live/teacher/test_live/edit.ex:2960
+#: lib/medoru_web/live/teacher/test_live/edit.ex:3027
+#: lib/medoru_web/live/teacher/test_live/edit.ex:3117
 #, elixir-autogen, elixir-format
 msgid "Click or drag an image here"
 msgstr ""
@@ -15698,9 +15714,10 @@ msgstr ""
 msgid "Extract Grammar"
 msgstr ""
 
-#: lib/medoru_web/live/teacher/test_live/edit.ex:2644
-#: lib/medoru_web/live/teacher/test_live/edit.ex:2704
-#: lib/medoru_web/live/teacher/test_live/edit.ex:2764
+#: lib/medoru_web/live/teacher/test_live/edit.ex:2934
+#: lib/medoru_web/live/teacher/test_live/edit.ex:2994
+#: lib/medoru_web/live/teacher/test_live/edit.ex:3061
+#: lib/medoru_web/live/teacher/test_live/edit.ex:3151
 #, elixir-autogen, elixir-format
 msgid "Extract Steps"
 msgstr ""
@@ -15710,9 +15727,10 @@ msgstr ""
 msgid "Extract Vocabulary"
 msgstr ""
 
-#: lib/medoru_web/live/teacher/test_live/edit.ex:2594
-#: lib/medoru_web/live/teacher/test_live/edit.ex:2654
-#: lib/medoru_web/live/teacher/test_live/edit.ex:2714
+#: lib/medoru_web/live/teacher/test_live/edit.ex:2884
+#: lib/medoru_web/live/teacher/test_live/edit.ex:2944
+#: lib/medoru_web/live/teacher/test_live/edit.ex:3011
+#: lib/medoru_web/live/teacher/test_live/edit.ex:3101
 #, elixir-autogen, elixir-format
 msgid "Extract from Image"
 msgstr ""
@@ -15722,9 +15740,9 @@ msgstr ""
 msgid "Extracted Sections"
 msgstr ""
 
-#: lib/medoru_web/live/teacher/test_live/edit.ex:3473
-#: lib/medoru_web/live/teacher/test_live/edit.ex:3580
-#: lib/medoru_web/live/teacher/test_live/edit.ex:3679
+#: lib/medoru_web/live/teacher/test_live/edit.ex:3875
+#: lib/medoru_web/live/teacher/test_live/edit.ex:3982
+#: lib/medoru_web/live/teacher/test_live/edit.ex:4081
 #, elixir-autogen, elixir-format
 msgid "Extracted Steps"
 msgstr ""
@@ -15736,18 +15754,20 @@ msgstr ""
 
 #: lib/medoru_web/live/teacher/custom_lesson_live/from_image.ex:190
 #: lib/medoru_web/live/teacher/grammar_lesson_live/from_image.ex:233
-#: lib/medoru_web/live/teacher/test_live/edit.ex:2382
-#: lib/medoru_web/live/teacher/test_live/edit.ex:2424
-#: lib/medoru_web/live/teacher/test_live/edit.ex:2466
+#: lib/medoru_web/live/teacher/test_live/edit.ex:2625
+#: lib/medoru_web/live/teacher/test_live/edit.ex:2667
+#: lib/medoru_web/live/teacher/test_live/edit.ex:2709
+#: lib/medoru_web/live/teacher/test_live/edit.ex:2756
 #, elixir-autogen, elixir-format
 msgid "Extraction failed: %{message}"
 msgstr ""
 
 #: lib/medoru_web/live/teacher/custom_lesson_live/from_image.ex:199
 #: lib/medoru_web/live/teacher/grammar_lesson_live/from_image.ex:242
-#: lib/medoru_web/live/teacher/test_live/edit.ex:2391
-#: lib/medoru_web/live/teacher/test_live/edit.ex:2433
-#: lib/medoru_web/live/teacher/test_live/edit.ex:2475
+#: lib/medoru_web/live/teacher/test_live/edit.ex:2634
+#: lib/medoru_web/live/teacher/test_live/edit.ex:2676
+#: lib/medoru_web/live/teacher/test_live/edit.ex:2718
+#: lib/medoru_web/live/teacher/test_live/edit.ex:2765
 #, elixir-autogen, elixir-format
 msgid "Extraction process crashed."
 msgstr ""
@@ -15768,9 +15788,9 @@ msgstr ""
 msgid "Failed to save pronunciation."
 msgstr ""
 
-#: lib/medoru_web/live/teacher/test_live/edit.ex:347
-#: lib/medoru_web/live/teacher/test_live/edit.ex:455
-#: lib/medoru_web/live/teacher/test_live/edit.ex:563
+#: lib/medoru_web/live/teacher/test_live/edit.ex:367
+#: lib/medoru_web/live/teacher/test_live/edit.ex:475
+#: lib/medoru_web/live/teacher/test_live/edit.ex:786
 #, elixir-autogen, elixir-format
 msgid "Failed to save some steps."
 msgstr ""
@@ -15859,9 +15879,10 @@ msgstr ""
 
 #: lib/medoru_web/live/teacher/custom_lesson_live/from_image.ex:254
 #: lib/medoru_web/live/teacher/grammar_lesson_live/from_image.ex:297
-#: lib/medoru_web/live/teacher/test_live/edit.ex:2613
-#: lib/medoru_web/live/teacher/test_live/edit.ex:2673
-#: lib/medoru_web/live/teacher/test_live/edit.ex:2733
+#: lib/medoru_web/live/teacher/test_live/edit.ex:2903
+#: lib/medoru_web/live/teacher/test_live/edit.ex:2963
+#: lib/medoru_web/live/teacher/test_live/edit.ex:3030
+#: lib/medoru_web/live/teacher/test_live/edit.ex:3120
 #, elixir-autogen, elixir-format
 msgid "JPG, PNG, WebP up to 5MB"
 msgstr ""
@@ -15877,7 +15898,7 @@ msgstr ""
 msgid "Lesson created! Redirecting to editor..."
 msgstr ""
 
-#: lib/medoru_web/live/teacher/test_live/edit.ex:2364
+#: lib/medoru_web/live/teacher/test_live/edit.ex:2607
 #, elixir-autogen, elixir-format
 msgid "No grammar pattern steps could be extracted from the image."
 msgstr ""
@@ -15892,15 +15913,16 @@ msgstr ""
 msgid "No pronunciation to approve."
 msgstr ""
 
-#: lib/medoru_web/live/teacher/test_live/edit.ex:291
-#: lib/medoru_web/live/teacher/test_live/edit.ex:400
-#: lib/medoru_web/live/teacher/test_live/edit.ex:507
+#: lib/medoru_web/live/teacher/test_live/edit.ex:311
+#: lib/medoru_web/live/teacher/test_live/edit.ex:420
+#: lib/medoru_web/live/teacher/test_live/edit.ex:720
 #, elixir-autogen, elixir-format
 msgid "No steps to save."
 msgstr ""
 
-#: lib/medoru_web/live/teacher/test_live/edit.ex:3537
-#: lib/medoru_web/live/teacher/test_live/edit.ex:3634
+#: lib/medoru_web/live/teacher/test_live/edit.ex:3939
+#: lib/medoru_web/live/teacher/test_live/edit.ex:4036
+#: lib/medoru_web/live/teacher/test_live/edit.ex:4290
 #, elixir-autogen, elixir-format
 msgid "One per line"
 msgstr ""
@@ -15933,9 +15955,10 @@ msgstr ""
 
 #: lib/medoru_web/live/teacher/custom_lesson_live/from_image.ex:54
 #: lib/medoru_web/live/teacher/grammar_lesson_live/from_image.ex:55
-#: lib/medoru_web/live/teacher/test_live/edit.ex:254
-#: lib/medoru_web/live/teacher/test_live/edit.ex:363
-#: lib/medoru_web/live/teacher/test_live/edit.ex:471
+#: lib/medoru_web/live/teacher/test_live/edit.ex:274
+#: lib/medoru_web/live/teacher/test_live/edit.ex:383
+#: lib/medoru_web/live/teacher/test_live/edit.ex:491
+#: lib/medoru_web/live/teacher/test_live/edit.ex:564
 #, elixir-autogen, elixir-format
 msgid "Please select an image file."
 msgstr ""
@@ -15983,9 +16006,9 @@ msgstr ""
 msgid "Pronunciation saved successfully."
 msgstr ""
 
-#: lib/medoru_web/live/teacher/test_live/edit.ex:3559
-#: lib/medoru_web/live/teacher/test_live/edit.ex:3656
-#: lib/medoru_web/live/teacher/test_live/edit.ex:3788
+#: lib/medoru_web/live/teacher/test_live/edit.ex:3961
+#: lib/medoru_web/live/teacher/test_live/edit.ex:4058
+#: lib/medoru_web/live/teacher/test_live/edit.ex:4190
 #, elixir-autogen, elixir-format
 msgid "Save All Steps"
 msgstr ""
@@ -16026,9 +16049,9 @@ msgstr ""
 #: lib/medoru_web/live/classroom_live/custom_lesson_test.ex:1008
 #: lib/medoru_web/live/classroom_live/custom_lesson_test.ex:1089
 #: lib/medoru_web/live/classroom_live/grammar_components.ex:377
-#: lib/medoru_web/live/classroom_live/grammar_components.ex:461
-#: lib/medoru_web/live/lesson_test_live/show.ex:1048
-#: lib/medoru_web/live/lesson_test_live/show.ex:1122
+#: lib/medoru_web/live/classroom_live/grammar_components.ex:467
+#: lib/medoru_web/live/lesson_test_live/show.ex:1061
+#: lib/medoru_web/live/lesson_test_live/show.ex:1135
 #, elixir-autogen, elixir-format
 msgid "Type your answer here..."
 msgstr ""
@@ -16124,13 +16147,13 @@ msgstr ""
 msgid "..."
 msgstr ""
 
-#: lib/medoru_web/live/teacher/test_live/edit.ex:412
+#: lib/medoru_web/live/teacher/test_live/edit.ex:432
 #: lib/medoru_web/live/teacher/test_live/writing_fill_in_step_form.ex:38
 #, elixir-autogen, elixir-format
 msgid "Fill in the blanks"
 msgstr ""
 
-#: lib/medoru_web/live/teacher/test_live/edit.ex:2407
+#: lib/medoru_web/live/teacher/test_live/edit.ex:2650
 #, elixir-autogen, elixir-format
 msgid "No writing fill-in steps could be extracted from the image."
 msgstr ""
@@ -16145,7 +16168,7 @@ msgstr ""
 msgid "Please fill in all blanks"
 msgstr ""
 
-#: lib/medoru_web/live/teacher/test_live/edit.ex:3594
+#: lib/medoru_web/live/teacher/test_live/edit.ex:3996
 #: lib/medoru_web/live/teacher/test_live/writing_fill_in_step_form.ex:62
 #, elixir-autogen, elixir-format
 msgid "Template"
@@ -16161,7 +16184,7 @@ msgstr ""
 msgid "Use ___ (three underscores) for each blank. Students will see input boxes in those places."
 msgstr ""
 
-#: lib/medoru_web/live/teacher/test_live/edit.ex:3808
+#: lib/medoru_web/live/teacher/test_live/edit.ex:4471
 #, elixir-autogen, elixir-format
 msgid "Writing Fill In"
 msgstr ""
@@ -16290,27 +16313,27 @@ msgstr ""
 msgid "Learn Japanese with Medoru"
 msgstr ""
 
-#: lib/medoru_web/live/daily_card_game_live.ex:493
-#: lib/medoru_web/live/word_set_live/card_game.ex:423
-#: lib/medoru_web/live/word_set_live/test.html.heex:231
+#: lib/medoru_web/live/daily_card_game_live.ex:526
+#: lib/medoru_web/live/word_set_live/card_game.ex:462
+#: lib/medoru_web/live/word_set_live/test.html.heex:236
 #, elixir-autogen, elixir-format
 msgid "Japanese word or reading"
 msgstr ""
 
-#: lib/medoru_web/live/daily_card_game_live.ex:309
-#: lib/medoru_web/live/word_set_live/card_game.ex:243
+#: lib/medoru_web/live/daily_card_game_live.ex:319
+#: lib/medoru_web/live/word_set_live/card_game.ex:255
 #, elixir-autogen, elixir-format
 msgid "Match meaning pairs and type the Japanese word or reading to collect them!"
 msgstr ""
 
-#: lib/medoru_web/live/daily_card_game_live.ex:462
-#: lib/medoru_web/live/word_set_live/card_game.ex:392
+#: lib/medoru_web/live/daily_card_game_live.ex:495
+#: lib/medoru_web/live/word_set_live/card_game.ex:431
 #, elixir-autogen, elixir-format
 msgid "Type the Japanese word or reading to collect these cards."
 msgstr ""
 
-#: lib/medoru_web/live/daily_card_game_live.ex:511
-#: lib/medoru_web/live/word_set_live/card_game.ex:441
+#: lib/medoru_web/live/daily_card_game_live.ex:544
+#: lib/medoru_web/live/word_set_live/card_game.ex:480
 #, elixir-autogen, elixir-format
 msgid "Type the word or reading..."
 msgstr ""
@@ -16353,26 +16376,26 @@ msgid "Enter the Japanese word for '%{meaning}'"
 msgstr ""
 
 #: lib/medoru_web/live/daily_test_live.ex:867
-#: lib/medoru_web/live/word_set_live/test.html.heex:240
+#: lib/medoru_web/live/word_set_live/test.html.heex:245
 #, elixir-autogen, elixir-format
 msgid "Enter the Japanese word or its reading"
 msgstr ""
 
 #: lib/medoru_web/live/lesson_test_live/reading_text_component.ex:153
-#: lib/medoru_web/live/word_set_live/test.html.heex:347
+#: lib/medoru_web/live/word_set_live/test.html.heex:352
 #, elixir-autogen, elixir-format
 msgid "Enter the hiragana reading"
 msgstr ""
 
 #: lib/medoru_web/live/daily_test_live/daily_test_live.html.heex:147
-#: lib/medoru_web/live/daily_test_live/daily_test_live.html.heex:284
-#: lib/medoru_web/live/daily_test_live/daily_test_live.html.heex:368
+#: lib/medoru_web/live/daily_test_live/daily_test_live.html.heex:289
+#: lib/medoru_web/live/daily_test_live/daily_test_live.html.heex:373
 #, elixir-autogen, elixir-format
 msgid "Not quite. The correct answer is:"
 msgstr ""
 
-#: lib/medoru_web/live/daily_test_live/daily_test_live.html.heex:170
-#: lib/medoru_web/live/daily_test_live/daily_test_live.html.heex:391
+#: lib/medoru_web/live/daily_test_live/daily_test_live.html.heex:176
+#: lib/medoru_web/live/daily_test_live/daily_test_live.html.heex:396
 #, elixir-autogen, elixir-format
 msgid "Type the Japanese word or reading..."
 msgstr ""
@@ -16383,10 +16406,10 @@ msgstr ""
 msgid "What is the Japanese word for '%{meaning}'?"
 msgstr ""
 
-#: lib/medoru_web/live/classroom_live/test.ex:1815
+#: lib/medoru_web/live/classroom_live/test.ex:1909
 #: lib/medoru_web/live/daily_test_live/daily_test_live.html.heex:152
-#: lib/medoru_web/live/daily_test_live/daily_test_live.html.heex:373
-#: lib/medoru_web/live/lesson_test_live/show.ex:876
+#: lib/medoru_web/live/daily_test_live/daily_test_live.html.heex:378
+#: lib/medoru_web/live/lesson_test_live/show.ex:889
 #, elixir-autogen, elixir-format
 msgid "Word:"
 msgstr ""
@@ -16539,7 +16562,7 @@ msgstr ""
 msgid "Choose classrooms to publish to."
 msgstr ""
 
-#: lib/medoru_web/live/classroom_live/test.ex:2085
+#: lib/medoru_web/live/classroom_live/test.ex:2224
 #: lib/medoru_web/live/teacher/classroom_live/test_preview.ex:587
 #, elixir-autogen, elixir-format
 msgid "Choose the picture that matches this word"
@@ -16764,7 +16787,7 @@ msgstr ""
 msgid "Please enter a kanji character first."
 msgstr ""
 
-#: lib/medoru_web/live/classroom_live/test.ex:771
+#: lib/medoru_web/live/classroom_live/test.ex:794
 #: lib/medoru_web/live/teacher/classroom_live/test_preview.ex:271
 #, elixir-autogen, elixir-format
 msgid "Please select an image"
@@ -16950,7 +16973,7 @@ msgstr ""
 msgid "Vocabulary test generated and published successfully!"
 msgstr ""
 
-#: lib/medoru_web/live/classroom_live/test.ex:2091
+#: lib/medoru_web/live/classroom_live/test.ex:2233
 #: lib/medoru_web/live/teacher/classroom_live/test_preview.ex:593
 #, elixir-autogen, elixir-format
 msgid "What is the meaning of this word?"
@@ -17096,7 +17119,7 @@ msgstr ""
 msgid "Reading %{reading} (general kanji reading — no specific word reading set)"
 msgstr ""
 
-#: lib/medoru_web/live/classroom_live/test_results.ex:286
+#: lib/medoru_web/live/classroom_live/test_results.ex:363
 #: lib/medoru_web/live/lesson_test_live/writing_component.ex:219
 #, elixir-autogen, elixir-format
 msgid "Write the kanji in the word %{word_reading} (%{word_meaning})"
@@ -17125,6 +17148,7 @@ msgstr ""
 msgid "Add relation manually"
 msgstr ""
 
+#: lib/medoru_web/live/word_set_live/flashcards.ex:42
 #: lib/medoru_web/live/word_set_live/show.ex:194
 #: lib/medoru_web/live/word_set_live/show.ex:226
 #, elixir-autogen, elixir-format
@@ -17308,17 +17332,17 @@ msgstr ""
 
 #: lib/medoru_web/components/chat_ai_components.ex:93
 #: lib/medoru_web/live/word_book_live/show.ex:362
-#: lib/medoru_web/live/word_set_live/show.ex:970
+#: lib/medoru_web/live/word_set_live/show.ex:993
 #, elixir-autogen, elixir-format
 msgid "Send"
 msgstr ""
 
-#: lib/medoru_web/live/word_set_live/show.ex:927
+#: lib/medoru_web/live/word_set_live/show.ex:950
 #, elixir-autogen, elixir-format
 msgid "Share '%{name}' with a mutual follower"
 msgstr ""
 
-#: lib/medoru_web/live/word_set_live/show.ex:924
+#: lib/medoru_web/live/word_set_live/show.ex:947
 #, elixir-autogen, elixir-format
 msgid "Share Word Set"
 msgstr ""
@@ -17431,7 +17455,7 @@ msgstr ""
 msgid "You can only share with mutual followers."
 msgstr ""
 
-#: lib/medoru_web/live/word_set_live/show.ex:937
+#: lib/medoru_web/live/word_set_live/show.ex:960
 #, elixir-autogen, elixir-format
 msgid "You can only share word sets with users who follow you and whom you follow back."
 msgstr ""
@@ -17442,7 +17466,7 @@ msgid "You can only share your own word sets."
 msgstr ""
 
 #: lib/medoru_web/live/word_book_live/show.ex:326
-#: lib/medoru_web/live/word_set_live/show.ex:934
+#: lib/medoru_web/live/word_set_live/show.ex:957
 #, elixir-autogen, elixir-format
 msgid "You don't have any mutual followers yet."
 msgstr ""
@@ -17796,7 +17820,7 @@ msgstr ""
 msgid "Find as many kanji as you can that contain this component"
 msgstr ""
 
-#: lib/medoru_web/components/word_book_card.ex:465
+#: lib/medoru_web/components/word_book_card.ex:474
 #, elixir-autogen, elixir-format
 msgid "Freq: %{frequency}"
 msgstr ""
@@ -17882,7 +17906,7 @@ msgstr ""
 msgid "Not a valid kanji with this component"
 msgstr ""
 
-#: lib/medoru_web/components/word_book_card.ex:328
+#: lib/medoru_web/components/word_book_card.ex:337
 #: lib/medoru_web/live/word_book_live/index.ex:355
 #, elixir-autogen, elixir-format
 msgid "Open book"
@@ -18078,7 +18102,7 @@ msgstr ""
 msgid "Click to open the book"
 msgstr ""
 
-#: lib/medoru_web/components/word_book_card.ex:115
+#: lib/medoru_web/components/word_book_card.ex:124
 #, elixir-autogen, elixir-format
 msgid "Download card as PNG"
 msgstr ""
@@ -18114,17 +18138,17 @@ msgstr ""
 msgid "Could not post the card."
 msgstr ""
 
-#: lib/medoru_web/components/word_book_card.ex:263
+#: lib/medoru_web/components/word_book_card.ex:272
 #, elixir-autogen, elixir-format
 msgid "From word book: %{title}"
 msgstr ""
 
-#: lib/medoru_web/components/word_book_card.ex:97
+#: lib/medoru_web/components/word_book_card.ex:106
 #, elixir-autogen, elixir-format
 msgid "Post to White Board"
 msgstr ""
 
-#: lib/medoru_web/live/teacher/test_live/edit.ex:4390
+#: lib/medoru_web/live/teacher/test_live/edit.ex:5054
 #, elixir-autogen, elixir-format
 msgid "%{count} student attempt(s) have been reset."
 msgstr ""
@@ -18141,7 +18165,7 @@ msgstr ""
 msgid "Mature word"
 msgstr ""
 
-#: lib/medoru_web/live/teacher/test_live/edit.ex:2504
+#: lib/medoru_web/live/teacher/test_live/edit.ex:2794
 #, elixir-autogen, elixir-format
 msgid "This test is %{state}. Saving changes here will reset all existing student attempts so they take the updated version."
 msgstr ""
@@ -18506,7 +18530,7 @@ msgstr ""
 msgid "Additional markdown sections rendered after the description. Ideal for text entries with longer explanations."
 msgstr ""
 
-#: lib/medoru_web/live/word_set_live/card_game.ex:266
+#: lib/medoru_web/live/word_set_live/card_game.ex:278
 #, elixir-autogen, elixir-format
 msgid "Attempts used"
 msgstr ""
@@ -18853,7 +18877,7 @@ msgstr ""
 msgid "Search grammar"
 msgstr ""
 
-#: lib/medoru_web/live/word_set_live/test.html.heex:474
+#: lib/medoru_web/live/word_set_live/test.html.heex:479
 #, elixir-autogen, elixir-format
 msgid "Select the image that matches the word"
 msgstr ""
@@ -18913,7 +18937,7 @@ msgstr ""
 msgid "Word types"
 msgstr ""
 
-#: lib/medoru_web/live/word_set_live/card_game.ex:261
+#: lib/medoru_web/live/word_set_live/card_game.ex:273
 #, elixir-autogen, elixir-format
 msgid "You Win!"
 msgstr ""
@@ -18938,7 +18962,7 @@ msgstr ""
 msgid "You don't have permission to play this game."
 msgstr ""
 
-#: lib/medoru_web/live/word_set_live/card_game.ex:292
+#: lib/medoru_web/live/word_set_live/card_game.ex:304
 #, elixir-autogen, elixir-format
 msgid "You ran out of attempts. Try again!"
 msgstr ""
@@ -18955,7 +18979,7 @@ msgid_plural "cards"
 msgstr[0] ""
 msgstr[1] ""
 
-#: lib/medoru_web/live/word_set_live/card_game.ex:251
+#: lib/medoru_web/live/word_set_live/card_game.ex:263
 #, elixir-autogen, elixir-format
 msgid "pairs"
 msgstr ""
@@ -18981,7 +19005,7 @@ msgstr ""
 msgid "Word book shared to your White Board."
 msgstr ""
 
-#: lib/medoru_web/components/word_book_card.ex:314
+#: lib/medoru_web/components/word_book_card.ex:323
 #, elixir-autogen, elixir-format
 msgid "by %{name}"
 msgstr ""
@@ -18991,67 +19015,67 @@ msgstr ""
 msgid "Learned Words — %{date}"
 msgstr ""
 
-#: lib/medoru_web/live/kanji_master_live.ex:410
+#: lib/medoru_web/live/kanji_master_live.ex:416
 #, elixir-autogen, elixir-format
 msgid "+1 life"
 msgstr ""
 
-#: lib/medoru_web/live/kanji_master_live.ex:413
+#: lib/medoru_web/live/kanji_master_live.ex:419
 #, elixir-autogen, elixir-format
 msgid "+1 yellow stroke"
 msgstr ""
 
-#: lib/medoru_web/live/kanji_master_live.ex:655
+#: lib/medoru_web/live/kanji_master_live.ex:661
 #, elixir-autogen, elixir-format
 msgid "2 points when drawn correctly, but a mistake costs 1 point."
 msgstr ""
 
-#: lib/medoru_web/live/kanji_master_live.ex:627
+#: lib/medoru_web/live/kanji_master_live.ex:633
 #, elixir-autogen, elixir-format
 msgid "2 points when drawn correctly."
 msgstr ""
 
-#: lib/medoru_web/live/kanji_master_live.ex:639
+#: lib/medoru_web/live/kanji_master_live.ex:645
 #, elixir-autogen, elixir-format
 msgid "20% chance to win a life when drawn correctly."
 msgstr ""
 
-#: lib/medoru_web/live/kanji_master_live.ex:649
+#: lib/medoru_web/live/kanji_master_live.ex:655
 #, elixir-autogen, elixir-format
 msgid "20% jackpot on a correct draw (+1 life, +5 coins, +5 yellow strokes); a mistake costs +1 life, 5 coins, and 2 yellow-stroke charges."
 msgstr ""
 
-#: lib/medoru_web/live/kanji_master_live.ex:659
+#: lib/medoru_web/live/kanji_master_live.ex:665
 #, elixir-autogen, elixir-format
 msgid "5 points when drawn correctly, but a mistake costs 4 points."
 msgstr ""
 
-#: lib/medoru_web/live/kanji_master_live.ex:643
+#: lib/medoru_web/live/kanji_master_live.ex:649
 #, elixir-autogen, elixir-format
 msgid "5 points, but a mistake costs 5 coins — or, with no coins, 1 life and 1 hint charge; with no hint charges either, 2 lives."
 msgstr ""
 
-#: lib/medoru_web/live/kanji_master_live.ex:635
+#: lib/medoru_web/live/kanji_master_live.ex:641
 #, elixir-autogen, elixir-format
 msgid "5 points, but a mistake costs one extra life."
 msgstr ""
 
-#: lib/medoru_web/live/kanji_master_live.ex:695
+#: lib/medoru_web/live/kanji_master_live.ex:701
 #, elixir-autogen, elixir-format
 msgid "50% chance of +1 life on a correct draw; 50% chance of 3 extra lives lost on a wrong draw."
 msgstr ""
 
-#: lib/medoru_web/live/kanji_master_live.ex:631
+#: lib/medoru_web/live/kanji_master_live.ex:637
 #, elixir-autogen, elixir-format
 msgid "50/50 chance of 3 points, otherwise 1."
 msgstr ""
 
-#: lib/medoru_web/live/kanji_master_live.ex:663
+#: lib/medoru_web/live/kanji_master_live.ex:669
 #, elixir-autogen, elixir-format
 msgid "60% chance of 3 points on a correct draw; a mistake has a 30% chance of costing 3 points."
 msgstr ""
 
-#: lib/medoru_web/live/kanji_master_live.ex:707
+#: lib/medoru_web/live/kanji_master_live.ex:713
 #, elixir-autogen, elixir-format
 msgid "A pack of 3 upgrades costs a random 4-6 coins — buy it to reveal the offers and pick one. Afterwards you can re-roll the pack for 1 coin, then 2, then 3... The re-roll cost resets each time the shop opens, and re-rolling replaces the pack price (you never pay both). Packs only offer strokes of the current level and below (level 1 packs: strokes 1-6, level 2: 1-10, and so on), and the shop right after a level boss offers strokes of the next level. Already-upgraded strokes never appear while other strokes are available — when everything at this level is upgraded, packs offer re-colors of strokes you already upgraded."
 msgstr ""
@@ -19061,12 +19085,12 @@ msgstr ""
 msgid "An endless kanji-writing survival game. 20 lives — how far can you go?"
 msgstr ""
 
-#: lib/medoru_web/live/kanji_master_live.ex:526
+#: lib/medoru_web/live/kanji_master_live.ex:532
 #, elixir-autogen, elixir-format
 msgid "Anonymous name"
 msgstr ""
 
-#: lib/medoru_web/live/classroom_live/test_results.ex:598
+#: lib/medoru_web/live/classroom_live/test_results.ex:704
 #, elixir-autogen, elixir-format
 msgid "Answer"
 msgstr ""
@@ -19076,7 +19100,7 @@ msgstr ""
 msgid "Are you sure you want to delete %{count} selected words?"
 msgstr ""
 
-#: lib/medoru_web/live/kanji_master_live.ex:349
+#: lib/medoru_web/live/kanji_master_live.ex:355
 #, elixir-autogen, elixir-format
 msgid "Are you sure you want to give up? Your run will end and you can record your score."
 msgstr ""
@@ -19096,29 +19120,29 @@ msgstr ""
 msgid "Best: %{score}"
 msgstr ""
 
-#: lib/medoru_web/live/kanji_master_live.ex:682
+#: lib/medoru_web/live/kanji_master_live.ex:688
 #, elixir-autogen, elixir-format
 msgid "Black"
 msgstr ""
 
-#: lib/medoru_web/live/kanji_master_live.ex:298
-#: lib/medoru_web/live/kanji_master_live.ex:626
+#: lib/medoru_web/live/kanji_master_live.ex:304
+#: lib/medoru_web/live/kanji_master_live.ex:632
 #, elixir-autogen, elixir-format
 msgid "Blue"
 msgstr ""
 
-#: lib/medoru_web/live/kanji_master_live.ex:295
-#: lib/medoru_web/live/kanji_master_live.ex:374
+#: lib/medoru_web/live/kanji_master_live.ex:301
+#: lib/medoru_web/live/kanji_master_live.ex:380
 #, elixir-autogen, elixir-format
 msgid "Boss"
 msgstr ""
 
-#: lib/medoru_web/live/kanji_master_live.ex:669
+#: lib/medoru_web/live/kanji_master_live.ex:675
 #, elixir-autogen, elixir-format
 msgid "Boss kanji"
 msgstr ""
 
-#: lib/medoru_web/live/kanji_master_live.ex:686
+#: lib/medoru_web/live/kanji_master_live.ex:692
 #, elixir-autogen, elixir-format
 msgid "Bright red"
 msgstr ""
@@ -19129,34 +19153,34 @@ msgstr ""
 msgid "Challenges"
 msgstr ""
 
-#: lib/medoru_web/live/kanji_master_live.ex:406
+#: lib/medoru_web/live/kanji_master_live.ex:412
 #, elixir-autogen, elixir-format
 msgid "Coins"
 msgstr ""
 
-#: lib/medoru_web/live/kanji_master_live.ex:604
+#: lib/medoru_web/live/kanji_master_live.ex:610
 #, elixir-autogen, elixir-format
 msgid "Coins — you start with your site level and earn 2 per completed kanji (plus 1 extra life every 4th kanji). Spent in the shop."
 msgstr ""
 
-#: lib/medoru_web/live/kanji_master_live.ex:450
+#: lib/medoru_web/live/kanji_master_live.ex:456
 #, elixir-autogen, elixir-format
 msgid "Congratulations!"
 msgstr ""
 
-#: lib/medoru_web/live/kanji_master_live.ex:593
-#: lib/medoru_web/live/kanji_master_live.ex:732
+#: lib/medoru_web/live/kanji_master_live.ex:599
+#: lib/medoru_web/live/kanji_master_live.ex:738
 #, elixir-autogen, elixir-format
 msgid "Currencies"
 msgstr ""
 
-#: lib/medoru_web/live/kanji_master_live.ex:729
+#: lib/medoru_web/live/kanji_master_live.ex:735
 #, elixir-autogen, elixir-format
 msgid "Current kanji"
 msgstr ""
 
-#: lib/medoru_web/live/kanji_master_live.ex:302
-#: lib/medoru_web/live/kanji_master_live.ex:642
+#: lib/medoru_web/live/kanji_master_live.ex:308
+#: lib/medoru_web/live/kanji_master_live.ex:648
 #, elixir-autogen, elixir-format
 msgid "Cyan"
 msgstr ""
@@ -19176,52 +19200,52 @@ msgstr ""
 msgid "Deleted %{count} words."
 msgstr ""
 
-#: lib/medoru_web/live/classroom_live/test_results.ex:522
+#: lib/medoru_web/live/classroom_live/test_results.ex:627
 #, elixir-autogen, elixir-format
 msgid "Download image"
 msgstr ""
 
-#: lib/medoru_web/live/kanji_master_live.ex:577
+#: lib/medoru_web/live/kanji_master_live.ex:583
 #, elixir-autogen, elixir-format
 msgid "Draw the kanji for the given word, stroke by stroke, in the correct order."
 msgstr ""
 
-#: lib/medoru_web/live/kanji_master_live.ex:288
+#: lib/medoru_web/live/kanji_master_live.ex:289
 #, elixir-autogen, elixir-format
 msgid "Draw the kanji in %{word}（%{reading}）— %{meaning}"
 msgstr ""
 
-#: lib/medoru_web/live/kanji_master_live.ex:289
+#: lib/medoru_web/live/kanji_master_live.ex:295
 #, elixir-autogen, elixir-format
 msgid "Draw the kanji with these readings"
 msgstr ""
 
-#: lib/medoru_web/live/kanji_master_live.ex:585
+#: lib/medoru_web/live/kanji_master_live.ex:591
 #, elixir-autogen, elixir-format
 msgid "Each cycle, a wrong stroke costs one more life."
 msgstr ""
 
 #: lib/medoru_web/live/classroom_live/test_results.ex:154
-#: lib/medoru_web/live/teacher/test_live/edit.ex:3723
+#: lib/medoru_web/live/teacher/test_live/edit.ex:4125
 #: lib/medoru_web/live/teacher/test_live/grammar_step_form.ex:746
 #, elixir-autogen, elixir-format
 msgid "Expected Answer"
 msgstr ""
 
-#: lib/medoru_web/live/teacher/test_live/edit.ex:3756
+#: lib/medoru_web/live/teacher/test_live/edit.ex:4158
 #: lib/medoru_web/live/teacher/test_live/grammar_step_form.ex:774
 #, elixir-autogen, elixir-format
 msgid "Expected Answer Reading (kana only)"
 msgstr ""
 
 #: lib/medoru_web/live/classroom_live/test_results.ex:153
-#: lib/medoru_web/live/teacher/test_live/edit.ex:3708
+#: lib/medoru_web/live/teacher/test_live/edit.ex:4110
 #: lib/medoru_web/live/teacher/test_live/grammar_step_form.ex:732
 #, elixir-autogen, elixir-format
 msgid "Expected Question"
 msgstr ""
 
-#: lib/medoru_web/live/teacher/test_live/edit.ex:3739
+#: lib/medoru_web/live/teacher/test_live/edit.ex:4141
 #: lib/medoru_web/live/teacher/test_live/grammar_step_form.ex:760
 #, elixir-autogen, elixir-format
 msgid "Expected Question Reading (kana only)"
@@ -19242,49 +19266,49 @@ msgstr ""
 msgid "Failed to delete some words. They may be in use."
 msgstr ""
 
-#: lib/medoru_web/live/kanji_master_live.ex:700
+#: lib/medoru_web/live/kanji_master_live.ex:706
 #, elixir-autogen, elixir-format
 msgid "Fluorescent"
 msgstr ""
 
-#: lib/medoru_web/live/kanji_master_live.ex:306
+#: lib/medoru_web/live/kanji_master_live.ex:312
 #, elixir-autogen, elixir-format
 msgid "Fuji"
 msgstr ""
 
-#: lib/medoru_web/live/kanji_master_live.ex:662
+#: lib/medoru_web/live/kanji_master_live.ex:668
 #, elixir-autogen, elixir-format
 msgid "Fuji (wisteria)"
 msgstr ""
 
-#: lib/medoru_web/live/kanji_master_live.ex:347
+#: lib/medoru_web/live/kanji_master_live.ex:353
 #, elixir-autogen, elixir-format
 msgid "Give up"
 msgstr ""
 
-#: lib/medoru_web/live/kanji_master_live.ex:690
+#: lib/medoru_web/live/kanji_master_live.ex:696
 #, elixir-autogen, elixir-format
 msgid "Hidden"
 msgstr ""
 
-#: lib/medoru_web/live/kanji_master_live.ex:339
-#: lib/medoru_web/live/kanji_master_live.ex:399
-#: lib/medoru_web/live/kanji_master_live.ex:575
+#: lib/medoru_web/live/kanji_master_live.ex:345
+#: lib/medoru_web/live/kanji_master_live.ex:405
+#: lib/medoru_web/live/kanji_master_live.ex:581
 #, elixir-autogen, elixir-format
 msgid "How to play"
 msgstr ""
 
-#: lib/medoru_web/live/kanji_master_live.ex:290
+#: lib/medoru_web/live/kanji_master_live.ex:296
 #, elixir-autogen, elixir-format
 msgid "KUN"
 msgstr ""
 
-#: lib/medoru_web/live/kanji_master_live.ex:304
+#: lib/medoru_web/live/kanji_master_live.ex:310
 #, elixir-autogen, elixir-format
 msgid "Kaki"
 msgstr ""
 
-#: lib/medoru_web/live/kanji_master_live.ex:654
+#: lib/medoru_web/live/kanji_master_live.ex:660
 #, elixir-autogen, elixir-format
 msgid "Kaki (persimmon)"
 msgstr ""
@@ -19326,7 +19350,7 @@ msgid "Learn more kanji and come back!"
 msgstr ""
 
 #: lib/medoru_web/live/challenges_live.ex:170
-#: lib/medoru_web/live/kanji_master_live.ex:763
+#: lib/medoru_web/live/kanji_master_live.ex:769
 #, elixir-autogen, elixir-format
 msgid "Learner"
 msgstr ""
@@ -19339,17 +19363,17 @@ msgstr ""
 msgid "Learner Challenges"
 msgstr ""
 
-#: lib/medoru_web/live/kanji_master_live.ex:581
+#: lib/medoru_web/live/kanji_master_live.ex:587
 #, elixir-autogen, elixir-format
 msgid "Levels go from simple (1-6 strokes) up to 19+ strokes, then restart with kanji you haven't drawn yet. After the last level you might face a rare boss kanji for a huge reward!"
 msgstr ""
 
-#: lib/medoru_web/live/kanji_master_live.ex:517
+#: lib/medoru_web/live/kanji_master_live.ex:523
 #, elixir-autogen, elixir-format
 msgid "Link my profile"
 msgstr ""
 
-#: lib/medoru_web/live/kanji_master_live.ex:598
+#: lib/medoru_web/live/kanji_master_live.ex:604
 #, elixir-autogen, elixir-format
 msgid "Lives — you start with 20. Lose one (or more per cycle) on a wrong stroke."
 msgstr ""
@@ -19359,24 +19383,24 @@ msgstr ""
 msgid "Log in to check your progress"
 msgstr ""
 
-#: lib/medoru_web/live/teacher/test_live/edit.ex:3809
+#: lib/medoru_web/live/teacher/test_live/edit.ex:4473
 #, elixir-autogen, elixir-format
 msgid "Make Question & Answer"
 msgstr ""
 
-#: lib/medoru_web/live/teacher/test_live/edit.ex:517
+#: lib/medoru_web/live/teacher/test_live/edit.ex:739
 #: lib/medoru_web/live/teacher/test_live/grammar_step_form.ex:674
 #, elixir-autogen, elixir-format
 msgid "Make a question in the pattern and answer it"
 msgstr ""
 
-#: lib/medoru_web/live/kanji_master_live.ex:303
+#: lib/medoru_web/live/kanji_master_live.ex:309
 #, elixir-autogen, elixir-format
 msgid "Momo"
 msgstr ""
 
-#: lib/medoru_web/live/kanji_master_live.ex:497
-#: lib/medoru_web/live/kanji_master_live.ex:505
+#: lib/medoru_web/live/kanji_master_live.ex:503
+#: lib/medoru_web/live/kanji_master_live.ex:511
 #, elixir-autogen, elixir-format
 msgid "Name (max 12 characters)"
 msgstr ""
@@ -19386,7 +19410,7 @@ msgstr ""
 msgid "No example words assigned. The most frequent word will be used."
 msgstr ""
 
-#: lib/medoru_web/live/teacher/test_live/edit.ex:2449
+#: lib/medoru_web/live/teacher/test_live/edit.ex:2692
 #, elixir-autogen, elixir-format
 msgid "No make question/answer steps could be extracted from the image."
 msgstr ""
@@ -19396,18 +19420,18 @@ msgstr ""
 msgid "No scores yet. Be the first!"
 msgstr ""
 
-#: lib/medoru_web/live/kanji_master_live.ex:293
+#: lib/medoru_web/live/kanji_master_live.ex:299
 #, elixir-autogen, elixir-format
 msgid "No upgrade"
 msgstr ""
 
-#: lib/medoru_web/live/kanji_master_live.ex:291
+#: lib/medoru_web/live/kanji_master_live.ex:297
 #, elixir-autogen, elixir-format
 msgid "ON"
 msgstr ""
 
-#: lib/medoru_web/live/kanji_master_live.ex:300
-#: lib/medoru_web/live/kanji_master_live.ex:634
+#: lib/medoru_web/live/kanji_master_live.ex:306
+#: lib/medoru_web/live/kanji_master_live.ex:640
 #, elixir-autogen, elixir-format
 msgid "Orange"
 msgstr ""
@@ -19417,7 +19441,7 @@ msgstr ""
 msgid "Perfect — no mistakes to review!"
 msgstr ""
 
-#: lib/medoru_web/live/kanji_master_live.ex:294
+#: lib/medoru_web/live/kanji_master_live.ex:300
 #, elixir-autogen, elixir-format
 msgid "Perfect!"
 msgstr ""
@@ -19427,13 +19451,13 @@ msgstr ""
 msgid "Permanent challenges. Compete with other learners for the top spots!"
 msgstr ""
 
-#: lib/medoru_web/live/kanji_master_live.ex:648
+#: lib/medoru_web/live/kanji_master_live.ex:654
 #, elixir-autogen, elixir-format
 msgid "Pink (momo)"
 msgstr ""
 
 #: lib/medoru_web/live/classroom_live/custom_lesson_test.ex:302
-#: lib/medoru_web/live/classroom_live/test.ex:1219
+#: lib/medoru_web/live/classroom_live/test.ex:1242
 #: lib/medoru_web/live/lesson_test_live/show.ex:162
 #, elixir-autogen, elixir-format
 msgid "Please enter both a question and an answer"
@@ -19444,42 +19468,42 @@ msgstr ""
 msgid "Practice Classroom"
 msgstr ""
 
-#: lib/medoru_web/live/classroom_live/test_results.ex:511
+#: lib/medoru_web/live/classroom_live/test_results.ex:616
 #, elixir-autogen, elixir-format
 msgid "Preview export"
 msgstr ""
 
-#: lib/medoru_web/live/classroom_live/test_results.ex:526
+#: lib/medoru_web/live/classroom_live/test_results.ex:631
 #, elixir-autogen, elixir-format
 msgid "Print / Save as PDF"
 msgstr ""
 
-#: lib/medoru_web/live/kanji_master_live.ex:712
+#: lib/medoru_web/live/kanji_master_live.ex:718
 #, elixir-autogen, elixir-format
 msgid "Purchase limits per shop visit: up to 2 upgrade packs, 4 lives, 7 yellow strokes, and 2 kanji skips. Limits reset when the shop reopens."
 msgstr ""
 
-#: lib/medoru_web/live/kanji_master_live.ex:299
-#: lib/medoru_web/live/kanji_master_live.ex:630
+#: lib/medoru_web/live/kanji_master_live.ex:305
+#: lib/medoru_web/live/kanji_master_live.ex:636
 #, elixir-autogen, elixir-format
 msgid "Purple"
 msgstr ""
 
-#: lib/medoru_web/live/kanji_master_live.ex:428
+#: lib/medoru_web/live/kanji_master_live.ex:434
 #, elixir-autogen, elixir-format
 msgid "Re-roll"
 msgstr ""
 
-#: lib/medoru_web/live/kanji_master_live.ex:509
-#: lib/medoru_web/live/kanji_master_live.ex:531
+#: lib/medoru_web/live/kanji_master_live.ex:515
+#: lib/medoru_web/live/kanji_master_live.ex:537
 #, elixir-autogen, elixir-format
 msgid "Record Score"
 msgstr ""
 
 #: lib/medoru_web/live/classroom_live/custom_lesson_test.ex:1060
-#: lib/medoru_web/live/classroom_live/grammar_components.ex:432
-#: lib/medoru_web/live/lesson_test_live/show.ex:1090
-#: lib/medoru_web/live/teacher/test_live/edit.ex:3693
+#: lib/medoru_web/live/classroom_live/grammar_components.ex:438
+#: lib/medoru_web/live/lesson_test_live/show.ex:1103
+#: lib/medoru_web/live/teacher/test_live/edit.ex:4095
 #: lib/medoru_web/live/teacher/test_live/grammar_step_form.ex:715
 #, elixir-autogen, elixir-format
 msgid "Requirement"
@@ -19490,7 +19514,7 @@ msgstr ""
 msgid "Review mistakes"
 msgstr ""
 
-#: lib/medoru_web/live/kanji_master_live.ex:486
+#: lib/medoru_web/live/kanji_master_live.ex:492
 #, elixir-autogen, elixir-format
 msgid "Score recorded! Check the leaderboard:"
 msgstr ""
@@ -19511,12 +19535,12 @@ msgstr ""
 msgid "Select page"
 msgstr ""
 
-#: lib/medoru_web/live/kanji_master_live.ex:416
+#: lib/medoru_web/live/kanji_master_live.ex:422
 #, elixir-autogen, elixir-format
 msgid "Sell 4 yellow strokes"
 msgstr ""
 
-#: lib/medoru_web/live/kanji_master_live.ex:385
+#: lib/medoru_web/live/kanji_master_live.ex:391
 #, elixir-autogen, elixir-format
 msgid "Shop"
 msgstr ""
@@ -19526,13 +19550,13 @@ msgstr ""
 msgid "Shown to students, e.g. 「家の 部屋で 料理（いいえ）」"
 msgstr ""
 
-#: lib/medoru_web/live/kanji_master_live.ex:301
-#: lib/medoru_web/live/kanji_master_live.ex:638
+#: lib/medoru_web/live/kanji_master_live.ex:307
+#: lib/medoru_web/live/kanji_master_live.ex:644
 #, elixir-autogen, elixir-format
 msgid "Silver"
 msgstr ""
 
-#: lib/medoru_web/live/kanji_master_live.ex:422
+#: lib/medoru_web/live/kanji_master_live.ex:428
 #, elixir-autogen, elixir-format
 msgid "Skip a kanji"
 msgstr ""
@@ -19543,7 +19567,7 @@ msgstr ""
 msgid "Skipped"
 msgstr ""
 
-#: lib/medoru_web/live/kanji_master_live.ex:378
+#: lib/medoru_web/live/kanji_master_live.ex:384
 #, elixir-autogen, elixir-format
 msgid "Sold out"
 msgstr ""
@@ -19553,22 +19577,22 @@ msgstr ""
 msgid "Sort by:"
 msgstr ""
 
-#: lib/medoru_web/live/kanji_master_live.ex:616
+#: lib/medoru_web/live/kanji_master_live.ex:622
 #, elixir-autogen, elixir-format
 msgid "Stars — your score. Each correct stroke earns points; upgraded strokes earn more."
 msgstr ""
 
-#: lib/medoru_web/live/kanji_master_live.ex:292
+#: lib/medoru_web/live/kanji_master_live.ex:298
 #, elixir-autogen, elixir-format
 msgid "Stroke %{n}"
 msgstr ""
 
-#: lib/medoru_web/live/kanji_master_live.ex:622
+#: lib/medoru_web/live/kanji_master_live.ex:628
 #, elixir-autogen, elixir-format
 msgid "Stroke upgrades"
 msgstr ""
 
-#: lib/medoru_web/live/kanji_master_live.ex:678
+#: lib/medoru_web/live/kanji_master_live.ex:684
 #, elixir-autogen, elixir-format
 msgid "Suppressed"
 msgstr ""
@@ -19593,57 +19617,57 @@ msgstr ""
 msgid "The Hollow Ouroboros"
 msgstr ""
 
-#: lib/medoru_web/live/kanji_master_live.ex:469
+#: lib/medoru_web/live/kanji_master_live.ex:475
 #, elixir-autogen, elixir-format
 msgid "The kanji you failed is:"
 msgstr ""
 
-#: lib/medoru_web/live/kanji_master_live.ex:672
+#: lib/medoru_web/live/kanji_master_live.ex:678
 #, elixir-autogen, elixir-format
 msgid "The last kanji of each level is a boss with debuffed strokes; a rare final boss appears after level 5."
 msgstr ""
 
-#: lib/medoru_web/live/kanji_master_live.ex:587
+#: lib/medoru_web/live/kanji_master_live.ex:593
 #, elixir-autogen, elixir-format
 msgid "The shop opens once before your first kanji and then every 4 kanji — spend coins on lives, hints, upgrades, or skips."
 msgstr ""
 
-#: lib/medoru_web/live/kanji_master_live.ex:305
+#: lib/medoru_web/live/kanji_master_live.ex:311
 #, elixir-autogen, elixir-format
 msgid "Toki"
 msgstr ""
 
-#: lib/medoru_web/live/kanji_master_live.ex:658
+#: lib/medoru_web/live/kanji_master_live.ex:664
 #, elixir-autogen, elixir-format
 msgid "Toki (ibis pink)"
 msgstr ""
 
 #: lib/medoru_web/live/challenges_live.ex:129
-#: lib/medoru_web/live/kanji_master_live.ex:542
+#: lib/medoru_web/live/kanji_master_live.ex:548
 #, elixir-autogen, elixir-format
 msgid "Top 5"
 msgstr ""
 
-#: lib/medoru_web/live/kanji_master_live.ex:694
+#: lib/medoru_web/live/kanji_master_live.ex:700
 #, elixir-autogen, elixir-format
 msgid "Trap"
 msgstr ""
 
 #: lib/medoru_web/live/classroom_live/custom_lesson_test.ex:1073
-#: lib/medoru_web/live/classroom_live/grammar_components.ex:446
-#: lib/medoru_web/live/lesson_test_live/show.ex:1106
+#: lib/medoru_web/live/classroom_live/grammar_components.ex:452
+#: lib/medoru_web/live/lesson_test_live/show.ex:1119
 #, elixir-autogen, elixir-format
 msgid "Type your question here..."
 msgstr ""
 
-#: lib/medoru_web/live/kanji_master_live.ex:419
+#: lib/medoru_web/live/kanji_master_live.ex:425
 #, elixir-autogen, elixir-format
 msgid "Upgrade pack (3 offers, pick 1)"
 msgstr ""
 
-#: lib/medoru_web/live/kanji_master_live.ex:331
-#: lib/medoru_web/live/kanji_master_live.ex:391
-#: lib/medoru_web/live/kanji_master_live.ex:728
+#: lib/medoru_web/live/kanji_master_live.ex:337
+#: lib/medoru_web/live/kanji_master_live.ex:397
+#: lib/medoru_web/live/kanji_master_live.ex:734
 #, elixir-autogen, elixir-format
 msgid "Upgrade status"
 msgstr ""
@@ -19653,12 +19677,12 @@ msgstr ""
 msgid "Usage frequency score (lower = more common)"
 msgstr ""
 
-#: lib/medoru_web/live/kanji_master_live.ex:489
+#: lib/medoru_web/live/kanji_master_live.ex:495
 #, elixir-autogen, elixir-format
 msgid "View Leaderboard"
 msgstr ""
 
-#: lib/medoru_web/live/kanji_master_live.ex:479
+#: lib/medoru_web/live/kanji_master_live.ex:485
 #, elixir-autogen, elixir-format
 msgid "View it and practice →"
 msgstr ""
@@ -19669,30 +19693,30 @@ msgid "Worked examples shown to students above every step. One example per block
 msgstr ""
 
 #: lib/medoru_web/live/classroom_live/custom_lesson_test.ex:1083
-#: lib/medoru_web/live/classroom_live/grammar_components.ex:454
-#: lib/medoru_web/live/lesson_test_live/show.ex:1113
+#: lib/medoru_web/live/classroom_live/grammar_components.ex:460
+#: lib/medoru_web/live/lesson_test_live/show.ex:1126
 #, elixir-autogen, elixir-format
 msgid "Write your answer"
 msgstr ""
 
 #: lib/medoru_web/live/classroom_live/custom_lesson_test.ex:1067
-#: lib/medoru_web/live/classroom_live/grammar_components.ex:439
-#: lib/medoru_web/live/lesson_test_live/show.ex:1097
+#: lib/medoru_web/live/classroom_live/grammar_components.ex:445
+#: lib/medoru_web/live/lesson_test_live/show.ex:1110
 #, elixir-autogen, elixir-format
 msgid "Write your question"
 msgstr ""
 
-#: lib/medoru_web/live/kanji_master_live.ex:610
+#: lib/medoru_web/live/kanji_master_live.ex:616
 #, elixir-autogen, elixir-format
 msgid "Yellow strokes — spent automatically to draw a wrong stroke for you as a hint."
 msgstr ""
 
-#: lib/medoru_web/live/kanji_master_live.ex:453
+#: lib/medoru_web/live/kanji_master_live.ex:459
 #, elixir-autogen, elixir-format
 msgid "You drew every kanji you know! Learn more kanji for a better score."
 msgstr ""
 
-#: lib/medoru_web/live/kanji_master_live.ex:457
+#: lib/medoru_web/live/kanji_master_live.ex:463
 #, elixir-autogen, elixir-format
 msgid "You gave up"
 msgstr ""
@@ -19719,17 +19743,17 @@ msgstr ""
 msgid "Your rank: #%{rank}"
 msgstr ""
 
-#: lib/medoru_web/live/kanji_master_live.ex:683
+#: lib/medoru_web/live/kanji_master_live.ex:689
 #, elixir-autogen, elixir-format
 msgid "a correct draw earns 0 points."
 msgstr ""
 
-#: lib/medoru_web/live/kanji_master_live.ex:679
+#: lib/medoru_web/live/kanji_master_live.ex:685
 #, elixir-autogen, elixir-format
 msgid "a stroke with an upgrade loses its bonus effects."
 msgstr ""
 
-#: lib/medoru_web/live/kanji_master_live.ex:687
+#: lib/medoru_web/live/kanji_master_live.ex:693
 #, elixir-autogen, elixir-format
 msgid "a wrong draw costs 1 extra life."
 msgstr ""
@@ -19769,20 +19793,20 @@ msgstr ""
 msgid "e.g., 家の部屋で料理ができますか。"
 msgstr ""
 
-#: lib/medoru_web/live/kanji_master_live.ex:701
+#: lib/medoru_web/live/kanji_master_live.ex:707
 #, elixir-autogen, elixir-format
 msgid "on a stroke with an upgrade: 80% chance a wrong draw doubles the upgrade's penalty, 20% chance a correct draw doubles its reward."
 msgstr ""
 
-#: lib/medoru_web/live/kanji_master_live.ex:691
+#: lib/medoru_web/live/kanji_master_live.ex:697
 #, elixir-autogen, elixir-format
 msgid "yellow hints cannot be used on this stroke."
 msgstr ""
 
 #: lib/medoru_web/live/classroom_live/custom_lesson_test.ex:1047
-#: lib/medoru_web/live/classroom_live/grammar_components.ex:419
-#: lib/medoru_web/live/classroom_live/test_results.ex:556
-#: lib/medoru_web/live/lesson_test_live/show.ex:1077
+#: lib/medoru_web/live/classroom_live/grammar_components.ex:425
+#: lib/medoru_web/live/classroom_live/test_results.ex:662
+#: lib/medoru_web/live/lesson_test_live/show.ex:1090
 #, elixir-autogen, elixir-format
 msgid "例"
 msgstr ""
@@ -19877,29 +19901,29 @@ msgstr ""
 msgid "Edit Test"
 msgstr ""
 
-#: lib/medoru_web/live/classroom_live/test_results.ex:507
+#: lib/medoru_web/live/classroom_live/test_results.ex:612
 #, elixir-autogen, elixir-format
 msgid "Show correct/incorrect marks"
 msgstr ""
 
-#: lib/medoru_web/live/classroom_live/test.ex:1806
+#: lib/medoru_web/live/classroom_live/test.ex:1900
 #, elixir-autogen, elixir-format
 msgid "Enter the word or its reading..."
 msgstr ""
 
-#: lib/medoru_web/live/teacher/test_live/edit.ex:3106
+#: lib/medoru_web/live/teacher/test_live/edit.ex:3508
 #, elixir-autogen, elixir-format
 msgid "Meaning segments shown to students"
 msgstr ""
 
-#: lib/medoru_web/components/step_builder_components.ex:273
+#: lib/medoru_web/components/step_builder_components.ex:281
 #: lib/medoru_web/live/settings_live/daily_test_preferences.ex:62
 #: lib/medoru_web/live/teacher/classroom_live/generate_vocabulary_test.ex:427
 #, elixir-autogen, elixir-format
 msgid "Meaning to Text"
 msgstr ""
 
-#: lib/medoru_web/components/step_builder_components.ex:265
+#: lib/medoru_web/components/step_builder_components.ex:273
 #: lib/medoru_web/live/settings_live/daily_test_preferences.ex:56
 #: lib/medoru_web/live/teacher/classroom_live/generate_vocabulary_test.ex:421
 #, elixir-autogen, elixir-format
@@ -19922,17 +19946,18 @@ msgstr ""
 msgid "Show an English meaning and type the Japanese word or reading"
 msgstr ""
 
-#: lib/medoru_web/live/teacher/test_live/edit.ex:3109
+#: lib/medoru_web/live/teacher/test_live/edit.ex:3511
 #, elixir-autogen, elixir-format
 msgid "The question will show only the selected segments."
 msgstr ""
 
 #: lib/medoru_web/live/daily_test_live.ex:849
+#: lib/medoru_web/live/daily_test_live/complete.ex:269
 #, elixir-autogen, elixir-format
 msgid "Type the Japanese word for '%{meaning}'"
 msgstr ""
 
-#: lib/medoru_web/live/classroom_live/test.ex:2097
+#: lib/medoru_web/live/classroom_live/test.ex:2239
 #, elixir-autogen, elixir-format
 msgid "Type the Japanese word for this meaning:"
 msgstr ""
@@ -19947,24 +19972,173 @@ msgstr ""
 msgid "Type the Japanese word or its reading"
 msgstr ""
 
-#: lib/medoru_web/live/classroom_live/test.ex:1799
+#: lib/medoru_web/live/classroom_live/test.ex:1893
 #: lib/medoru_web/live/word_set_live/test.html.heex:216
 #, elixir-autogen, elixir-format
 msgid "Type the Japanese word or its reading:"
 msgstr ""
 
-#: lib/medoru_web/live/lesson_test_live/show.ex:869
+#: lib/medoru_web/live/lesson_test_live/show.ex:874
 #, elixir-autogen, elixir-format
 msgid "Type the word or its reading..."
 msgstr ""
 
 #: lib/medoru_web/live/daily_test_live.ex:841
+#: lib/medoru_web/live/daily_test_live/complete.ex:261
 #, elixir-autogen, elixir-format
 msgid "Which Japanese word means '%{meaning}'?"
 msgstr ""
 
-#: lib/medoru_web/live/classroom_live/test.ex:2099
-#: lib/medoru_web/live/lesson_test_live/show.ex:1406
+#: lib/medoru_web/live/classroom_live/test.ex:2241
+#: lib/medoru_web/live/lesson_test_live/show.ex:1420
 #, elixir-autogen, elixir-format
 msgid "Which word means this?"
+msgstr ""
+
+#: lib/medoru_web/live/classroom_live/test_results.ex:179
+#: lib/medoru_web/live/classroom_live/test_results.ex:196
+#, elixir-autogen, elixir-format
+msgid "%{label} %{cue}"
+msgstr ""
+
+#: lib/medoru_web/components/step_builder_components.ex:361
+#, elixir-autogen, elixir-format
+msgid "5 points per item"
+msgstr ""
+
+#: lib/medoru_web/components/step_builder_components.ex:360
+#, elixir-autogen, elixir-format
+msgid "AI-extract a worksheet: one sentence per numbered picture"
+msgstr ""
+
+#: lib/medoru_web/live/daily_card_game_live.ex:398
+#: lib/medoru_web/live/word_set_live/card_game.ex:330
+#, elixir-autogen, elixir-format
+msgid "All pairs matched!"
+msgstr ""
+
+#: lib/medoru_web/live/word_set_live/flashcards.ex:69
+#, elixir-autogen, elixir-format
+msgid "Click, Enter or → to flip and continue · ← or Backspace to go back"
+msgstr ""
+
+#: lib/medoru_web/live/teacher/test_live/edit.ex:4255
+#, elixir-autogen, elixir-format
+msgid "Cue"
+msgstr ""
+
+#: lib/medoru_web/live/teacher/test_live/edit.ex:4262
+#, elixir-autogen, elixir-format
+msgid "Cue word (cue-word worksheets)"
+msgstr ""
+
+#: lib/medoru_web/live/teacher/test_live/edit.ex:3082
+#, elixir-autogen, elixir-format
+msgid "Cue words"
+msgstr ""
+
+#: lib/medoru_web/live/classroom_live/test_results.ex:522
+#, elixir-autogen, elixir-format
+msgid "Expected"
+msgstr ""
+
+#: lib/medoru_web/live/classroom_live/test_results.ex:202
+#, elixir-autogen, elixir-format
+msgid "Expected %{label} (%{points} pts)"
+msgstr ""
+
+#: lib/medoru_web/live/teacher/test_live/edit.ex:676
+#: lib/medoru_web/live/teacher/test_live/edit.ex:691
+#, elixir-autogen, elixir-format
+msgid "Failed to save step."
+msgstr ""
+
+#: lib/medoru_web/live/word_set_live/flashcards.ex:47
+#: lib/medoru_web/live/word_set_live/show.ex:684
+#, elixir-autogen, elixir-format
+msgid "Flashcards"
+msgstr ""
+
+#: lib/medoru_web/live/word_set_live/show.ex:688
+#, elixir-autogen, elixir-format
+msgid "Flip through the words of this set as flashcards with word, reading, audio, picture and meanings."
+msgstr ""
+
+#: lib/medoru_web/live/teacher/test_live/edit.ex:4367
+#, elixir-autogen, elixir-format
+msgid "Grammar lessons"
+msgstr ""
+
+#: lib/medoru_web/components/step_builder_components.ex:359
+#: lib/medoru_web/live/teacher/test_live/edit.ex:4472
+#, elixir-autogen, elixir-format
+msgid "Image Sentence Inputs"
+msgstr ""
+
+#: lib/medoru_web/live/classroom_live/test.ex:2227
+#: lib/medoru_web/live/teacher/test_live/edit.ex:643
+#, elixir-autogen, elixir-format
+msgid "Look at each numbered picture and write a sentence following the example"
+msgstr ""
+
+#: lib/medoru_web/live/teacher/test_live/edit.ex:2733
+#, elixir-autogen, elixir-format
+msgid "No sentence input exercise could be extracted from the image."
+msgstr ""
+
+#: lib/medoru_web/live/teacher/test_live/edit.ex:632
+#, elixir-autogen, elixir-format
+msgid "No step to save."
+msgstr ""
+
+#: lib/medoru_web/live/teacher/test_live/edit.ex:3082
+#, elixir-autogen, elixir-format
+msgid "Numbered pictures"
+msgstr ""
+
+#: lib/medoru_web/live/teacher/test_live/edit.ex:4336
+#, elixir-autogen, elixir-format
+msgid "Optional: include lesson context in the AI extraction"
+msgstr ""
+
+#: lib/medoru_web/live/classroom_live/test.ex:1353
+#, elixir-autogen, elixir-format
+msgid "Please enter at least one answer"
+msgstr ""
+
+#: lib/medoru_web/live/word_set_live/show.ex:697
+#, elixir-autogen, elixir-format
+msgid "Study"
+msgstr ""
+
+#: lib/medoru_web/live/teacher/test_live/edit.ex:4225
+#, elixir-autogen, elixir-format
+msgid "Sub-questions"
+msgstr ""
+
+#: lib/medoru_web/live/teacher/test_live/edit.ex:4342
+#, elixir-autogen, elixir-format
+msgid "Vocabulary lessons"
+msgstr ""
+
+#: lib/medoru_web/live/classroom_live/test.ex:2113
+#: lib/medoru_web/live/classroom_live/test_results.ex:730
+#: lib/medoru_web/live/teacher/test_live/edit.ex:4206
+#, elixir-autogen, elixir-format
+msgid "Worksheet"
+msgstr ""
+
+#: lib/medoru_web/live/teacher/test_live/edit.ex:3079
+#, elixir-autogen, elixir-format
+msgid "Worksheet style"
+msgstr ""
+
+#: lib/medoru_web/live/classroom_live/test.ex:2147
+#, elixir-autogen, elixir-format
+msgid "Write a sentence..."
+msgstr ""
+
+#: lib/medoru_web/live/classroom_live/test_results.ex:185
+#, elixir-autogen, elixir-format
+msgid "Your answer %{label}"
 msgstr ""
