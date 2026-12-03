@@ -112,6 +112,21 @@ defmodule MedoruWeb.WordSetLive.FlashcardsTest do
       assert_redirect(view, ~p"/words/sets/#{word_set.id}")
     end
 
+    test "back face shows meanings only, not the word or reading", %{conn: conn} do
+      user = user_fixture()
+      word_set = word_set_fixture(%{user_id: user.id})
+      word = word_fixture(%{meaning: "guessable meaning"})
+      {:ok, _} = WordSets.add_word_to_set(word_set, word.id)
+      conn = log_in_user(conn, user)
+
+      {:ok, view, _html} = live(conn, ~p"/words/sets/#{word_set.id}/flashcards")
+
+      back_html = view |> element("#flashcard-0-back") |> render()
+      assert back_html =~ "guessable meaning"
+      refute back_html =~ word.text
+      refute back_html =~ word.reading
+    end
+
     test "renders a word without image, audio, or translations", %{conn: conn} do
       user = user_fixture()
       word_set = word_set_fixture(%{user_id: user.id})

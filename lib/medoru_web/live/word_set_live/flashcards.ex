@@ -25,11 +25,7 @@ defmodule MedoruWeb.WordSetLive.Flashcards do
     "show_sound" => true,
     "show_image" => true
   }
-  @back_config %{
-    "show_word" => true,
-    "show_reading" => true,
-    "meanings" => ["en", "bg"]
-  }
+  @back_config %{"show_word" => false, "meanings" => ["en", "bg"]}
 
   @impl true
   def mount(%{"id" => id}, _session, socket) do
