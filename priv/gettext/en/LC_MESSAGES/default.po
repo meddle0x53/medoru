@@ -102,7 +102,7 @@ msgstr ""
 #: lib/medoru_web/live/admin/test_live/index.ex:38
 #: lib/medoru_web/live/admin/user_live/index/index.html.heex:31
 #: lib/medoru_web/live/admin/word_live/index/index.html.heex:97
-#: lib/medoru_web/live/classroom_live/show.ex:1805
+#: lib/medoru_web/live/classroom_live/show.ex:1840
 #: lib/medoru_web/live/grammar_definition_live/index.html.heex:32
 #: lib/medoru_web/live/grammar_definition_live/index.html.heex:32
 #: lib/medoru_web/live/grammar_definition_live/index.html.heex:63
@@ -230,7 +230,7 @@ msgstr ""
 msgid "Bulgarian"
 msgstr ""
 
-#: lib/medoru_web/components/chat_ai_components.ex:76
+#: lib/medoru_web/components/chat_ai_components.ex:100
 #: lib/medoru_web/components/chat_dictionary_components.ex:504
 #: lib/medoru_web/live/admin/grammar_definition_live/form/form_template.html.heex:683
 #: lib/medoru_web/live/admin/grammar_form_live/form/form_template.html.heex:126
@@ -247,7 +247,7 @@ msgstr ""
 #: lib/medoru_web/live/admin/word_live/form/form_template.html.heex:963
 #: lib/medoru_web/live/admin/word_live/index/index.html.heex:71
 #: lib/medoru_web/live/classroom_game_live/play.ex:1296
-#: lib/medoru_web/live/classroom_live/show.ex:1995
+#: lib/medoru_web/live/classroom_live/show.ex:2030
 #: lib/medoru_web/live/dashboard_live.html.heex:544
 #: lib/medoru_web/live/dashboard_live.html.heex:544
 #: lib/medoru_web/live/moderator/grammar_definition_live/form/form_template.html.heex:683
@@ -325,9 +325,9 @@ msgstr ""
 msgid "Classrooms"
 msgstr ""
 
-#: lib/medoru_web/live/classroom_live/show.ex:1821
-#: lib/medoru_web/live/classroom_live/show.ex:1888
-#: lib/medoru_web/live/classroom_live/show.ex:2147
+#: lib/medoru_web/live/classroom_live/show.ex:1856
+#: lib/medoru_web/live/classroom_live/show.ex:1923
+#: lib/medoru_web/live/classroom_live/show.ex:2182
 #: lib/medoru_web/live/daily_challenges_live.ex:86
 #: lib/medoru_web/live/daily_challenges_live.ex:136
 #: lib/medoru_web/live/daily_challenges_live.ex:186
@@ -610,7 +610,7 @@ msgstr ""
 msgid "Failed to join classroom. Please try again."
 msgstr ""
 
-#: lib/medoru_web/live/classroom_live/show.ex:382
+#: lib/medoru_web/live/classroom_live/show.ex:376
 #, elixir-autogen, elixir-format
 msgid "Failed to leave classroom."
 msgstr ""
@@ -827,7 +827,7 @@ msgstr ""
 #: lib/medoru_web/components/layouts.ex:661
 #: lib/medoru_web/components/layouts.ex:777
 #: lib/medoru_web/live/admin/dashboard_live/dashboard.html.heex:108
-#: lib/medoru_web/live/classroom_live/show.ex:1496
+#: lib/medoru_web/live/classroom_live/show.ex:1530
 #: lib/medoru_web/live/lesson_live/index.ex:39
 #: lib/medoru_web/live/lesson_live/index.html.heex:5
 #: lib/medoru_web/live/lesson_live/index.html.heex:5
@@ -911,9 +911,9 @@ msgstr ""
 
 #: lib/medoru_web/live/admin/classroom_live/show.ex:33
 #: lib/medoru_web/live/classroom_live/index.ex:545
-#: lib/medoru_web/live/classroom_live/show.ex:1444
-#: lib/medoru_web/live/classroom_live/show.ex:1858
-#: lib/medoru_web/live/classroom_live/show.ex:2078
+#: lib/medoru_web/live/classroom_live/show.ex:1478
+#: lib/medoru_web/live/classroom_live/show.ex:1893
+#: lib/medoru_web/live/classroom_live/show.ex:2113
 #: lib/medoru_web/live/lesson_live/index.html.heex:86
 #: lib/medoru_web/live/lesson_live/index.html.heex:86
 #: lib/medoru_web/live/teacher/classroom_live/index.ex:90
@@ -1457,7 +1457,7 @@ msgstr ""
 #: lib/medoru_web/live/classroom_live/custom_lesson.ex:101
 #: lib/medoru_web/live/classroom_live/custom_lesson_complete.ex:30
 #: lib/medoru_web/live/classroom_live/custom_lesson_test.ex:28
-#: lib/medoru_web/live/classroom_live/show.ex:127
+#: lib/medoru_web/live/classroom_live/show.ex:124
 #: lib/medoru_web/live/classroom_live/test.ex:34
 #: lib/medoru_web/live/classroom_live/test_results.ex:29
 #, elixir-autogen, elixir-format
@@ -1507,7 +1507,7 @@ msgstr ""
 msgid "You have already taken this test."
 msgstr ""
 
-#: lib/medoru_web/live/classroom_live/show.ex:378
+#: lib/medoru_web/live/classroom_live/show.ex:372
 #, elixir-autogen, elixir-format
 msgid "You have left the classroom."
 msgstr ""
@@ -1539,7 +1539,7 @@ msgstr ""
 #: lib/medoru_web/live/classroom_game_live/rankings.ex:45
 #: lib/medoru_web/live/classroom_live/custom_lesson.ex:108
 #: lib/medoru_web/live/classroom_live/custom_lesson_test.ex:35
-#: lib/medoru_web/live/classroom_live/show.ex:134
+#: lib/medoru_web/live/classroom_live/show.ex:131
 #: lib/medoru_web/live/classroom_live/test.ex:41
 #: lib/medoru_web/live/classroom_live/test_results.ex:36
 #, elixir-autogen, elixir-format
@@ -1554,8 +1554,8 @@ msgstr ""
 #: lib/medoru_web/live/admin/custom_lesson_live/index.ex:180
 #: lib/medoru_web/live/admin/lesson_live/form/form_template.html.heex:186
 #: lib/medoru_web/live/admin/lesson_live/index/index.html.heex:147
-#: lib/medoru_web/live/classroom_live/show.ex:1865
-#: lib/medoru_web/live/classroom_live/show.ex:2281
+#: lib/medoru_web/live/classroom_live/show.ex:1900
+#: lib/medoru_web/live/classroom_live/show.ex:2316
 #: lib/medoru_web/live/kanji_live/show.html.heex:365
 #: lib/medoru_web/live/kanji_live/show.html.heex:365
 #: lib/medoru_web/live/kanji_live/show.html.heex:365
@@ -1710,7 +1710,7 @@ msgstr ""
 #: lib/medoru_web/live/admin/user_live/edit/edit.html.heex:37
 #: lib/medoru_web/live/admin/user_live/index/index.html.heex:122
 #: lib/medoru_web/live/classroom_live/index.ex:251
-#: lib/medoru_web/live/classroom_live/show.ex:1766
+#: lib/medoru_web/live/classroom_live/show.ex:1801
 #: lib/medoru_web/live/teacher/classroom_live/show.ex:1917
 #, elixir-autogen, elixir-format
 msgid "Joined"
@@ -1878,7 +1878,7 @@ msgstr ""
 #: lib/medoru_web/live/admin/classroom_live/show.ex:137
 #: lib/medoru_web/live/classroom_live/index.ex:375
 #: lib/medoru_web/live/classroom_live/index.ex:551
-#: lib/medoru_web/live/classroom_live/show.ex:2621
+#: lib/medoru_web/live/classroom_live/show.ex:2658
 #: lib/medoru_web/live/messages_live/show.html.heex:347
 #: lib/medoru_web/live/teacher/classroom_live/show.ex:1746
 #: lib/medoru_web/live/teacher/dashboard_live.ex:38
@@ -2156,9 +2156,9 @@ msgstr ""
 msgid "Finish"
 msgstr ""
 
-#: lib/medoru_web/live/classroom_live/show.ex:1941
-#: lib/medoru_web/live/classroom_live/show.ex:2143
-#: lib/medoru_web/live/classroom_live/show.ex:2331
+#: lib/medoru_web/live/classroom_live/show.ex:1976
+#: lib/medoru_web/live/classroom_live/show.ex:2178
+#: lib/medoru_web/live/classroom_live/show.ex:2366
 #: lib/medoru_web/live/lesson_test_live/writing_component.ex:202
 #, elixir-autogen, elixir-format, fuzzy
 msgid "Continue"
@@ -2393,7 +2393,8 @@ msgstr ""
 msgid "Check"
 msgstr ""
 
-#: lib/medoru_web/components/chat_ai_components.ex:38
+#: lib/medoru_web/components/chat_ai_components.ex:43
+#: lib/medoru_web/components/chat_ai_components.ex:84
 #: lib/medoru_web/live/admin/classroom_live/index.ex:168
 #: lib/medoru_web/live/admin/classroom_live/index.ex:244
 #: lib/medoru_web/live/admin/word_live/form/relations_modal.html.heex:167
@@ -2579,8 +2580,8 @@ msgstr ""
 msgid "On'yomi"
 msgstr ""
 
-#: lib/medoru/ai/chat_assistant.ex:316
-#: lib/medoru/ai/chat_assistant.ex:393
+#: lib/medoru/ai/chat_assistant.ex:357
+#: lib/medoru/ai/chat_assistant.ex:434
 #: lib/medoru_web/live/admin/grammar_form_live/index.ex:76
 #: lib/medoru_web/live/kanji_live/show.html.heex:360
 #: lib/medoru_web/live/kanji_live/show.html.heex:360
@@ -2892,7 +2893,7 @@ msgstr ""
 msgid "Classroom Name"
 msgstr ""
 
-#: lib/medoru_web/live/classroom_live/show.ex:1701
+#: lib/medoru_web/live/classroom_live/show.ex:1736
 #: lib/medoru_web/live/teacher/classroom_live/show.ex:757
 #, elixir-autogen, elixir-format, fuzzy
 msgid "Classroom Rankings"
@@ -3014,7 +3015,7 @@ msgstr ""
 msgid "No tests published to this classroom yet."
 msgstr ""
 
-#: lib/medoru_web/live/classroom_live/show.ex:1489
+#: lib/medoru_web/live/classroom_live/show.ex:1523
 #: lib/medoru_web/live/teacher/classroom_live/show.ex:631
 #, elixir-autogen, elixir-format
 msgid "Overview"
@@ -3031,7 +3032,7 @@ msgstr ""
 msgid "Published Tests"
 msgstr ""
 
-#: lib/medoru_web/components/chat_ai_components.ex:85
+#: lib/medoru_web/components/chat_ai_components.ex:109
 #: lib/medoru_web/live/teacher/classroom_live/show.ex:737
 #, elixir-autogen, elixir-format
 msgid "Regenerate"
@@ -3118,7 +3119,7 @@ msgstr ""
 #: lib/medoru_web/components/layouts.ex:668
 #: lib/medoru_web/components/layouts.ex:783
 #: lib/medoru_web/live/admin/dashboard_live/dashboard.html.heex:193
-#: lib/medoru_web/live/classroom_live/show.ex:1497
+#: lib/medoru_web/live/classroom_live/show.ex:1531
 #: lib/medoru_web/live/teacher/classroom_live/show.ex:640
 #: lib/medoru_web/live/test_live/index.ex:33
 #: lib/medoru_web/live/test_live/index.html.heex:5
@@ -3248,7 +3249,7 @@ msgstr ""
 msgid "Analytics - %{name}"
 msgstr ""
 
-#: lib/medoru/ai/chat_assistant.ex:389
+#: lib/medoru/ai/chat_assistant.ex:430
 #: lib/medoru/classrooms.ex:633
 #: lib/medoru_web/live/kana_falling_game_live/play.html.heex:183
 #: lib/medoru_web/live/kana_falling_game_live/play.html.heex:183
@@ -3328,8 +3329,8 @@ msgstr ""
 msgid "Completion Rate"
 msgstr ""
 
-#: lib/medoru_web/live/classroom_live/show.ex:1816
-#: lib/medoru_web/live/classroom_live/show.ex:1892
+#: lib/medoru_web/live/classroom_live/show.ex:1851
+#: lib/medoru_web/live/classroom_live/show.ex:1927
 #: lib/medoru_web/live/lesson_live/index.html.heex:114
 #: lib/medoru_web/live/lesson_live/index.html.heex:114
 #: lib/medoru_web/live/teacher/classroom_live/analytics.ex:138
@@ -3376,7 +3377,7 @@ msgstr ""
 msgid "Test Performance"
 msgstr ""
 
-#: lib/medoru_web/live/classroom_live/show.ex:2150
+#: lib/medoru_web/live/classroom_live/show.ex:2185
 #: lib/medoru_web/live/teacher/classroom_live/analytics.ex:104
 #: lib/medoru_web/live/teacher/classroom_live/analytics.ex:257
 #, elixir-autogen, elixir-format, fuzzy
@@ -3398,7 +3399,7 @@ msgstr ""
 msgid "You don't have permission to view this analytics."
 msgstr ""
 
-#: lib/medoru_web/live/classroom_live/show.ex:2101
+#: lib/medoru_web/live/classroom_live/show.ex:2136
 #: lib/medoru_web/live/teacher/classroom_live/analytics.ex:210
 #: lib/medoru_web/live/teacher/test_live/publish.ex:442
 #, elixir-autogen, elixir-format
@@ -3407,9 +3408,9 @@ msgstr ""
 
 #: lib/medoru_web/live/classroom_game_live/play.ex:1040
 #: lib/medoru_web/live/classroom_game_live/rankings.ex:169
-#: lib/medoru_web/live/classroom_live/show.ex:2100
-#: lib/medoru_web/live/classroom_live/show.ex:2215
-#: lib/medoru_web/live/classroom_live/show.ex:2226
+#: lib/medoru_web/live/classroom_live/show.ex:2135
+#: lib/medoru_web/live/classroom_live/show.ex:2250
+#: lib/medoru_web/live/classroom_live/show.ex:2261
 #: lib/medoru_web/live/teacher/classroom_live/analytics.ex:209
 #: lib/medoru_web/live/teacher/classroom_live/show.ex:1032
 #: lib/medoru_web/live/teacher/classroom_live/show.ex:1049
@@ -3421,7 +3422,7 @@ msgstr ""
 msgid "attempts"
 msgstr ""
 
-#: lib/medoru_web/live/classroom_live/show.ex:2093
+#: lib/medoru_web/live/classroom_live/show.ex:2128
 #: lib/medoru_web/live/kana_falling_game_live/play.html.heex:451
 #: lib/medoru_web/live/kana_falling_game_live/play.html.heex:451
 #: lib/medoru_web/live/kanji_falling_game_live/play.html.heex:567
@@ -3460,9 +3461,9 @@ msgstr ""
 
 #: lib/medoru_web/live/classroom_game_live/play.ex:1045
 #: lib/medoru_web/live/classroom_game_live/rankings.ex:167
-#: lib/medoru_web/live/classroom_live/show.ex:1775
-#: lib/medoru_web/live/classroom_live/show.ex:1922
-#: lib/medoru_web/live/classroom_live/show.ex:2335
+#: lib/medoru_web/live/classroom_live/show.ex:1810
+#: lib/medoru_web/live/classroom_live/show.ex:1957
+#: lib/medoru_web/live/classroom_live/show.ex:2370
 #: lib/medoru_web/live/classroom_live/test_results.ex:763
 #: lib/medoru_web/live/kana_falling_game_live/play.html.heex:122
 #: lib/medoru_web/live/kana_falling_game_live/play.html.heex:122
@@ -3701,7 +3702,7 @@ msgstr ""
 msgid "No tests yet"
 msgstr ""
 
-#: lib/medoru_web/live/classroom_live/show.ex:2087
+#: lib/medoru_web/live/classroom_live/show.ex:2122
 #: lib/medoru_web/live/teacher/test_live/new.ex:131
 #, elixir-autogen, elixir-format
 msgid "No time limit"
@@ -4242,7 +4243,7 @@ msgstr ""
 
 #: lib/medoru_web/live/admin/word_live/form/form_template.html.heex:160
 #: lib/medoru_web/live/admin/word_live/index/index.html.heex:201
-#: lib/medoru_web/live/classroom_live/show.ex:2231
+#: lib/medoru_web/live/classroom_live/show.ex:2266
 #: lib/medoru_web/live/kana_live/show.html.heex:47
 #: lib/medoru_web/live/kana_live/show.html.heex:47
 #: lib/medoru_web/live/moderator/word_live/form/form_template.html.heex:151
@@ -4521,8 +4522,8 @@ msgstr ""
 #: lib/medoru_web/live/admin/user_live/index/index.html.heex:288
 #: lib/medoru_web/live/admin/word_class_live/show/show_template.html.heex:25
 #: lib/medoru_web/live/admin/word_live/index/index.html.heex:267
-#: lib/medoru_web/live/classroom_live/show.ex:2925
-#: lib/medoru_web/live/messages_live/show.html.heex:678
+#: lib/medoru_web/live/classroom_live/show.ex:2973
+#: lib/medoru_web/live/messages_live/show.html.heex:689
 #: lib/medoru_web/live/moderator/grammar_definition_live/index/index.html.heex:179
 #: lib/medoru_web/live/moderator/kanji_live/form/form_template.html.heex:380
 #: lib/medoru_web/live/moderator/kanji_live/index/index.html.heex:116
@@ -5064,7 +5065,7 @@ msgstr ""
 msgid "Are you sure you want to delete this word?"
 msgstr ""
 
-#: lib/medoru_web/live/classroom_live/show.ex:1451
+#: lib/medoru_web/live/classroom_live/show.ex:1485
 #, elixir-autogen, elixir-format, fuzzy
 msgid "Are you sure you want to leave this classroom?"
 msgstr ""
@@ -5075,7 +5076,7 @@ msgstr ""
 msgid "Back to Dashboard"
 msgstr ""
 
-#: lib/medoru_web/live/classroom_live/show.ex:1435
+#: lib/medoru_web/live/classroom_live/show.ex:1469
 #, elixir-autogen, elixir-format, fuzzy
 msgid "Back to My Classrooms"
 msgstr ""
@@ -5173,10 +5174,10 @@ msgstr ""
 #: lib/medoru_web/live/admin/tag_live/index/index.html.heex:148
 #: lib/medoru_web/live/admin/test_live/index.ex:205
 #: lib/medoru_web/live/admin/word_live/index/index.html.heex:276
-#: lib/medoru_web/live/classroom_live/show.ex:2937
+#: lib/medoru_web/live/classroom_live/show.ex:2985
 #: lib/medoru_web/live/dashboard_live.html.heex:489
 #: lib/medoru_web/live/dashboard_live.html.heex:489
-#: lib/medoru_web/live/messages_live/show.html.heex:690
+#: lib/medoru_web/live/messages_live/show.html.heex:701
 #: lib/medoru_web/live/moderator/grammar_definition_live/index/index.html.heex:188
 #: lib/medoru_web/live/moderator/kanji_live/form/form_template.html.heex:390
 #: lib/medoru_web/live/moderator/kanji_live/index/index.html.heex:125
@@ -5212,7 +5213,7 @@ msgstr ""
 msgid "Draw the kanji stroke by stroke. Yellow hint shows after wrong strokes."
 msgstr ""
 
-#: lib/medoru_web/live/classroom_live/show.ex:2117
+#: lib/medoru_web/live/classroom_live/show.ex:2152
 #: lib/medoru_web/live/test_live/index.html.heex:85
 #: lib/medoru_web/live/test_live/index.html.heex:85
 #, elixir-autogen, elixir-format, fuzzy
@@ -5388,7 +5389,7 @@ msgstr ""
 msgid "Frequency Rank (optional)"
 msgstr ""
 
-#: lib/medoru_web/live/classroom_live/show.ex:1707
+#: lib/medoru_web/live/classroom_live/show.ex:1742
 #, elixir-autogen, elixir-format
 msgid "Full Rankings"
 msgstr ""
@@ -5530,7 +5531,7 @@ msgstr ""
 msgid "Learning"
 msgstr ""
 
-#: lib/medoru_web/live/classroom_live/show.ex:1454
+#: lib/medoru_web/live/classroom_live/show.ex:1488
 #, elixir-autogen, elixir-format, fuzzy
 msgid "Leave"
 msgstr ""
@@ -5657,7 +5658,7 @@ msgstr ""
 msgid "Menu"
 msgstr ""
 
-#: lib/medoru_web/live/classroom_live/show.ex:1469
+#: lib/medoru_web/live/classroom_live/show.ex:1503
 #, elixir-autogen, elixir-format
 msgid "My Points"
 msgstr ""
@@ -5717,14 +5718,14 @@ msgstr ""
 msgid "New Today"
 msgstr ""
 
-#: lib/medoru_web/live/classroom_live/show.ex:1833
+#: lib/medoru_web/live/classroom_live/show.ex:1868
 #: lib/medoru_web/live/lesson_live/index.html.heex:21
 #: lib/medoru_web/live/lesson_live/index.html.heex:21
 #, elixir-autogen, elixir-format, fuzzy
 msgid "No Lessons Available"
 msgstr ""
 
-#: lib/medoru_web/live/classroom_live/show.ex:2060
+#: lib/medoru_web/live/classroom_live/show.ex:2095
 #: lib/medoru_web/live/test_live/index.html.heex:21
 #: lib/medoru_web/live/test_live/index.html.heex:21
 #, elixir-autogen, elixir-format
@@ -5743,7 +5744,7 @@ msgid "No lessons found matching your criteria."
 msgstr ""
 
 #: lib/medoru_web/live/admin/classroom_live/show.ex:268
-#: lib/medoru_web/live/classroom_live/show.ex:1711
+#: lib/medoru_web/live/classroom_live/show.ex:1746
 #, elixir-autogen, elixir-format, fuzzy
 msgid "No members yet."
 msgstr ""
@@ -5766,8 +5767,8 @@ msgstr ""
 msgid "No words found matching your criteria."
 msgstr ""
 
-#: lib/medoru_web/live/classroom_live/show.ex:1811
-#: lib/medoru_web/live/classroom_live/show.ex:1896
+#: lib/medoru_web/live/classroom_live/show.ex:1846
+#: lib/medoru_web/live/classroom_live/show.ex:1931
 #: lib/medoru_web/live/lesson_live/index.html.heex:120
 #: lib/medoru_web/live/lesson_live/index.html.heex:120
 #, elixir-autogen, elixir-format
@@ -5831,7 +5832,7 @@ msgstr ""
 msgid "Order Index"
 msgstr ""
 
-#: lib/medoru_web/live/classroom_live/show.ex:2115
+#: lib/medoru_web/live/classroom_live/show.ex:2150
 #, elixir-autogen, elixir-format
 msgid "Overdue"
 msgstr ""
@@ -5896,7 +5897,7 @@ msgstr ""
 msgid "Pronoun"
 msgstr ""
 
-#: lib/medoru_web/live/classroom_live/show.ex:1473
+#: lib/medoru_web/live/classroom_live/show.ex:1507
 #, elixir-autogen, elixir-format
 msgid "Rank"
 msgstr ""
@@ -5905,8 +5906,8 @@ msgstr ""
 #: lib/medoru_web/live/classroom_game_live/play.ex:1023
 #: lib/medoru_web/live/classroom_game_live/rankings.ex:97
 #: lib/medoru_web/live/classroom_game_live/rankings.ex:113
-#: lib/medoru_web/live/classroom_live/show.ex:1494
-#: lib/medoru_web/live/classroom_live/show.ex:2351
+#: lib/medoru_web/live/classroom_live/show.ex:1528
+#: lib/medoru_web/live/classroom_live/show.ex:2386
 #: lib/medoru_web/live/kana_falling_game_live/play.html.heex:162
 #: lib/medoru_web/live/kana_falling_game_live/play.html.heex:162
 #: lib/medoru_web/live/kana_falling_game_live/play.html.heex:495
@@ -6003,12 +6004,12 @@ msgstr ""
 msgid "Require test to complete lesson"
 msgstr ""
 
-#: lib/medoru_web/live/classroom_live/show.ex:1879
+#: lib/medoru_web/live/classroom_live/show.ex:1914
 #, elixir-autogen, elixir-format
 msgid "Requires test to complete"
 msgstr ""
 
-#: lib/medoru_web/live/classroom_live/show.ex:1930
+#: lib/medoru_web/live/classroom_live/show.ex:1965
 #, elixir-autogen, elixir-format, fuzzy
 msgid "Review"
 msgstr ""
@@ -6105,7 +6106,7 @@ msgid "Share"
 msgstr ""
 
 #: lib/medoru_web/live/challenges_live.ex:158
-#: lib/medoru_web/live/classroom_live/show.ex:1943
+#: lib/medoru_web/live/classroom_live/show.ex:1978
 #: lib/medoru_web/live/daily_challenges_live.ex:106
 #: lib/medoru_web/live/daily_challenges_live.ex:156
 #: lib/medoru_web/live/daily_challenges_live.ex:206
@@ -6115,7 +6116,7 @@ msgstr ""
 msgid "Start"
 msgstr ""
 
-#: lib/medoru_web/live/classroom_live/show.ex:2134
+#: lib/medoru_web/live/classroom_live/show.ex:2169
 #: lib/medoru_web/live/test_live/index.html.heex:93
 #: lib/medoru_web/live/test_live/index.html.heex:93
 #, elixir-autogen, elixir-format, fuzzy
@@ -6144,7 +6145,7 @@ msgstr ""
 msgid "System overview and management"
 msgstr ""
 
-#: lib/medoru_web/live/classroom_live/show.ex:1881
+#: lib/medoru_web/live/classroom_live/show.ex:1916
 #: lib/medoru_web/live/lesson_live/index.html.heex:107
 #: lib/medoru_web/live/lesson_live/index.html.heex:107
 #: lib/medoru_web/live/teacher/classroom_live/show.ex:933
@@ -6348,9 +6349,9 @@ msgstr ""
 msgid "Words are managed through the lesson content system. Edit words from the Word Management page."
 msgstr ""
 
-#: lib/medoru_web/live/classroom_live/show.ex:1761
-#: lib/medoru_web/live/classroom_live/show.ex:3288
-#: lib/medoru_web/live/messages_live/show.ex:2259
+#: lib/medoru_web/live/classroom_live/show.ex:1796
+#: lib/medoru_web/live/classroom_live/show.ex:3336
+#: lib/medoru_web/live/messages_live/show.ex:2313
 #, elixir-autogen, elixir-format
 msgid "You"
 msgstr ""
@@ -6375,12 +6376,12 @@ msgstr ""
 msgid "You've completed all questions in today's daily review."
 msgstr ""
 
-#: lib/medoru_web/live/classroom_live/show.ex:1836
+#: lib/medoru_web/live/classroom_live/show.ex:1871
 #, elixir-autogen, elixir-format
 msgid "Your teacher hasn't published any lessons to this classroom yet. Check back later!"
 msgstr ""
 
-#: lib/medoru_web/live/classroom_live/show.ex:2063
+#: lib/medoru_web/live/classroom_live/show.ex:2098
 #, elixir-autogen, elixir-format
 msgid "Your teacher hasn't published any tests to this classroom yet. Check back later!"
 msgstr ""
@@ -7663,13 +7664,13 @@ msgstr ""
 msgid "Test deleted permanently."
 msgstr ""
 
-#: lib/medoru/ai/chat_assistant.ex:367
-#: lib/medoru/ai/chat_assistant.ex:380
+#: lib/medoru/ai/chat_assistant.ex:408
+#: lib/medoru/ai/chat_assistant.ex:421
 #: lib/medoru_web/live/admin/classroom_live/index.ex:135
 #: lib/medoru_web/live/admin/classroom_live/index.ex:219
 #: lib/medoru_web/live/admin/custom_lesson_live/index.ex:119
 #: lib/medoru_web/live/admin/game_live/index.ex:114
-#: lib/medoru_web/live/classroom_live/show.ex:3293
+#: lib/medoru_web/live/classroom_live/show.ex:3341
 #: lib/medoru_web/live/kanji_components_live/index.html.heex:47
 #: lib/medoru_web/live/kanji_components_live/index.html.heex:47
 #: lib/medoru_web/live/kanji_components_live/index.html.heex:47
@@ -7677,7 +7678,7 @@ msgstr ""
 #: lib/medoru_web/live/lesson_live/index.ex:98
 #: lib/medoru_web/live/messages_live/index.ex:127
 #: lib/medoru_web/live/messages_live/settings.ex:109
-#: lib/medoru_web/live/messages_live/show.ex:2115
+#: lib/medoru_web/live/messages_live/show.ex:2169
 #: lib/medoru_web/live/radical_live/index.html.heex:84
 #: lib/medoru_web/live/radical_live/index.html.heex:84
 #: lib/medoru_web/live/radical_live/index.html.heex:84
@@ -8395,7 +8396,7 @@ msgstr ""
 msgid "Explain when and how this form is used..."
 msgstr ""
 
-#: lib/medoru_web/components/chat_ai_components.ex:61
+#: lib/medoru_web/components/chat_ai_components.ex:68
 #: lib/medoru_web/live/grammar_definition_live/show.html.heex:101
 #: lib/medoru_web/live/grammar_definition_live/show.html.heex:101
 #: lib/medoru_web/live/teacher/grammar_lesson_live/form/form_template.html.heex:647
@@ -9660,43 +9661,43 @@ msgstr ""
 msgid "Reading (Hiragana)"
 msgstr ""
 
-#: lib/medoru_web/live/classroom_live/show.ex:1985
+#: lib/medoru_web/live/classroom_live/show.ex:2020
 #, elixir-autogen, elixir-format
 msgid "All words from this lesson will be copied to a new word set with the same name and description."
 msgstr ""
 
-#: lib/medoru_web/live/classroom_live/show.ex:2002
+#: lib/medoru_web/live/classroom_live/show.ex:2037
 #, elixir-autogen, elixir-format
 msgid "Confirm"
 msgstr ""
 
-#: lib/medoru_web/live/classroom_live/show.ex:1979
+#: lib/medoru_web/live/classroom_live/show.ex:2014
 #: lib/medoru_web/live/word_set_live/show.ex:831
 #, elixir-autogen, elixir-format
 msgid "Copy to Word Set"
 msgstr ""
 
-#: lib/medoru_web/live/classroom_live/show.ex:1912
+#: lib/medoru_web/live/classroom_live/show.ex:1947
 #, elixir-autogen, elixir-format
 msgid "Copy words to word set"
 msgstr ""
 
-#: lib/medoru_web/live/classroom_live/show.ex:1982
+#: lib/medoru_web/live/classroom_live/show.ex:2017
 #, elixir-autogen, elixir-format
 msgid "Create a new word set from '%{lesson}'?"
 msgstr ""
 
-#: lib/medoru_web/live/classroom_live/show.ex:437
+#: lib/medoru_web/live/classroom_live/show.ex:431
 #, elixir-autogen, elixir-format
 msgid "Failed to copy words to word set."
 msgstr ""
 
-#: lib/medoru_web/live/classroom_live/show.ex:431
+#: lib/medoru_web/live/classroom_live/show.ex:425
 #, elixir-autogen, elixir-format
 msgid "This lesson has no words to copy."
 msgstr ""
 
-#: lib/medoru_web/live/classroom_live/show.ex:423
+#: lib/medoru_web/live/classroom_live/show.ex:417
 #, elixir-autogen, elixir-format
 msgid "Words copied to new word set: %{name}"
 msgstr ""
@@ -10491,7 +10492,7 @@ msgstr ""
 #: lib/medoru_web/components/layouts.ex:675
 #: lib/medoru_web/components/layouts.ex:789
 #: lib/medoru_web/live/admin/dashboard_live/dashboard.html.heex:210
-#: lib/medoru_web/live/classroom_live/show.ex:1498
+#: lib/medoru_web/live/classroom_live/show.ex:1532
 #: lib/medoru_web/live/games_live/index.ex:85
 #: lib/medoru_web/live/games_live/index.ex:97
 #: lib/medoru_web/live/teacher/classroom_live/show.ex:641
@@ -10921,7 +10922,7 @@ msgstr ""
 msgid "New High Score!"
 msgstr ""
 
-#: lib/medoru_web/live/classroom_live/show.ex:2177
+#: lib/medoru_web/live/classroom_live/show.ex:2212
 #, elixir-autogen, elixir-format, fuzzy
 msgid "No Games Available"
 msgstr ""
@@ -11058,14 +11059,14 @@ msgid "Paused"
 msgstr ""
 
 #: lib/medoru_web/live/classroom_game_live/rankings.ex:103
-#: lib/medoru_web/live/classroom_live/show.ex:2324
+#: lib/medoru_web/live/classroom_live/show.ex:2359
 #: lib/medoru_web/live/word_set_live/show.ex:647
 #, elixir-autogen, elixir-format
 msgid "Play"
 msgstr ""
 
 #: lib/medoru_web/live/classroom_game_live/play.ex:1067
-#: lib/medoru_web/live/classroom_live/show.ex:2341
+#: lib/medoru_web/live/classroom_live/show.ex:2376
 #: lib/medoru_web/live/kana_falling_game_live/play.html.heex:534
 #: lib/medoru_web/live/kana_falling_game_live/play.html.heex:534
 #: lib/medoru_web/live/kanji_falling_game_live/play.html.heex:650
@@ -11316,9 +11317,9 @@ msgstr ""
 msgid "Small"
 msgstr ""
 
-#: lib/medoru_web/live/classroom_live/show.ex:2239
-#: lib/medoru_web/live/classroom_live/show.ex:2254
-#: lib/medoru_web/live/classroom_live/show.ex:2273
+#: lib/medoru_web/live/classroom_live/show.ex:2274
+#: lib/medoru_web/live/classroom_live/show.ex:2289
+#: lib/medoru_web/live/classroom_live/show.ex:2308
 #: lib/medoru_web/live/kana_falling_game_live/play.html.heex:29
 #: lib/medoru_web/live/kana_falling_game_live/play.html.heex:29
 #: lib/medoru_web/live/kana_falling_game_live/play.html.heex:416
@@ -11663,7 +11664,7 @@ msgstr ""
 msgid "Your High Score"
 msgstr ""
 
-#: lib/medoru_web/live/classroom_live/show.ex:2180
+#: lib/medoru_web/live/classroom_live/show.ex:2215
 #, elixir-autogen, elixir-format, fuzzy
 msgid "Your teacher hasn't published any games to this classroom yet. Check back later!"
 msgstr ""
@@ -11693,14 +11694,14 @@ msgstr ""
 msgid "e.g., N5 Vocabulary Challenge"
 msgstr ""
 
-#: lib/medoru_web/live/classroom_live/show.ex:2247
+#: lib/medoru_web/live/classroom_live/show.ex:2282
 #: lib/medoru_web/live/teacher/classroom_live/show.ex:1053
 #: lib/medoru_web/live/teacher/classroom_live/show.ex:1074
 #, elixir-autogen, elixir-format
 msgid "kana"
 msgstr ""
 
-#: lib/medoru_web/live/classroom_live/show.ex:2262
+#: lib/medoru_web/live/classroom_live/show.ex:2297
 #: lib/medoru_web/live/kanji_components_live/index.html.heex:52
 #: lib/medoru_web/live/kanji_components_live/index.html.heex:52
 #: lib/medoru_web/live/kanji_components_live/index.html.heex:52
@@ -11723,9 +11724,9 @@ msgstr ""
 msgid "kanji"
 msgstr ""
 
-#: lib/medoru_web/live/classroom_live/show.ex:2243
-#: lib/medoru_web/live/classroom_live/show.ex:2258
-#: lib/medoru_web/live/classroom_live/show.ex:2277
+#: lib/medoru_web/live/classroom_live/show.ex:2278
+#: lib/medoru_web/live/classroom_live/show.ex:2293
+#: lib/medoru_web/live/classroom_live/show.ex:2312
 #: lib/medoru_web/live/teacher/classroom_live/show.ex:1070
 #: lib/medoru_web/live/teacher/classroom_live/show.ex:1085
 #: lib/medoru_web/live/teacher/classroom_live/show.ex:1104
@@ -12113,11 +12114,11 @@ msgstr ""
 msgid "Failed to reorder steps."
 msgstr ""
 
-#: lib/medoru_web/live/classroom_live/show.ex:481
-#: lib/medoru_web/live/classroom_live/show.ex:984
-#: lib/medoru_web/live/messages_live/show.ex:594
-#: lib/medoru_web/live/messages_live/show.ex:745
-#: lib/medoru_web/live/messages_live/show.ex:884
+#: lib/medoru_web/live/classroom_live/show.ex:475
+#: lib/medoru_web/live/classroom_live/show.ex:1018
+#: lib/medoru_web/live/messages_live/show.ex:631
+#: lib/medoru_web/live/messages_live/show.ex:782
+#: lib/medoru_web/live/messages_live/show.ex:921
 #, elixir-autogen, elixir-format, fuzzy
 msgid "Failed to send message."
 msgstr ""
@@ -12215,7 +12216,7 @@ msgstr ""
 msgid "Light"
 msgstr ""
 
-#: lib/medoru_web/live/messages_live/show.html.heex:1115
+#: lib/medoru_web/live/messages_live/show.html.heex:1126
 #, elixir-autogen, elixir-format, fuzzy
 msgid "Manage blocks"
 msgstr ""
@@ -12226,8 +12227,8 @@ msgstr ""
 msgid "Meaning: students type the meaning. Reading: students type the reading."
 msgstr ""
 
-#: lib/medoru_web/live/classroom_live/show.ex:3723
-#: lib/medoru_web/live/messages_live/show.ex:2168
+#: lib/medoru_web/live/classroom_live/show.ex:3788
+#: lib/medoru_web/live/messages_live/show.ex:2222
 #: lib/medoru_web/live/user_live/followers.html.heex:81
 #: lib/medoru_web/live/user_live/following.html.heex:81
 #: lib/medoru_web/live/user_live/show/profile_page.html.heex:222
@@ -12358,7 +12359,7 @@ msgstr ""
 msgid "Remove from learned"
 msgstr ""
 
-#: lib/medoru_web/live/classroom_live/show.ex:2905
+#: lib/medoru_web/live/classroom_live/show.ex:2942
 #: lib/medoru_web/live/dashboard_live.html.heex:480
 #: lib/medoru_web/live/dashboard_live.html.heex:480
 #: lib/medoru_web/live/messages_live/show.html.heex:658
@@ -12367,8 +12368,8 @@ msgstr ""
 msgid "Reply"
 msgstr ""
 
-#: lib/medoru_web/live/classroom_live/show.ex:3031
-#: lib/medoru_web/live/messages_live/show.html.heex:787
+#: lib/medoru_web/live/classroom_live/show.ex:3079
+#: lib/medoru_web/live/messages_live/show.html.heex:798
 #, elixir-autogen, elixir-format
 msgid "Replying to"
 msgstr ""
@@ -12441,12 +12442,12 @@ msgstr ""
 msgid "Site Settings"
 msgstr ""
 
-#: lib/medoru_web/live/messages_live/show.ex:800
+#: lib/medoru_web/live/messages_live/show.ex:837
 #, elixir-autogen, elixir-format
 msgid "Some participants haven't set up encryption yet."
 msgstr ""
 
-#: lib/medoru_web/live/messages_live/show.html.heex:1088
+#: lib/medoru_web/live/messages_live/show.html.heex:1099
 #, elixir-autogen, elixir-format
 msgid "Some participants haven't set up encryption yet. Messages cannot be sent until all participants have encryption keys."
 msgstr ""
@@ -12506,9 +12507,9 @@ msgstr ""
 msgid "Try lessons from our featured classroom."
 msgstr ""
 
-#: lib/medoru_web/live/classroom_live/show.ex:3185
-#: lib/medoru_web/live/messages_live/show.html.heex:995
-#: lib/medoru_web/live/messages_live/show.html.heex:1216
+#: lib/medoru_web/live/classroom_live/show.ex:3233
+#: lib/medoru_web/live/messages_live/show.html.heex:1006
+#: lib/medoru_web/live/messages_live/show.html.heex:1227
 #, elixir-autogen, elixir-format, fuzzy
 msgid "Type a message..."
 msgstr ""
@@ -12635,7 +12636,7 @@ msgstr ""
 msgid "You don't have permission to preview this lesson."
 msgstr ""
 
-#: lib/medoru_web/live/messages_live/show.html.heex:1109
+#: lib/medoru_web/live/messages_live/show.html.heex:1120
 #, elixir-autogen, elixir-format
 msgid "You have blocked this user."
 msgstr ""
@@ -12691,7 +12692,7 @@ msgstr ""
 msgid "%{count}/15 selected"
 msgstr ""
 
-#: lib/medoru_web/live/messages_live/show.html.heex:1084
+#: lib/medoru_web/live/messages_live/show.html.heex:1095
 #, elixir-autogen, elixir-format
 msgid "%{name} hasn't set up encryption yet."
 msgstr ""
@@ -13003,7 +13004,7 @@ msgstr ""
 msgid "Challenge Complete!"
 msgstr ""
 
-#: lib/medoru_web/live/classroom_live/show.ex:1499
+#: lib/medoru_web/live/classroom_live/show.ex:1533
 #: lib/medoru_web/live/teacher/classroom_live/show.ex:642
 #, elixir-autogen, elixir-format
 msgid "Chat"
@@ -13025,7 +13026,7 @@ msgstr ""
 msgid "Chat Security"
 msgstr ""
 
-#: lib/medoru_web/live/messages_live/show.html.heex:888
+#: lib/medoru_web/live/messages_live/show.html.heex:899
 #, elixir-autogen, elixir-format, fuzzy
 msgid "Chat Security Settings"
 msgstr ""
@@ -13038,7 +13039,7 @@ msgstr ""
 msgid "Chat Shortcuts"
 msgstr ""
 
-#: lib/medoru_web/live/classroom_live/show.ex:3262
+#: lib/medoru_web/live/classroom_live/show.ex:3310
 #, elixir-autogen, elixir-format
 msgid "Chat Unavailable"
 msgstr ""
@@ -13286,8 +13287,8 @@ msgstr ""
 msgid "Delete this grammar point?"
 msgstr ""
 
-#: lib/medoru_web/live/classroom_live/show.ex:2933
-#: lib/medoru_web/live/messages_live/show.html.heex:686
+#: lib/medoru_web/live/classroom_live/show.ex:2981
+#: lib/medoru_web/live/messages_live/show.html.heex:697
 #, elixir-autogen, elixir-format, fuzzy
 msgid "Delete this message?"
 msgstr ""
@@ -13363,8 +13364,8 @@ msgstr ""
 
 #: lib/medoru_web/components/chat_media_folder.ex:132
 #: lib/medoru_web/components/chat_media_folder.ex:211
-#: lib/medoru_web/live/classroom_live/show.ex:2702
-#: lib/medoru_web/live/classroom_live/show.ex:2769
+#: lib/medoru_web/live/classroom_live/show.ex:2739
+#: lib/medoru_web/live/classroom_live/show.ex:2806
 #: lib/medoru_web/live/messages_live/show.html.heex:431
 #: lib/medoru_web/live/messages_live/show.html.heex:498
 #, elixir-autogen, elixir-format, fuzzy
@@ -13386,7 +13387,7 @@ msgstr ""
 msgid "Drawing posted!"
 msgstr ""
 
-#: lib/medoru_web/live/classroom_live/show.ex:2489
+#: lib/medoru_web/live/classroom_live/show.ex:2526
 #: lib/medoru_web/live/messages_live/show.html.heex:208
 #, elixir-autogen, elixir-format
 msgid "Drop files here"
@@ -13409,15 +13410,15 @@ msgstr ""
 msgid "Edit Tag - %{name}"
 msgstr ""
 
-#: lib/medoru_web/live/classroom_live/show.ex:3071
-#: lib/medoru_web/live/messages_live/show.html.heex:834
+#: lib/medoru_web/live/classroom_live/show.ex:3119
+#: lib/medoru_web/live/messages_live/show.html.heex:845
 #, elixir-autogen, elixir-format
 msgid "Editing message"
 msgstr ""
 
-#: lib/medoru_web/live/classroom_live/show.ex:3240
-#: lib/medoru_web/live/messages_live/show.html.heex:1050
-#: lib/medoru_web/live/messages_live/show.html.heex:1273
+#: lib/medoru_web/live/classroom_live/show.ex:3288
+#: lib/medoru_web/live/messages_live/show.html.heex:1061
+#: lib/medoru_web/live/messages_live/show.html.heex:1284
 #: lib/medoru_web/live/user_white_board_live.ex:233
 #, elixir-autogen, elixir-format
 msgid "Emoji"
@@ -13448,7 +13449,7 @@ msgstr ""
 msgid "Encryption Key Status"
 msgstr ""
 
-#: lib/medoru_web/live/messages_live/show.ex:1383
+#: lib/medoru_web/live/messages_live/show.ex:1420
 #, elixir-autogen, elixir-format
 msgid "Encryption has been reset. Old messages cannot be decrypted, but you can now send new messages."
 msgstr ""
@@ -13499,8 +13500,8 @@ msgstr ""
 msgid "Failed to delete grammar point."
 msgstr ""
 
-#: lib/medoru_web/live/classroom_live/show.ex:1184
-#: lib/medoru_web/live/messages_live/show.ex:1267
+#: lib/medoru_web/live/classroom_live/show.ex:1218
+#: lib/medoru_web/live/messages_live/show.ex:1304
 #, elixir-autogen, elixir-format, fuzzy
 msgid "Failed to delete message."
 msgstr ""
@@ -13515,20 +13516,20 @@ msgstr ""
 msgid "Failed to delete user."
 msgstr ""
 
-#: lib/medoru_web/live/classroom_live/show.ex:1174
-#: lib/medoru_web/live/messages_live/show.ex:1349
+#: lib/medoru_web/live/classroom_live/show.ex:1208
+#: lib/medoru_web/live/messages_live/show.ex:1386
 #, elixir-autogen, elixir-format, fuzzy
 msgid "Failed to edit message."
 msgstr ""
 
-#: lib/medoru_web/live/classroom_live/show.ex:619
-#: lib/medoru_web/live/messages_live/show.ex:1024
+#: lib/medoru_web/live/classroom_live/show.ex:613
+#: lib/medoru_web/live/messages_live/show.ex:1061
 #, elixir-autogen, elixir-format, fuzzy
 msgid "Failed to process image."
 msgstr ""
 
-#: lib/medoru_web/live/classroom_live/show.ex:547
-#: lib/medoru_web/live/messages_live/show.ex:941
+#: lib/medoru_web/live/classroom_live/show.ex:541
+#: lib/medoru_web/live/messages_live/show.ex:978
 #, elixir-autogen, elixir-format, fuzzy
 msgid "Failed to process voice message."
 msgstr ""
@@ -13538,31 +13539,31 @@ msgstr ""
 msgid "Failed to restore user."
 msgstr ""
 
-#: lib/medoru_web/live/classroom_live/show.ex:657
-#: lib/medoru_web/live/messages_live/show.ex:1071
+#: lib/medoru_web/live/classroom_live/show.ex:651
+#: lib/medoru_web/live/messages_live/show.ex:1108
 #, elixir-autogen, elixir-format, fuzzy
 msgid "Failed to send file."
 msgstr ""
 
-#: lib/medoru_web/live/classroom_live/show.ex:614
-#: lib/medoru_web/live/messages_live/show.ex:1019
+#: lib/medoru_web/live/classroom_live/show.ex:608
+#: lib/medoru_web/live/messages_live/show.ex:1056
 #, elixir-autogen, elixir-format, fuzzy
 msgid "Failed to send image."
 msgstr ""
 
-#: lib/medoru_web/live/classroom_live/show.ex:543
-#: lib/medoru_web/live/messages_live/show.ex:937
+#: lib/medoru_web/live/classroom_live/show.ex:537
+#: lib/medoru_web/live/messages_live/show.ex:974
 #, elixir-autogen, elixir-format, fuzzy
 msgid "Failed to send voice message."
 msgstr ""
 
-#: lib/medoru_web/live/messages_live/show.ex:1448
+#: lib/medoru_web/live/messages_live/show.ex:1485
 #, elixir-autogen, elixir-format
 msgid "Failed to store re-encrypted key."
 msgstr ""
 
-#: lib/medoru_web/live/classroom_live/show.ex:1034
-#: lib/medoru_web/live/messages_live/show.ex:1174
+#: lib/medoru_web/live/classroom_live/show.ex:1068
+#: lib/medoru_web/live/messages_live/show.ex:1211
 #, elixir-autogen, elixir-format, fuzzy
 msgid "Failed to toggle reaction."
 msgstr ""
@@ -13587,14 +13588,14 @@ msgstr ""
 msgid "February"
 msgstr ""
 
-#: lib/medoru/ai/chat_assistant.ex:392
+#: lib/medoru/ai/chat_assistant.ex:433
 #: lib/medoru_web/live/settings_live/profile/profile.html.heex:241
 #: lib/medoru_web/live/user_live/show.ex:403
 #, elixir-autogen, elixir-format
 msgid "Female"
 msgstr ""
 
-#: lib/medoru_web/live/classroom_live/show.ex:2785
+#: lib/medoru_web/live/classroom_live/show.ex:2822
 #: lib/medoru_web/live/messages_live/show.html.heex:526
 #, elixir-autogen, elixir-format
 msgid "File"
@@ -13753,20 +13754,20 @@ msgstr ""
 msgid "Hunt for kanji containing"
 msgstr ""
 
-#: lib/medoru_web/live/messages_live/show.html.heex:859
+#: lib/medoru_web/live/messages_live/show.html.heex:870
 #, elixir-autogen, elixir-format
 msgid "If no one is online to provide the key, you can reset encryption to start fresh. Old messages will remain unreadable."
 msgstr ""
 
 #: lib/medoru_web/components/chat_media_folder.ex:123
-#: lib/medoru_web/live/classroom_live/show.ex:3768
-#: lib/medoru_web/live/messages_live/show.ex:2215
+#: lib/medoru_web/live/classroom_live/show.ex:3833
+#: lib/medoru_web/live/messages_live/show.ex:2269
 #, elixir-autogen, elixir-format
 msgid "Image"
 msgstr ""
 
-#: lib/medoru_web/live/classroom_live/show.ex:595
-#: lib/medoru_web/live/messages_live/show.ex:991
+#: lib/medoru_web/live/classroom_live/show.ex:589
+#: lib/medoru_web/live/messages_live/show.ex:1028
 #, elixir-autogen, elixir-format
 msgid "Image is too large. Maximum size is 5MB."
 msgstr ""
@@ -13786,8 +13787,8 @@ msgstr ""
 msgid "Important"
 msgstr ""
 
-#: lib/medoru_web/live/classroom_live/show.ex:572
-#: lib/medoru_web/live/messages_live/show.ex:967
+#: lib/medoru_web/live/classroom_live/show.ex:566
+#: lib/medoru_web/live/messages_live/show.ex:1004
 #, elixir-autogen, elixir-format
 msgid "Invalid image format. Only JPEG, PNG, GIF, and WebP are supported."
 msgstr ""
@@ -13797,12 +13798,12 @@ msgstr ""
 msgid "Invalid post ID."
 msgstr ""
 
-#: lib/medoru_web/live/messages_live/show.ex:699
+#: lib/medoru_web/live/messages_live/show.ex:736
 #, elixir-autogen, elixir-format
 msgid "Invitation sent. You'll be able to chat once they set up encryption."
 msgstr ""
 
-#: lib/medoru_web/live/messages_live/show.html.heex:854
+#: lib/medoru_web/live/messages_live/show.html.heex:865
 #, elixir-autogen, elixir-format
 msgid "It looks like you're using a new device or browser. You can't decrypt old messages without your original encryption key."
 msgstr ""
@@ -13933,7 +13934,7 @@ msgstr ""
 msgid "Load more"
 msgstr ""
 
-#: lib/medoru_web/live/classroom_live/show.ex:2501
+#: lib/medoru_web/live/classroom_live/show.ex:2538
 #: lib/medoru_web/live/messages_live/show.html.heex:220
 #, elixir-autogen, elixir-format
 msgid "Load more messages"
@@ -13953,7 +13954,7 @@ msgstr ""
 msgid "Lv. %{level}"
 msgstr ""
 
-#: lib/medoru/ai/chat_assistant.ex:391
+#: lib/medoru/ai/chat_assistant.ex:432
 #: lib/medoru_web/live/settings_live/profile/profile.html.heex:238
 #: lib/medoru_web/live/user_live/show.ex:402
 #, elixir-autogen, elixir-format
@@ -14088,8 +14089,8 @@ msgstr ""
 msgid "Medium grid"
 msgstr ""
 
-#: lib/medoru_web/live/classroom_live/show.ex:1171
-#: lib/medoru_web/live/messages_live/show.ex:1346
+#: lib/medoru_web/live/classroom_live/show.ex:1205
+#: lib/medoru_web/live/messages_live/show.ex:1383
 #, elixir-autogen, elixir-format
 msgid "Message can only be edited within 15 minutes."
 msgstr ""
@@ -14175,7 +14176,7 @@ msgstr ""
 msgid "No kanji found this round"
 msgstr ""
 
-#: lib/medoru_web/live/messages_live/show.ex:657
+#: lib/medoru_web/live/messages_live/show.ex:694
 #, elixir-autogen, elixir-format
 msgid "No one else is online right now. We'll keep trying when someone comes online, or you can reset encryption below."
 msgstr ""
@@ -14481,14 +14482,14 @@ msgstr ""
 msgid "Radical: %{character}"
 msgstr ""
 
-#: lib/medoru_web/live/classroom_live/show.ex:2834
+#: lib/medoru_web/live/classroom_live/show.ex:2871
 #: lib/medoru_web/live/messages_live/show.html.heex:587
 #, elixir-autogen, elixir-format, fuzzy
 msgid "React"
 msgstr ""
 
-#: lib/medoru_web/live/classroom_live/show.ex:2989
-#: lib/medoru_web/live/messages_live/show.html.heex:743
+#: lib/medoru_web/live/classroom_live/show.ex:3037
+#: lib/medoru_web/live/messages_live/show.html.heex:754
 #, elixir-autogen, elixir-format, fuzzy
 msgid "Read"
 msgstr ""
@@ -14506,7 +14507,7 @@ msgstr ""
 msgid "Replying to %{name}"
 msgstr ""
 
-#: lib/medoru_web/live/messages_live/show.html.heex:869
+#: lib/medoru_web/live/messages_live/show.html.heex:880
 #, elixir-autogen, elixir-format
 msgid "Request key from others"
 msgstr ""
@@ -14521,12 +14522,12 @@ msgstr ""
 msgid "Reset Daily Challenges"
 msgstr ""
 
-#: lib/medoru_web/live/messages_live/show.html.heex:881
+#: lib/medoru_web/live/messages_live/show.html.heex:892
 #, elixir-autogen, elixir-format
 msgid "Reset encryption"
 msgstr ""
 
-#: lib/medoru_web/live/messages_live/show.html.heex:874
+#: lib/medoru_web/live/messages_live/show.html.heex:885
 #, elixir-autogen, elixir-format
 msgid "Reset encryption? Old messages will remain unreadable, but you'll be able to send new messages."
 msgstr ""
@@ -14564,12 +14565,12 @@ msgstr ""
 msgid "Search tag name..."
 msgstr ""
 
-#: lib/medoru_web/live/classroom_live/show.ex:3208
-#: lib/medoru_web/live/classroom_live/show.ex:3223
-#: lib/medoru_web/live/messages_live/show.html.heex:1018
-#: lib/medoru_web/live/messages_live/show.html.heex:1033
-#: lib/medoru_web/live/messages_live/show.html.heex:1239
-#: lib/medoru_web/live/messages_live/show.html.heex:1256
+#: lib/medoru_web/live/classroom_live/show.ex:3256
+#: lib/medoru_web/live/classroom_live/show.ex:3271
+#: lib/medoru_web/live/messages_live/show.html.heex:1029
+#: lib/medoru_web/live/messages_live/show.html.heex:1044
+#: lib/medoru_web/live/messages_live/show.html.heex:1250
+#: lib/medoru_web/live/messages_live/show.html.heex:1267
 #, elixir-autogen, elixir-format
 msgid "Select microphone"
 msgstr ""
@@ -14585,20 +14586,20 @@ msgstr ""
 msgid "Select up to %{max} kanji to practice writing. Your known score will be updated."
 msgstr ""
 
-#: lib/medoru_web/live/messages_live/show.html.heex:1100
+#: lib/medoru_web/live/messages_live/show.html.heex:1111
 #, elixir-autogen, elixir-format
 msgid "Send chat invitation"
 msgstr ""
 
-#: lib/medoru_web/live/classroom_live/show.ex:3232
-#: lib/medoru_web/live/messages_live/show.html.heex:1042
-#: lib/medoru_web/live/messages_live/show.html.heex:1265
+#: lib/medoru_web/live/classroom_live/show.ex:3280
+#: lib/medoru_web/live/messages_live/show.html.heex:1053
+#: lib/medoru_web/live/messages_live/show.html.heex:1276
 #, elixir-autogen, elixir-format, fuzzy
 msgid "Send file"
 msgstr ""
 
-#: lib/medoru_web/live/classroom_live/show.ex:2994
-#: lib/medoru_web/live/messages_live/show.html.heex:748
+#: lib/medoru_web/live/classroom_live/show.ex:3042
+#: lib/medoru_web/live/messages_live/show.html.heex:759
 #, elixir-autogen, elixir-format, fuzzy
 msgid "Sent"
 msgstr ""
@@ -14681,7 +14682,7 @@ msgstr ""
 msgid "Soft-deleting this user will prevent them from logging in. Their data will be preserved."
 msgstr ""
 
-#: lib/medoru_web/live/messages_live/show.ex:681
+#: lib/medoru_web/live/messages_live/show.ex:718
 #, elixir-autogen, elixir-format
 msgid "Someone"
 msgstr ""
@@ -14738,16 +14739,16 @@ msgstr ""
 msgid "The classroom chat could not be found. It should be created automatically when the classroom is created."
 msgstr ""
 
-#: lib/medoru_web/live/classroom_live/show.ex:3265
+#: lib/medoru_web/live/classroom_live/show.ex:3313
 #, elixir-autogen, elixir-format
 msgid "The classroom chat could not be loaded. Please try again later."
 msgstr ""
 
-#: lib/medoru_web/live/classroom_live/show.ex:2551
-#: lib/medoru_web/live/classroom_live/show.ex:2648
-#: lib/medoru_web/live/classroom_live/show.ex:3039
-#: lib/medoru_web/live/classroom_live/show.ex:3764
-#: lib/medoru_web/live/messages_live/show.ex:2211
+#: lib/medoru_web/live/classroom_live/show.ex:2588
+#: lib/medoru_web/live/classroom_live/show.ex:2685
+#: lib/medoru_web/live/classroom_live/show.ex:3087
+#: lib/medoru_web/live/classroom_live/show.ex:3829
+#: lib/medoru_web/live/messages_live/show.ex:2265
 #: lib/medoru_web/live/messages_live/show.html.heex:377
 #, elixir-autogen, elixir-format
 msgid "This message was deleted"
@@ -14949,15 +14950,15 @@ msgid "View post"
 msgstr ""
 
 #: lib/medoru_web/components/chat_media_folder.ex:154
-#: lib/medoru_web/live/classroom_live/show.ex:3200
-#: lib/medoru_web/live/messages_live/show.html.heex:1010
-#: lib/medoru_web/live/messages_live/show.html.heex:1231
+#: lib/medoru_web/live/classroom_live/show.ex:3248
+#: lib/medoru_web/live/messages_live/show.html.heex:1021
+#: lib/medoru_web/live/messages_live/show.html.heex:1242
 #: lib/medoru_web/live/user_white_board_live.ex:216
 #, elixir-autogen, elixir-format
 msgid "Voice message"
 msgstr ""
 
-#: lib/medoru_web/live/messages_live/show.html.heex:1070
+#: lib/medoru_web/live/messages_live/show.html.heex:1081
 #, elixir-autogen, elixir-format
 msgid "Waiting for another participant to provide the encryption key..."
 msgstr ""
@@ -15077,23 +15078,23 @@ msgstr ""
 msgid "Yes, Mark Everything"
 msgstr ""
 
-#: lib/medoru_web/live/messages_live/show.ex:1264
+#: lib/medoru_web/live/messages_live/show.ex:1301
 #, elixir-autogen, elixir-format, fuzzy
 msgid "You can only delete your own messages."
 msgstr ""
 
-#: lib/medoru_web/live/classroom_live/show.ex:1167
-#: lib/medoru_web/live/messages_live/show.ex:1342
+#: lib/medoru_web/live/classroom_live/show.ex:1201
+#: lib/medoru_web/live/messages_live/show.ex:1379
 #, elixir-autogen, elixir-format, fuzzy
 msgid "You can only edit your own messages."
 msgstr ""
 
-#: lib/medoru_web/live/messages_live/show.ex:1290
+#: lib/medoru_web/live/messages_live/show.ex:1327
 #, elixir-autogen, elixir-format, fuzzy
 msgid "You can only leave group conversations."
 msgstr ""
 
-#: lib/medoru_web/live/messages_live/show.html.heex:1073
+#: lib/medoru_web/live/messages_live/show.html.heex:1084
 #, elixir-autogen, elixir-format
 msgid "You can still read new messages once someone comes online."
 msgstr ""
@@ -15201,8 +15202,8 @@ msgstr ""
 msgid "e.g., te-form"
 msgstr ""
 
-#: lib/medoru_web/live/classroom_live/show.ex:2985
-#: lib/medoru_web/live/messages_live/show.html.heex:739
+#: lib/medoru_web/live/classroom_live/show.ex:3033
+#: lib/medoru_web/live/messages_live/show.html.heex:750
 #, elixir-autogen, elixir-format
 msgid "edited"
 msgstr ""
@@ -15305,34 +15306,34 @@ msgstr ""
 msgid "timeout"
 msgstr ""
 
-#: lib/medoru_web/live/classroom_live/show.ex:2555
-#: lib/medoru_web/live/classroom_live/show.ex:3043
+#: lib/medoru_web/live/classroom_live/show.ex:2592
+#: lib/medoru_web/live/classroom_live/show.ex:3091
 #: lib/medoru_web/live/messages_live/show.html.heex:266
-#: lib/medoru_web/live/messages_live/show.html.heex:796
+#: lib/medoru_web/live/messages_live/show.html.heex:807
 #, elixir-autogen, elixir-format
 msgid "🎤 Voice message"
 msgstr ""
 
-#: lib/medoru_web/live/classroom_live/show.ex:2561
-#: lib/medoru_web/live/classroom_live/show.ex:3049
+#: lib/medoru_web/live/classroom_live/show.ex:2598
+#: lib/medoru_web/live/classroom_live/show.ex:3097
 #: lib/medoru_web/live/messages_live/show.html.heex:272
-#: lib/medoru_web/live/messages_live/show.html.heex:802
+#: lib/medoru_web/live/messages_live/show.html.heex:813
 #, elixir-autogen, elixir-format
 msgid "📎 File"
 msgstr ""
 
-#: lib/medoru_web/live/classroom_live/show.ex:2553
-#: lib/medoru_web/live/classroom_live/show.ex:3041
+#: lib/medoru_web/live/classroom_live/show.ex:2590
+#: lib/medoru_web/live/classroom_live/show.ex:3089
 #: lib/medoru_web/live/messages_live/show.html.heex:264
-#: lib/medoru_web/live/messages_live/show.html.heex:794
+#: lib/medoru_web/live/messages_live/show.html.heex:805
 #, elixir-autogen, elixir-format, fuzzy
 msgid "📷 Image"
 msgstr ""
 
-#: lib/medoru_web/live/classroom_live/show.ex:2557
-#: lib/medoru_web/live/classroom_live/show.ex:3045
+#: lib/medoru_web/live/classroom_live/show.ex:2594
+#: lib/medoru_web/live/classroom_live/show.ex:3093
 #: lib/medoru_web/live/messages_live/show.html.heex:268
-#: lib/medoru_web/live/messages_live/show.html.heex:798
+#: lib/medoru_web/live/messages_live/show.html.heex:809
 #, elixir-autogen, elixir-format
 msgid "🔊 Audio"
 msgstr ""
@@ -15364,8 +15365,8 @@ msgstr ""
 msgid "From Grammar Definition"
 msgstr ""
 
-#: lib/medoru_web/live/classroom_live/show.ex:488
-#: lib/medoru_web/live/messages_live/show.ex:752
+#: lib/medoru_web/live/classroom_live/show.ex:482
+#: lib/medoru_web/live/messages_live/show.ex:789
 #, elixir-autogen, elixir-format, fuzzy
 msgid "Invalid command or not found. Usage: /kanji <single kanji>, /k <single kanji>, \\kanji <single kanji>, \\k <single kanji>, /word <word>, /w <word>, \\word <word>, \\w <word>, /grammar <pattern>, /g <pattern>, \\grammar <pattern>, or \\g <pattern>"
 msgstr ""
@@ -15680,9 +15681,9 @@ msgstr ""
 msgid "Deselect All"
 msgstr ""
 
-#: lib/medoru_web/live/classroom_live/show.ex:2762
-#: lib/medoru_web/live/classroom_live/show.ex:3780
-#: lib/medoru_web/live/messages_live/show.ex:2227
+#: lib/medoru_web/live/classroom_live/show.ex:2799
+#: lib/medoru_web/live/classroom_live/show.ex:3845
+#: lib/medoru_web/live/messages_live/show.ex:2281
 #: lib/medoru_web/live/messages_live/show.html.heex:491
 #, elixir-autogen, elixir-format, fuzzy
 msgid "Download video"
@@ -16128,10 +16129,10 @@ msgstr ""
 msgid "e.g., 山田さんは学生です。"
 msgstr ""
 
-#: lib/medoru_web/live/classroom_live/show.ex:2559
-#: lib/medoru_web/live/classroom_live/show.ex:3047
+#: lib/medoru_web/live/classroom_live/show.ex:2596
+#: lib/medoru_web/live/classroom_live/show.ex:3095
 #: lib/medoru_web/live/messages_live/show.html.heex:270
-#: lib/medoru_web/live/messages_live/show.html.heex:800
+#: lib/medoru_web/live/messages_live/show.html.heex:811
 #, elixir-autogen, elixir-format
 msgid "🎬 Video"
 msgstr ""
@@ -17148,7 +17149,7 @@ msgstr ""
 msgid "Add relation manually"
 msgstr ""
 
-#: lib/medoru_web/live/word_set_live/flashcards.ex:42
+#: lib/medoru_web/live/word_set_live/flashcards.ex:38
 #: lib/medoru_web/live/word_set_live/show.ex:194
 #: lib/medoru_web/live/word_set_live/show.ex:226
 #, elixir-autogen, elixir-format
@@ -17330,7 +17331,7 @@ msgstr ""
 msgid "Selected word ID: %{id}"
 msgstr ""
 
-#: lib/medoru_web/components/chat_ai_components.ex:93
+#: lib/medoru_web/components/chat_ai_components.ex:117
 #: lib/medoru_web/live/word_book_live/show.ex:362
 #: lib/medoru_web/live/word_set_live/show.ex:993
 #, elixir-autogen, elixir-format, fuzzy
@@ -17522,7 +17523,7 @@ msgid "Load more media"
 msgstr "Load more media"
 
 #: lib/medoru_web/components/chat_media_folder.ex:44
-#: lib/medoru_web/live/classroom_live/show.ex:2416
+#: lib/medoru_web/live/classroom_live/show.ex:2452
 #: lib/medoru_web/live/messages_live/show.html.heex:114
 #, elixir-autogen, elixir-format
 msgid "Media"
@@ -17652,7 +17653,7 @@ msgstr ""
 msgid "Close book"
 msgstr ""
 
-#: lib/medoru_web/live/classroom_live/show.ex:2288
+#: lib/medoru_web/live/classroom_live/show.ex:2323
 #: lib/medoru_web/live/teacher/classroom_live/show.ex:1115
 #: lib/medoru_web/live/teacher/radical_hunt_game_live/show.html.heex:49
 #: lib/medoru_web/live/teacher/radical_hunt_game_live/show.html.heex:49
@@ -17807,8 +17808,8 @@ msgstr ""
 msgid "Failed to delete word book."
 msgstr ""
 
-#: lib/medoru_web/live/classroom_live/show.ex:1265
-#: lib/medoru_web/live/messages_live/show.ex:1482
+#: lib/medoru_web/live/classroom_live/show.ex:1299
+#: lib/medoru_web/live/messages_live/show.ex:1519
 #, elixir-autogen, elixir-format, fuzzy
 msgid "Failed to load more media."
 msgstr ""
@@ -18224,8 +18225,8 @@ msgstr ""
 msgid "Category (optional)"
 msgstr ""
 
-#: lib/medoru_web/live/classroom_live/show.ex:809
-#: lib/medoru_web/live/messages_live/show.ex:403
+#: lib/medoru_web/live/classroom_live/show.ex:803
+#: lib/medoru_web/live/messages_live/show.ex:400
 #, elixir-autogen, elixir-format
 msgid "Copied to main dictionary."
 msgstr ""
@@ -18242,8 +18243,8 @@ msgid "Delete this entry?"
 msgstr ""
 
 #: lib/medoru_web/components/chat_dictionary_components.ex:56
-#: lib/medoru_web/live/classroom_live/show.ex:2430
-#: lib/medoru_web/live/classroom_live/show.ex:2914
+#: lib/medoru_web/live/classroom_live/show.ex:2466
+#: lib/medoru_web/live/classroom_live/show.ex:2951
 #: lib/medoru_web/live/messages_live/show.html.heex:128
 #: lib/medoru_web/live/messages_live/show.html.heex:667
 #, elixir-autogen, elixir-format
@@ -18271,14 +18272,14 @@ msgstr ""
 msgid "Entry deleted."
 msgstr ""
 
-#: lib/medoru_web/live/classroom_live/show.ex:785
-#: lib/medoru_web/live/classroom_live/show.ex:799
-#: lib/medoru_web/live/classroom_live/show.ex:813
-#: lib/medoru_web/live/classroom_live/show.ex:898
-#: lib/medoru_web/live/messages_live/show.ex:379
-#: lib/medoru_web/live/messages_live/show.ex:393
-#: lib/medoru_web/live/messages_live/show.ex:407
-#: lib/medoru_web/live/messages_live/show.ex:566
+#: lib/medoru_web/live/classroom_live/show.ex:779
+#: lib/medoru_web/live/classroom_live/show.ex:793
+#: lib/medoru_web/live/classroom_live/show.ex:807
+#: lib/medoru_web/live/classroom_live/show.ex:892
+#: lib/medoru_web/live/messages_live/show.ex:376
+#: lib/medoru_web/live/messages_live/show.ex:390
+#: lib/medoru_web/live/messages_live/show.ex:404
+#: lib/medoru_web/live/messages_live/show.ex:603
 #: lib/medoru_web/live/word_dictionary_live/index.ex:118
 #: lib/medoru_web/live/word_dictionary_live/index.ex:132
 #: lib/medoru_web/live/word_dictionary_live/index.ex:144
@@ -18292,8 +18293,8 @@ msgstr ""
 msgid "Entry updated."
 msgstr ""
 
-#: lib/medoru_web/live/classroom_live/show.ex:691
-#: lib/medoru_web/live/messages_live/show.ex:285
+#: lib/medoru_web/live/classroom_live/show.ex:685
+#: lib/medoru_web/live/messages_live/show.ex:282
 #, elixir-autogen, elixir-format, fuzzy
 msgid "Failed to update dictionary setting."
 msgstr ""
@@ -18367,8 +18368,8 @@ msgstr ""
 msgid "Relation"
 msgstr ""
 
-#: lib/medoru_web/live/classroom_live/show.ex:878
-#: lib/medoru_web/live/messages_live/show.ex:472
+#: lib/medoru_web/live/classroom_live/show.ex:872
+#: lib/medoru_web/live/messages_live/show.ex:469
 #: lib/medoru_web/live/user_live/show.ex:257
 #, elixir-autogen, elixir-format, fuzzy
 msgid "Relation saved."
@@ -18502,13 +18503,15 @@ msgstr ""
 msgid "A memory game already exists for this set."
 msgstr ""
 
-#: lib/medoru_web/live/classroom_live/show.ex:930
+#: lib/medoru_web/live/classroom_live/show.ex:927
+#: lib/medoru_web/live/classroom_live/show.ex:959
 #: lib/medoru_web/live/messages_live/show.ex:506
+#: lib/medoru_web/live/messages_live/show.ex:538
 #, elixir-autogen, elixir-format
 msgid "AI assistant failed: %{message}"
 msgstr ""
 
-#: lib/medoru_web/components/chat_ai_components.ex:32
+#: lib/medoru_web/components/chat_ai_components.ex:37
 #, elixir-autogen, elixir-format
 msgid "AI suggestion"
 msgstr ""
@@ -18703,8 +18706,8 @@ msgstr ""
 msgid "Match word pairs and type their meanings to collect them."
 msgstr ""
 
-#: lib/medoru/ai/chat_assistant.ex:302
-#: lib/medoru/ai/chat_assistant.ex:309
+#: lib/medoru/ai/chat_assistant.ex:343
+#: lib/medoru/ai/chat_assistant.ex:350
 #, elixir-autogen, elixir-format, fuzzy
 msgid "Me"
 msgstr ""
@@ -18803,6 +18806,7 @@ msgid "Open classroom"
 msgstr ""
 
 #: lib/medoru/ai/chat_assistant.ex:59
+#: lib/medoru/ai/chat_assistant.ex:108
 #, elixir-autogen, elixir-format
 msgid "OpenAI API key is not configured."
 msgstr ""
@@ -18866,7 +18870,7 @@ msgstr ""
 msgid "Required for pattern entries. For text entries the pattern is optional and shown for display only — it is never used for validation."
 msgstr ""
 
-#: lib/medoru_web/components/chat_ai_components.ex:48
+#: lib/medoru_web/components/chat_ai_components.ex:54
 #, elixir-autogen, elixir-format
 msgid "Response"
 msgstr ""
@@ -18984,7 +18988,7 @@ msgstr[1] "cards"
 msgid "pairs"
 msgstr ""
 
-#: lib/medoru/ai/chat_assistant.ex:341
+#: lib/medoru/ai/chat_assistant.ex:382
 #, elixir-autogen, elixir-format, fuzzy
 msgid "unknown"
 msgstr ""
@@ -20017,7 +20021,7 @@ msgstr ""
 msgid "All pairs matched!"
 msgstr ""
 
-#: lib/medoru_web/live/word_set_live/flashcards.ex:69
+#: lib/medoru_web/live/word_set_live/flashcards.ex:65
 #, elixir-autogen, elixir-format
 msgid "Click, Enter or → to flip and continue · ← or Backspace to go back"
 msgstr ""
@@ -20053,7 +20057,7 @@ msgstr ""
 msgid "Failed to save step."
 msgstr ""
 
-#: lib/medoru_web/live/word_set_live/flashcards.ex:47
+#: lib/medoru_web/live/word_set_live/flashcards.ex:43
 #: lib/medoru_web/live/word_set_live/show.ex:684
 #, elixir-autogen, elixir-format
 msgid "Flashcards"
@@ -20142,3 +20146,24 @@ msgstr ""
 #, elixir-autogen, elixir-format, fuzzy
 msgid "Your answer %{label}"
 msgstr ""
+
+#: lib/medoru_web/live/classroom_live/show.ex:2961
+#: lib/medoru_web/live/messages_live/show.html.heex:677
+#, elixir-autogen, elixir-format
+msgid "Explain"
+msgstr "Explain"
+
+#: lib/medoru_web/components/chat_ai_components.ex:37
+#, elixir-autogen, elixir-format
+msgid "Message explanation"
+msgstr "Message explanation"
+
+#: lib/medoru/ai/chat_assistant.ex:105
+#, elixir-autogen, elixir-format
+msgid "Nothing to explain."
+msgstr "Nothing to explain."
+
+#: lib/medoru_web/components/chat_ai_components.ex:92
+#, elixir-autogen, elixir-format
+msgid "Replace with translation"
+msgstr "Replace with translation"

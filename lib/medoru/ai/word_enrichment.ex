@@ -6,11 +6,10 @@ defmodule Medoru.AI.WordEnrichment do
   readings, examples, and translations. Meanings and examples are returned with
   multiple values separated by " / ".
 
-  The TTS function generates MP3 pronunciation audio using OpenAI's speech API.
+  The TTS function generates MP3 pronunciation audio using OpenAI's gpt-audio-1.5 model.
   """
 
   @openai_chat_url "https://api.openai.com/v1/chat/completions"
-  @openai_tts_url "https://api.openai.com/v1/audio/speech"
   @openai_image_url "https://api.openai.com/v1/images/generations"
 
   @tts_vibe_prompt """
@@ -168,14 +167,14 @@ defmodule Medoru.AI.WordEnrichment do
   end
 
   @doc """
-  Generates pronunciation audio for a word using OpenAI's TTS API.
+  Generates pronunciation audio for a word using OpenAI's gpt-audio-1.5 model.
 
   ## Options
 
     * `:text` - The text to speak. Defaults to the word_text.
-    * `:voice` - OpenAI voice to use. Defaults to the configured voice or "nova".
-    * `:speed` - Speech speed (0.25 to 4.0). Defaults to the configured speed or 0.9.
-    * `:model` - TTS model to use. Defaults to the configured TTS model or "tts-1-hd".
+    * `:voice` - OpenAI voice to use. Defaults to the configured voice or "shimmer".
+    * `:speed` - Speaking pace guidance included in the prompt. Defaults to the configured speed or 0.9.
+    * `:model` - Audio model to use. Defaults to the configured TTS model or "gpt-audio-1.5".
     * `:req_opts` - Extra options passed to `Req.post` (useful for testing).
 
   ## Returns
@@ -310,13 +309,23 @@ defmodule Medoru.AI.WordEnrichment do
   end
 
   defp call_tts(text, model, voice, speed, instructions, api_key, req_opts) do
+    system_prompt = """
+    You are a text-to-speech engine. Read the user's text aloud verbatim — exactly as written, with no additions, omissions, explanations, or commentary.
+
+    #{instructions}
+
+    Speaking pace: slow, deliberate, and clear (around #{speed}x normal speed).
+    """
+
     body = %{
       model: model,
-      input: text,
-      voice: voice,
-      response_format: "mp3",
-      speed: speed,
-      instructions: instructions
+      modalities: ["text", "audio"],
+      audio: %{voice: voice, format: "mp3"},
+      messages: [
+        %{role: "system", content: String.trim(system_prompt)},
+        %{role: "user", content: text}
+      ],
+      max_completion_tokens: 1024
     }
 
     opts =
@@ -326,13 +335,9 @@ defmodule Medoru.AI.WordEnrichment do
         receive_timeout: 60_000
       ] ++ req_opts
 
-    case Req.post(@openai_tts_url, opts) do
-      {:ok, %{status: 200, body: audio_data}} when is_binary(audio_data) ->
-        {:ok, audio_data}
-
-      {:ok, %{status: 200, body: body}} ->
-        # Req might wrap the body in an io_list or other format
-        {:ok, IO.iodata_to_binary(body)}
+    case Req.post(@openai_chat_url, opts) do
+      {:ok, %{status: 200, body: response_body}} ->
+        decode_tts_response(response_body)
 
       {:ok, %{status: status, body: response_body}} when is_map(response_body) ->
         error_message =
@@ -349,12 +354,25 @@ defmodule Medoru.AI.WordEnrichment do
     end
   end
 
+  defp decode_tts_response(body) do
+    case get_in(body, ["choices", Access.at(0), "message", "audio", "data"]) do
+      data when is_binary(data) and data != "" ->
+        case Base.decode64(data) do
+          {:ok, audio_data} -> {:ok, audio_data}
+          :error -> {:error, "OpenAI TTS returned invalid audio data"}
+        end
+
+      _ ->
+        {:error, "OpenAI TTS returned no audio data"}
+    end
+  end
+
   defp default_model do
     Application.get_env(:medoru, :openai_model, "gpt-4o-mini")
   end
 
   defp default_tts_model do
-    Application.get_env(:medoru, :openai_tts_model, "gpt-4o-mini-tts")
+    Application.get_env(:medoru, :openai_tts_model, "gpt-audio-1.5")
   end
 
   defp default_tts_voice do

@@ -376,4 +376,248 @@ defmodule Medoru.AI.ChatAssistantTest do
                )
     end
   end
+
+  describe "explain_message/3" do
+    test "returns translation and detailed explanation for Japanese in current locale" do
+      user = user_fixture_with_registration(%{learning_language: "japanese"})
+      original_locale = Gettext.get_locale(MedoruWeb.Gettext)
+      Gettext.put_locale(MedoruWeb.Gettext, "bg")
+      on_exit(fn -> Gettext.put_locale(MedoruWeb.Gettext, original_locale) end)
+
+      Req.Test.stub(ChatAssistant, fn conn ->
+        {:ok, body, _conn} = Plug.Conn.read_body(conn)
+        decoded = Jason.decode!(body)
+        [system_msg, user_msg] = decoded["messages"]
+
+        assert system_msg["content"] =~ "Target language to explain: Japanese"
+        assert system_msg["content"] =~ "Bulgarian"
+        assert system_msg["content"] =~ "grammar"
+        assert user_msg["content"] == "お先に失礼します"
+
+        Req.Test.json(conn, %{
+          "choices" => [
+            %{
+              "message" => %{
+                "content" =>
+                  Jason.encode!(%{
+                    "translation" => "Извинявам се, че си тръгвам преди теб",
+                    "explanation" => "Вежлива израз за напускане на офиса преди колегите."
+                  })
+              }
+            }
+          ]
+        })
+      end)
+
+      assert {:ok,
+              %{translation: "Извинявам се, че си тръгвам преди теб", explanation: explanation}} =
+               ChatAssistant.explain_message(user, "お先に失礼します",
+                 req_opts: [plug: {Req.Test, ChatAssistant}]
+               )
+
+      assert explanation =~ "Вежлива"
+    end
+
+    test "targets English for English learners with English explanation in en locale" do
+      {:ok, user} =
+        user_fixture_with_registration()
+        |> Medoru.Accounts.update_learning_language(%{learning_language: "english"})
+
+      original_locale = Gettext.get_locale(MedoruWeb.Gettext)
+      Gettext.put_locale(MedoruWeb.Gettext, "en")
+      on_exit(fn -> Gettext.put_locale(MedoruWeb.Gettext, original_locale) end)
+
+      Req.Test.stub(ChatAssistant, fn conn ->
+        {:ok, body, _conn} = Plug.Conn.read_body(conn)
+        decoded = Jason.decode!(body)
+        [system_msg, _user_msg] = decoded["messages"]
+
+        assert system_msg["content"] =~ "Target language to explain: English"
+        assert system_msg["content"] =~ "written in English"
+
+        Req.Test.json(conn, %{
+          "choices" => [
+            %{
+              "message" => %{
+                "content" =>
+                  Jason.encode!(%{
+                    "translation" => "I'm looking forward to seeing you.",
+                    "explanation" => "Present continuous for a planned future meeting."
+                  })
+              }
+            }
+          ]
+        })
+      end)
+
+      assert {:ok, %{translation: "I'm looking forward to seeing you."}} =
+               ChatAssistant.explain_message(user, "楽しみにしています",
+                 req_opts: [plug: {Req.Test, ChatAssistant}]
+               )
+    end
+
+    test "targets Bulgarian for Bulgarian learners with Japanese explanation in ja locale" do
+      {:ok, user} =
+        user_fixture_with_registration()
+        |> Medoru.Accounts.update_learning_language(%{learning_language: "bulgarian"})
+
+      original_locale = Gettext.get_locale(MedoruWeb.Gettext)
+      Gettext.put_locale(MedoruWeb.Gettext, "ja")
+      on_exit(fn -> Gettext.put_locale(MedoruWeb.Gettext, original_locale) end)
+
+      Req.Test.stub(ChatAssistant, fn conn ->
+        {:ok, body, _conn} = Plug.Conn.read_body(conn)
+        decoded = Jason.decode!(body)
+        [system_msg, _user_msg] = decoded["messages"]
+
+        assert system_msg["content"] =~ "Target language to explain: Bulgarian"
+        assert system_msg["content"] =~ "written in Japanese"
+
+        Req.Test.json(conn, %{
+          "choices" => [
+            %{
+              "message" => %{
+                "content" =>
+                  Jason.encode!(%{
+                    "translation" => "いい一日を！",
+                    "explanation" => "ブルガリア語の丁寧な挨拶表現です。"
+                  })
+              }
+            }
+          ]
+        })
+      end)
+
+      assert {:ok, %{translation: "いい一日を！"}} =
+               ChatAssistant.explain_message(user, "Приятен ден!",
+                 req_opts: [plug: {Req.Test, ChatAssistant}]
+               )
+    end
+
+    test "rejects invalid response fields" do
+      user = user_fixture_with_registration(%{learning_language: "japanese"})
+
+      Req.Test.stub(ChatAssistant, fn conn ->
+        Req.Test.json(conn, %{
+          "choices" => [
+            %{
+              "message" => %{
+                "content" => Jason.encode!(%{"response" => "wrong keys"})
+              }
+            }
+          ]
+        })
+      end)
+
+      assert {:error, "OpenAI returned invalid response fields"} =
+               ChatAssistant.explain_message(user, "こんにちは",
+                 req_opts: [plug: {Req.Test, ChatAssistant}]
+               )
+    end
+
+    test "does not call OpenAI for blank content" do
+      user = user_fixture_with_registration(%{learning_language: "japanese"})
+
+      assert {:error, "Nothing to explain."} =
+               ChatAssistant.explain_message(user, "   ",
+                 req_opts: [plug: {Req.Test, ChatAssistant}]
+               )
+    end
+
+    test "returns error when OpenAI API key is missing" do
+      Application.put_env(:medoru, :openai_api_key, nil)
+      user = user_fixture_with_registration(%{learning_language: "japanese"})
+
+      assert {:error, "OpenAI API key is not configured."} =
+               ChatAssistant.explain_message(user, "こんにちは")
+    end
+
+    test "requests Markdown explanation and includes previous messages and author relation" do
+      user = user_fixture_with_registration(%{learning_language: "japanese"})
+
+      author = %{
+        name: "Mari",
+        gender: "Female",
+        relationship_type: "close-friend",
+        address_style: "casual",
+        description: "Old friend from school",
+        nicknames: ["Mari", "Mar"]
+      }
+
+      context = [
+        %{"role" => "other", "text" => "おはよう！"},
+        %{"role" => "user", "text" => "おはようございます"}
+      ]
+
+      Req.Test.stub(ChatAssistant, fn conn ->
+        {:ok, body, _conn} = Plug.Conn.read_body(conn)
+        decoded = Jason.decode!(body)
+        [system_msg, user_msg] = decoded["messages"]
+
+        assert system_msg["content"] =~ "Markdown"
+        assert system_msg["content"] =~ "plain text"
+        assert system_msg["content"] =~ "Previous messages:"
+        assert system_msg["content"] =~ "Other: おはよう！"
+        assert system_msg["content"] =~ "Me: おはようございます"
+        assert system_msg["content"] =~ "Message author:"
+        assert system_msg["content"] =~ "Name: Mari"
+        assert system_msg["content"] =~ "Relationship: close-friend"
+        assert system_msg["content"] =~ "Description: Old friend from school"
+        assert system_msg["content"] =~ "Nicknames: Mari, Mar"
+        assert user_msg["content"] == "お先に失礼します"
+
+        Req.Test.json(conn, %{
+          "choices" => [
+            %{
+              "message" => %{
+                "content" =>
+                  Jason.encode!(%{
+                    "translation" => "Excuse me for leaving first.",
+                    "explanation" => "- **失礼します**: polite set phrase\n\nUsed when leaving."
+                  })
+              }
+            }
+          ]
+        })
+      end)
+
+      assert {:ok, %{explanation: explanation}} =
+               ChatAssistant.explain_message(user, "お先に失礼します",
+                 context: context,
+                 author: author,
+                 req_opts: [plug: {Req.Test, ChatAssistant}]
+               )
+
+      assert explanation =~ "**失礼します**"
+    end
+
+    test "omits author section when no author relation is provided" do
+      user = user_fixture_with_registration(%{learning_language: "japanese"})
+
+      Req.Test.stub(ChatAssistant, fn conn ->
+        {:ok, body, _conn} = Plug.Conn.read_body(conn)
+        decoded = Jason.decode!(body)
+        [system_msg, _user_msg] = decoded["messages"]
+
+        refute system_msg["content"] =~ "Message author:"
+
+        Req.Test.json(conn, %{
+          "choices" => [
+            %{
+              "message" => %{
+                "content" =>
+                  Jason.encode!(%{"translation" => "Hello", "explanation" => "Greeting."})
+              }
+            }
+          ]
+        })
+      end)
+
+      assert {:ok, %{translation: "Hello"}} =
+               ChatAssistant.explain_message(user, "こんにちは",
+                 author: nil,
+                 req_opts: [plug: {Req.Test, ChatAssistant}]
+               )
+    end
+  end
 end

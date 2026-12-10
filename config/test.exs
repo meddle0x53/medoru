@@ -46,7 +46,7 @@ config :medoru, :openai_model, "gpt-4o-mini"
 # Read-through ETS caching in Medoru.Grammar.ReadingConverter is disabled in
 # tests so async tests inserting words/kanji don't see stale cache entries.
 config :medoru, :cache_reading_converter, false
-config :medoru, :openai_tts_model, "gpt-4o-mini-tts"
+config :medoru, :openai_tts_model, "gpt-audio-1.5"
 config :medoru, :openai_tts_voice, "shimmer"
 config :medoru, :openai_tts_speed, 0.9
 config :medoru, :openai_image_model, "gpt-image-2"

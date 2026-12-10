@@ -229,23 +229,49 @@ defmodule Medoru.AI.WordEnrichmentTest do
   end
 
   describe "generate_pronunciation/2" do
-    test "returns audio data on successful TTS response" do
+    defp audio_response(mp3_bytes) do
+      %{
+        "choices" => [
+          %{
+            "message" => %{
+              "audio" => %{
+                "data" => Base.encode64(mp3_bytes),
+                "transcript" => "transcript"
+              }
+            }
+          }
+        ]
+      }
+    end
+
+    test "returns decoded audio binary on successful gpt-audio-1.5 response" do
+      mp3_bytes = <<0xFF, 0xFB, 0x90, 0x00, 0x00, 0x00>>
+
       Req.Test.stub(WordEnrichment, fn conn ->
         assert conn.method == "POST"
+        assert conn.request_path == "/v1/chat/completions"
 
-        # TTS returns binary MP3 data
-        conn
-        |> Plug.Conn.put_resp_content_type("audio/mpeg")
-        |> Plug.Conn.send_resp(200, <<0xFF, 0xFB, 0x90, 0x00, 0x00, 0x00>>)
+        {:ok, body, conn} = Plug.Conn.read_body(conn)
+        decoded = Jason.decode!(body)
+
+        assert decoded["model"] == "gpt-audio-1.5"
+        assert decoded["modalities"] == ["text", "audio"]
+        assert decoded["audio"] == %{"voice" => "shimmer", "format" => "mp3"}
+        refute Map.has_key?(decoded, "speed")
+
+        [system_msg, user_msg] = decoded["messages"]
+        assert system_msg["role"] == "system"
+        assert system_msg["content"] =~ "verbatim"
+        assert system_msg["content"] =~ "0.9"
+        assert user_msg == %{"role" => "user", "content" => "にほん"}
+
+        Req.Test.json(conn, audio_response(mp3_bytes))
       end)
 
-      assert {:ok, audio_data} =
+      assert {:ok, ^mp3_bytes} =
                WordEnrichment.generate_pronunciation("にほん",
                  req_opts: [plug: {Req.Test, WordEnrichment}]
                )
-
-      assert is_binary(audio_data)
-      assert byte_size(audio_data) > 0
     end
 
     test "returns error when API key is not configured" do
@@ -286,60 +312,85 @@ defmodule Medoru.AI.WordEnrichmentTest do
                )
     end
 
-    test "uses custom text when provided" do
+    test "returns error when the response has no valid base64 audio" do
       Req.Test.stub(WordEnrichment, fn conn ->
-        {:ok, body, _conn} = Plug.Conn.read_body(conn)
-        decoded = Jason.decode!(body)
-
-        assert decoded["input"] == "カスタム"
-        assert decoded["voice"] == "shimmer"
-        assert decoded["model"] == "gpt-4o-mini-tts"
-        assert decoded["speed"] == 0.9
-
-        conn
-        |> Plug.Conn.put_resp_content_type("audio/mpeg")
-        |> Plug.Conn.send_resp(200, <<0xFF, 0xFB>>)
+        Req.Test.json(conn, %{"choices" => [%{"message" => %{"content" => "Sorry, no audio."}}]})
       end)
 
-      assert {:ok, _} =
+      assert {:error, "OpenAI TTS returned no audio data"} =
+               WordEnrichment.generate_pronunciation("にほん",
+                 req_opts: [plug: {Req.Test, WordEnrichment}]
+               )
+
+      Req.Test.stub(WordEnrichment, fn conn ->
+        Req.Test.json(conn, %{
+          "choices" => [%{"message" => %{"audio" => %{"data" => "not-valid-base64!!"}}}]
+        })
+      end)
+
+      assert {:error, "OpenAI TTS returned invalid audio data"} =
+               WordEnrichment.generate_pronunciation("にほん",
+                 req_opts: [plug: {Req.Test, WordEnrichment}]
+               )
+    end
+
+    test "uses custom text when provided" do
+      mp3_bytes = <<0xFF, 0xFB>>
+
+      Req.Test.stub(WordEnrichment, fn conn ->
+        {:ok, body, conn} = Plug.Conn.read_body(conn)
+        decoded = Jason.decode!(body)
+
+        assert [%{"role" => "user", "content" => "カスタム"} = _user_msg] = tl(decoded["messages"])
+        assert decoded["audio"]["voice"] == "shimmer"
+        assert decoded["model"] == "gpt-audio-1.5"
+
+        Req.Test.json(conn, audio_response(mp3_bytes))
+      end)
+
+      assert {:ok, ^mp3_bytes} =
                WordEnrichment.generate_pronunciation("にほん",
                  text: "カスタム",
                  req_opts: [plug: {Req.Test, WordEnrichment}]
                )
     end
 
-    test "sends vibe prompt as instructions by default" do
+    test "includes the default vibe prompt and verbatim instruction in the system message" do
+      mp3_bytes = <<0xFF, 0xFB>>
+
       Req.Test.stub(WordEnrichment, fn conn ->
-        {:ok, body, _conn} = Plug.Conn.read_body(conn)
+        {:ok, body, conn} = Plug.Conn.read_body(conn)
         decoded = Jason.decode!(body)
 
-        assert decoded["instructions"] =~ "late-night jazz radio host"
-        assert decoded["instructions"] =~ "velvety"
+        [system_msg, _user_msg] = decoded["messages"]
+        assert system_msg["content"] =~ "Japanese announcer"
+        assert system_msg["content"] =~ "velvety"
+        assert system_msg["content"] =~ "verbatim"
 
-        conn
-        |> Plug.Conn.put_resp_content_type("audio/mpeg")
-        |> Plug.Conn.send_resp(200, <<0xFF, 0xFB>>)
+        Req.Test.json(conn, audio_response(mp3_bytes))
       end)
 
-      assert {:ok, _} =
+      assert {:ok, ^mp3_bytes} =
                WordEnrichment.generate_pronunciation("にほん",
                  req_opts: [plug: {Req.Test, WordEnrichment}]
                )
     end
 
     test "allows custom instructions" do
+      mp3_bytes = <<0xFF, 0xFB>>
+
       Req.Test.stub(WordEnrichment, fn conn ->
-        {:ok, body, _conn} = Plug.Conn.read_body(conn)
+        {:ok, body, conn} = Plug.Conn.read_body(conn)
         decoded = Jason.decode!(body)
 
-        assert decoded["instructions"] == "Speak like a cheerful anime character"
+        [system_msg, _user_msg] = decoded["messages"]
+        assert system_msg["content"] =~ "Speak like a cheerful anime character"
+        refute system_msg["content"] =~ "Japanese announcer"
 
-        conn
-        |> Plug.Conn.put_resp_content_type("audio/mpeg")
-        |> Plug.Conn.send_resp(200, <<0xFF, 0xFB>>)
+        Req.Test.json(conn, audio_response(mp3_bytes))
       end)
 
-      assert {:ok, _} =
+      assert {:ok, ^mp3_bytes} =
                WordEnrichment.generate_pronunciation("にほん",
                  instructions: "Speak like a cheerful anime character",
                  req_opts: [plug: {Req.Test, WordEnrichment}]

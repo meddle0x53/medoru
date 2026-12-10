@@ -229,10 +229,7 @@ defmodule MedoruWeb.MessagesLive.Show do
             |> assign(:media_offset, 0)
             |> assign(:media_loading, false)
             |> assign_dictionary_state(current_user, conversation)
-            |> assign(:ai_response_modal_open, false)
-            |> assign(:ai_prompt, nil)
-            |> assign(:ai_response, nil)
-            |> assign(:ai_explanation, nil)
+            |> reset_ai_modal()
             |> push_event("scroll_to_bottom", %{})
 
           socket =
@@ -497,6 +494,9 @@ defmodule MedoruWeb.MessagesLive.Show do
           {:noreply,
            socket
            |> assign(:ai_response_modal_open, true)
+           |> assign(:ai_mode, :generate)
+           |> assign(:ai_message_id, nil)
+           |> assign(:ai_translation, nil)
            |> assign(:ai_prompt, prompt)
            |> assign(:ai_response, response)
            |> assign(:ai_explanation, explanation)}
@@ -514,13 +514,59 @@ defmodule MedoruWeb.MessagesLive.Show do
   end
 
   @impl true
+  def handle_event(
+        "explain_message",
+        %{"message_id" => message_id, "content" => content} = params,
+        socket
+      ) do
+    current_user = socket.assigns.current_scope.current_user
+    content = String.trim(content || "")
+    context = params |> Map.get("context", []) |> List.wrap() |> Enum.take(-5)
+    author = explain_author_context(socket, message_id)
+
+    if content == "" do
+      {:noreply, socket}
+    else
+      case ChatAssistant.explain_message(current_user, content, context: context, author: author) do
+        {:ok, %{translation: translation, explanation: explanation}} ->
+          {:noreply,
+           socket
+           |> assign(:ai_response_modal_open, true)
+           |> assign(:ai_mode, :explain)
+           |> assign(:ai_message_id, message_id)
+           |> assign(:ai_translation, translation)
+           |> assign(:ai_prompt, content)
+           |> assign(:ai_response, nil)
+           |> assign(:ai_explanation, explanation)}
+
+        {:error, message} ->
+          {:noreply,
+           put_flash(socket, :error, gettext("AI assistant failed: %{message}", message: message))}
+      end
+    end
+  end
+
+  @impl true
+  def handle_event("replace_ai_translation", _params, socket) do
+    message_id = socket.assigns.ai_message_id
+    translation = socket.assigns.ai_translation
+
+    if is_binary(message_id) and is_binary(translation) and translation != "" do
+      {:noreply,
+       socket
+       |> reset_ai_modal()
+       |> push_event("replace_message_translation", %{
+         message_id: message_id,
+         translation: translation
+       })}
+    else
+      {:noreply, reset_ai_modal(socket)}
+    end
+  end
+
+  @impl true
   def handle_event("close_ai_response_modal", _params, socket) do
-    {:noreply,
-     socket
-     |> assign(:ai_response_modal_open, false)
-     |> assign(:ai_prompt, nil)
-     |> assign(:ai_response, nil)
-     |> assign(:ai_explanation, nil)}
+    {:noreply, reset_ai_modal(socket)}
   end
 
   @impl true
@@ -545,10 +591,7 @@ defmodule MedoruWeb.MessagesLive.Show do
       # decrypt E2E messages.
       {:noreply,
        socket
-       |> assign(:ai_response_modal_open, false)
-       |> assign(:ai_prompt, nil)
-       |> assign(:ai_response, nil)
-       |> assign(:ai_explanation, nil)
+       |> reset_ai_modal()
        |> push_event("send_encrypted_ai_message", %{content: trimmed})}
     end
   end
@@ -1802,6 +1845,56 @@ defmodule MedoruWeb.MessagesLive.Show do
   def can_delete_message?(message, current_user_id) do
     Chat.can_delete_message?(message, current_user_id)
   end
+
+  def can_explain_message?(message) do
+    not message.is_deleted and
+      is_nil(message.attachment_path) and
+      (is_binary(message.content) or not is_nil(message.ciphertext))
+  end
+
+  defp reset_ai_modal(socket) do
+    socket
+    |> assign(:ai_response_modal_open, false)
+    |> assign(:ai_mode, :generate)
+    |> assign(:ai_message_id, nil)
+    |> assign(:ai_translation, nil)
+    |> assign(:ai_prompt, nil)
+    |> assign(:ai_response, nil)
+    |> assign(:ai_explanation, nil)
+  end
+
+  defp explain_author_context(socket, message_id) do
+    current_user_id = socket.assigns.current_scope.current_user.id
+    message = Enum.find(socket.assigns.messages, &(&1.id == message_id))
+
+    if message && message.sender_id != current_user_id do
+      case Social.get_relation(current_user_id, message.sender_id) do
+        nil -> nil
+        relation -> author_info_from_relation(relation)
+      end
+    end
+  end
+
+  defp author_info_from_relation(relation) do
+    target_user = relation.target_user
+    profile = target_user && target_user.profile
+
+    %{
+      name:
+        (profile && profile.display_name) || (target_user && target_user.name) ||
+          gettext("Unknown"),
+      gender: gender_label(profile && profile.gender),
+      relationship_type: relation.relationship_type,
+      address_style: relation.address_style,
+      description: relation.description,
+      nicknames: relation.nicknames || []
+    }
+  end
+
+  defp gender_label(0), do: gettext("Male")
+  defp gender_label(1), do: gettext("Female")
+  defp gender_label(2), do: gettext("Other")
+  defp gender_label(_), do: nil
 
   @doc """
   Checks if a message consists only of emojis (for large rendering without bubble).

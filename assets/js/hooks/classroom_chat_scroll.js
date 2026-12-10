@@ -19,6 +19,17 @@ const ClassroomChatScroll = {
       }
     })
 
+    this.handleEvent("replace_message_translation", ({ message_id, translation }) => {
+      const contentEl = document.getElementById(`classroom-msg-content-${message_id}`)
+      if (contentEl && translation) {
+        contentEl.textContent = translation
+        contentEl.classList.remove("text-4xl", "leading-none", "py-1", "-mt-[5px]", "leading-[17px]")
+        contentEl.classList.add("text-[15px]", "leading-relaxed", "whitespace-pre-wrap")
+        const bubble = contentEl.closest(".message-bubble")
+        if (bubble) bubble.classList.replace("pt-0", "pt-1.5")
+      }
+    })
+
     // Scroll when async content (e.g. word/kanji previews) finishes loading
     this._contentLoadedHandler = () => {
       const threshold = 150
@@ -54,6 +65,15 @@ const ClassroomChatScroll = {
         return
       }
 
+      const explainAction = e.target.closest("[data-action='explain-message']")
+      if (explainAction) {
+        e.stopPropagation()
+        const msgId = explainAction.dataset.messageId
+        if (msgId) this.explainMessage(msgId)
+        this.el.querySelectorAll(".message-menu-dropdown").forEach(d => d.classList.add("hidden"))
+        return
+      }
+
       const menuDropdown = e.target.closest(".message-menu-dropdown")
       if (!menuDropdown) {
         this.el.querySelectorAll(".message-menu-dropdown").forEach(d => d.classList.add("hidden"))
@@ -85,14 +105,48 @@ const ClassroomChatScroll = {
     this.el.scrollTop = this.el.scrollHeight
   },
 
-  addMessageToDictionary(messageId) {
+  getMessageContent(messageId) {
     const contentEl = document.getElementById(`classroom-msg-content-${messageId}`)
-    if (!contentEl) return
+    if (!contentEl) return ""
 
-    const content = (contentEl.textContent || "").trim()
+    return (contentEl.textContent || "").trim()
+  },
+
+  addMessageToDictionary(messageId) {
+    const content = this.getMessageContent(messageId)
     if (!content) return
 
     this.pushEvent("add_message_to_dictionary", { message_id: messageId, content })
+  },
+
+  getPreviousMessagesContext(messageId) {
+    const targetRow = this.el.querySelector(`#msg-${messageId}`)
+    if (!targetRow) return []
+
+    const rows = Array.from(this.el.querySelectorAll(".group\\/message"))
+    const index = rows.indexOf(targetRow)
+    if (index <= 0) return []
+
+    const context = []
+    for (const row of rows.slice(Math.max(0, index - 5), index)) {
+      const contentEl = row.querySelector('[id^="classroom-msg-content-"]')
+      const text = (contentEl?.textContent || "").replace(/\s+/g, " ").trim()
+      if (!text || text === "[...]") continue
+
+      context.push({
+        role: row.classList.contains("justify-end") ? "user" : "other",
+        text
+      })
+    }
+    return context
+  },
+
+  explainMessage(messageId) {
+    const content = this.getMessageContent(messageId)
+    if (!content) return
+
+    const context = this.getPreviousMessagesContext(messageId)
+    this.pushEvent("explain_message", { message_id: messageId, content, context })
   }
 }
 

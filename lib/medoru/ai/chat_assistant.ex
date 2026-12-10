@@ -80,6 +80,53 @@ defmodule Medoru.AI.ChatAssistant do
     }
   end
 
+  @doc """
+  Explains a chat message and translates it into the user's current locale.
+
+  The target learning language comes from the user's `learning_language`.
+  The translation is written in the current Gettext locale, and the detailed
+  explanation is written in the current Gettext locale using Markdown.
+
+  ## Options
+
+    * `:context` - Up to 5 recent messages before the target message.
+    * `:author` - Optional relation details for the message author.
+    * `:model` - OpenAI model to use. Defaults to the configured model or "gpt-4o-mini".
+    * `:req_opts` - Extra options passed to `Req.post` (useful for testing).
+
+  ## Returns
+
+    * `{:ok, %{translation: String.t(), explanation: String.t()}}`
+    * `{:error, String.t()}`
+  """
+  def explain_message(user, content, opts \\ []) do
+    trimmed = String.trim(content || "")
+
+    cond do
+      trimmed == "" ->
+        {:error, gettext("Nothing to explain.")}
+
+      is_nil(api_key()) or api_key() == "" ->
+        {:error, gettext("OpenAI API key is not configured.")}
+
+      true ->
+        model = Keyword.get(opts, :model, default_model())
+        req_opts = Keyword.get(opts, :req_opts, [])
+        context = opts |> Keyword.get(:context, []) |> Enum.take(-5)
+        author = Keyword.get(opts, :author)
+        target_language = response_language(user.learning_language)
+        output_language = explanation_language()
+
+        system_prompt =
+          build_explanation_prompt(target_language, output_language, context, author)
+
+        call_openai(system_prompt, trimmed, model, api_key(), req_opts, [
+          {:translation, "translation"},
+          {:explanation, "explanation"}
+        ])
+    end
+  end
+
   defp build_context(_user, conversation, opts) do
     case Keyword.get(opts, :context) do
       context when is_list(context) and context != [] ->
@@ -428,7 +475,78 @@ defmodule Medoru.AI.ChatAssistant do
     end
   end
 
-  defp call_openai(system_prompt, user_prompt, model, api_key, req_opts) do
+  defp build_explanation_prompt(target_language, output_language, context, author) do
+    """
+    You are a helpful language tutor in a chat application called Medoru.
+
+    Target language to explain: #{target_language}
+
+    The user will provide a chat message. Your job is to:
+    1. Provide a natural, accurate translation of the message written in #{output_language} as plain text.
+    2. Provide a detailed explanation written in #{output_language} and formatted in Markdown, covering the grammar, key vocabulary, tone/politeness/register, and why it was phrased that way. Use short paragraphs and bullet lists for grammar/vocabulary points, and bold key #{target_language} terms. Focus especially on #{target_language} text if the message contains it; if the message is in another language or mixes languages, explain and translate what is actually there. Use the previous messages and author context below to interpret references, tone, and formality.
+
+    Return ONLY valid JSON with exactly these fields:
+    - "translation": the translation written in #{output_language} as plain text (no Markdown)
+    - "explanation": the detailed explanation written in #{output_language} formatted in Markdown
+
+    #{format_previous_messages(context)}
+
+    #{format_author_context(author)}
+    """
+    |> String.trim()
+  end
+
+  defp format_previous_messages(context) when is_list(context) and context != [] do
+    lines =
+      Enum.map(context, fn item ->
+        speaker = if item["role"] == "user", do: gettext("Me"), else: gettext("Other")
+        "#{speaker}: #{item["text"] || ""}"
+      end)
+
+    """
+    Previous messages:
+    #{Enum.join(lines, "\n")}
+    """
+    |> String.trim()
+  end
+
+  defp format_previous_messages(_context), do: ""
+
+  defp format_author_context(author) when is_map(author) and map_size(author) > 0 do
+    parts =
+      [
+        "Name: #{author[:name] || gettext("unknown")}",
+        if(author[:gender], do: "Gender: #{author.gender}", else: nil),
+        if(author[:relationship_type],
+          do: "Relationship: #{author.relationship_type}",
+          else: nil
+        ),
+        if(author[:address_style], do: "Address style: #{author.address_style}", else: nil),
+        if(author[:description], do: "Description: #{author.description}", else: nil),
+        if(author[:nicknames] not in [nil, []],
+          do: "Nicknames: #{Enum.join(author.nicknames, ", ")}",
+          else: nil
+        )
+      ]
+      |> Enum.reject(&is_nil/1)
+
+    """
+    Message author:
+    #{Enum.join(parts, "\n")}
+    """
+    |> String.trim()
+  end
+
+  defp format_author_context(_author), do: ""
+
+  defp call_openai(
+         system_prompt,
+         user_prompt,
+         model,
+         api_key,
+         req_opts,
+         fields \\ [{:response, "response"}, {:explanation, "explanation"}]
+       ) do
     body = %{
       model: model,
       messages: [
@@ -448,7 +566,7 @@ defmodule Medoru.AI.ChatAssistant do
 
     case Req.post(@openai_chat_url, opts) do
       {:ok, %{status: 200, body: response_body}} ->
-        parse_response(response_body)
+        parse_response(response_body, fields)
 
       {:ok, %{status: status, body: response_body}} when is_map(response_body) ->
         error_message =
@@ -464,14 +582,13 @@ defmodule Medoru.AI.ChatAssistant do
     end
   end
 
-  defp parse_response(%{"choices" => [%{"message" => %{"content" => content}} | _]}) do
+  defp parse_response(%{"choices" => [%{"message" => %{"content" => content}} | _]}, fields) do
     case Jason.decode(content) do
       {:ok, %{} = data} ->
-        response = Map.get(data, "response", "")
-        explanation = Map.get(data, "explanation", "")
+        values = Enum.map(fields, fn {_key, json_key} -> Map.get(data, json_key) end)
 
-        if is_binary(response) and is_binary(explanation) do
-          {:ok, %{response: response, explanation: explanation}}
+        if Enum.all?(values, &is_binary/1) do
+          {:ok, Map.new(Enum.zip(Enum.map(fields, &elem(&1, 0)), values))}
         else
           {:error, "OpenAI returned invalid response fields"}
         end
@@ -484,7 +601,7 @@ defmodule Medoru.AI.ChatAssistant do
     end
   end
 
-  defp parse_response(_) do
+  defp parse_response(_, _fields) do
     {:error, "Unexpected response format from OpenAI API"}
   end
 

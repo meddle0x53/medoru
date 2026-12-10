@@ -666,6 +666,17 @@
                       <.icon name="hero-book-open" class="w-4 h-4" />
                       {gettext("Dictionary")}
                     </button>
+                    <%= if can_explain_message?(message) do %>
+                      <button
+                        type="button"
+                        class="w-full px-3 py-2 text-left text-sm hover:bg-base-200 flex items-center gap-2 transition-colors"
+                        data-action="explain-message"
+                        data-message-id={message.id}
+                      >
+                        <.icon name="hero-language" class="w-4 h-4" />
+                        {gettext("Explain")}
+                      </button>
+                    <% end %>
                     <%= if is_me && not message.is_deleted do %>
                       <%= if can_edit_message?(message, @current_scope.current_user.id) do %>
                         <button
@@ -1291,6 +1302,7 @@
 
     <.ai_response_modal
       open={@ai_response_modal_open}
+      mode={@ai_mode}
       prompt={@ai_prompt}
       response={@ai_response}
       explanation={@ai_explanation}
