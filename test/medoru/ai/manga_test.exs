@@ -251,6 +251,35 @@ defmodule Medoru.AI.MangaTest do
       end)
     end
 
+    test "targets the requested locale in the system message" do
+      with_api_key(fn ->
+        test_pid = self()
+
+        response = %{"choices" => [%{"message" => %{"content" => "Здравей."}}]}
+
+        Req.Test.stub(Manga, fn conn ->
+          {:ok, body, conn} = Plug.Conn.read_body(conn)
+          send(test_pid, {:request_body, Jason.decode!(body)})
+          Req.Test.json(conn, response)
+        end)
+
+        assert {:ok, "Здравей."} =
+                 Manga.translate_block("よろしく", %{},
+                   req_opts: [plug: {Req.Test, Manga}],
+                   target_locale: "bg"
+                 )
+
+        assert_received {:request_body, body}
+        system = get_in(body, ["messages", Access.at(0), "content"])
+        user_prompt = get_in(body, ["messages", Access.at(1), "content"])
+
+        assert system =~ "Japanese to Bulgarian"
+        refute system =~ "Japanese to English"
+        assert user_prompt =~ "fluent Bulgarian"
+        assert user_prompt =~ "Reply in Bulgarian only"
+      end)
+    end
+
     test "returns error on unexpected response format" do
       with_api_key(fn ->
         Req.Test.stub(Manga, fn conn -> Req.Test.json(conn, %{"unexpected" => true}) end)

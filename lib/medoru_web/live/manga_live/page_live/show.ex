@@ -239,7 +239,16 @@ defmodule MedoruWeb.MangaPageLive.Show do
 
       req_opts = Application.get_env(:medoru, :manga_translate_req_opts, [])
 
-      case AIManga.translate_block(block["text"], context, req_opts: req_opts) do
+      require Logger
+
+      Logger.info(
+        "manga ai_translate block=#{block_id} target_locale=#{socket.assigns.display_locale}"
+      )
+
+      case AIManga.translate_block(block["text"], context,
+             req_opts: req_opts,
+             target_locale: socket.assigns.display_locale
+           ) do
         {:ok, translated} ->
           AI.Quota.consume(current_user)
           save_translation_segment(socket, block_id, translated, "ai")

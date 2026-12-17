@@ -108,7 +108,7 @@ defmodule Medoru.AI.Manga do
   defp jpeg_dimensions(<<_byte, rest::binary>>), do: jpeg_dimensions(rest)
 
   @doc """
-  Translates a single manga text block to English.
+  Translates a single manga text block to the target locale.
 
   The `context` map may contain `:volume_description`, `:page_description`
   (strings or nil) and `:neighbors` (list of strings). Nil or empty context
@@ -118,6 +118,8 @@ defmodule Medoru.AI.Manga do
 
     * `:model` - OpenAI model to use. Defaults to the configured model or "gpt-4o-mini".
     * `:req_opts` - Extra options passed to `Req.post` (useful for testing).
+    * `:target_locale` - "en" (default), "bg", or "ja" — the language the
+      translation is returned in.
 
   ## Returns
 
@@ -128,16 +130,22 @@ defmodule Medoru.AI.Manga do
     model = Keyword.get(opts, :model, default_model())
     api_key = api_key()
     req_opts = Keyword.get(opts, :req_opts, [])
+    target_locale = Keyword.get(opts, :target_locale, "en")
 
     if is_nil(api_key) or api_key == "" do
       {:error, "OpenAI API key is not configured. Set OPENAI_API_KEY environment variable."}
     else
-      prompt = build_translation_prompt(block_text, context)
-      call_translation_api(prompt, model, api_key, req_opts)
+      prompt = build_translation_prompt(block_text, context, target_locale)
+      call_translation_api(prompt, target_locale, model, api_key, req_opts)
     end
   end
 
-  defp build_translation_prompt(block_text, context) do
+  defp target_language("bg"), do: "Bulgarian"
+  defp target_language("ja"), do: "Japanese"
+  defp target_language(_), do: "English"
+
+  defp build_translation_prompt(block_text, context, target_locale) do
+    language = target_language(target_locale)
     volume_description = Map.get(context, :volume_description)
     page_description = Map.get(context, :page_description)
     neighbors = Map.get(context, :neighbors) || []
@@ -173,12 +181,13 @@ defmodule Medoru.AI.Manga do
       end
 
     """
-    Translate the following Japanese manga text into natural, fluent English.
+    Translate the following Japanese manga text into natural, fluent #{language}.
+    Reply in #{language} only — do not use any other language.
 
     Rules:
     - Return ONLY the translated text, no explanations, no notes, no quotation marks.
     - Preserve the tone (casual, formal, shouting, whispering, etc.).
-    - Sound effects (onomatopoeia) should be translated to a natural English equivalent.
+    - Sound effects (onomatopoeia) should be translated to a natural #{language} equivalent.
 
     Japanese text:
     #{block_text}#{context_section}
@@ -337,13 +346,14 @@ defmodule Medoru.AI.Manga do
 
   defp validate_vertical(_), do: {:ok, false}
 
-  defp call_translation_api(prompt, model, api_key, req_opts) do
+  defp call_translation_api(prompt, target_locale, model, api_key, req_opts) do
     body = %{
       model: model,
       messages: [
         %{
           role: "system",
-          content: "You are a professional Japanese to English manga translator."
+          content:
+            "You are a professional Japanese to #{target_language(target_locale)} manga translator."
         },
         %{role: "user", content: prompt}
       ],
