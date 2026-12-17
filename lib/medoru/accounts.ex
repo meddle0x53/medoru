@@ -490,6 +490,43 @@ defmodule Medoru.Accounts do
   end
 
   @doc """
+  Enables or disables AI features for a user. Admin only.
+
+  Returns `{:error, :not_authorized}` when the caller is not an admin.
+  """
+  def update_ai_enabled(%User{} = admin, %User{} = target, enabled)
+      when is_boolean(enabled) do
+    if User.admin?(admin) do
+      target.id
+      |> get_profile_by_user!()
+      |> UserProfile.ai_enabled_changeset(%{ai_enabled: enabled})
+      |> Repo.update()
+    else
+      {:error, :not_authorized}
+    end
+  end
+
+  @doc """
+  Returns true when the user's profile has AI features enabled.
+  Reads the profile (preloaded or from the database).
+  """
+  def ai_enabled?(%User{} = user) do
+    flag =
+      case get_user_profile(user.id) do
+        %UserProfile{ai_enabled: enabled} when is_boolean(enabled) ->
+          enabled
+
+        _ ->
+          case user.profile do
+            %UserProfile{ai_enabled: enabled} when is_boolean(enabled) -> enabled
+            _ -> false
+          end
+      end
+
+    flag == true
+  end
+
+  @doc """
   Updates user's daily test step type preferences.
   """
   def update_user_daily_test_preferences(user_id, step_types) when is_list(step_types) do

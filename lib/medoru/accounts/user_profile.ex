@@ -23,6 +23,7 @@ defmodule Medoru.Accounts.UserProfile do
     field :notify_achievements, :boolean, default: true
     field :is_public, :boolean, default: true
     field :safety, :boolean, default: true
+    field :ai_enabled, :boolean, default: false
 
     field :daily_test_step_types, {:array, :string},
       default: ["word_to_meaning", "word_to_reading", "reading_text", "image_to_meaning"]
@@ -83,6 +84,16 @@ defmodule Medoru.Accounts.UserProfile do
       name: :user_profiles_display_name_index,
       message: "is already taken"
     )
+  end
+
+  @doc """
+  Changeset for toggling the AI feature gate. Not part of the public
+  `changeset/2` — only admins may set this via `Accounts.update_ai_enabled/3`.
+  """
+  def ai_enabled_changeset(profile, attrs) do
+    profile
+    |> cast(attrs, [:ai_enabled])
+    |> validate_required([:ai_enabled])
   end
 
   defp validate_daily_test_step_types(changeset) do

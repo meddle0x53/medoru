@@ -1,0 +1,76 @@
+<Layouts.app flash={@flash} current_scope={@current_scope} socket={@socket}>
+  <div class="max-w-6xl mx-auto px-4 py-8">
+    <.link navigate={~p"/manga"} class="link link-primary text-sm">
+      ← {gettext("Back to collections")}
+    </.link>
+
+    <h1 class="text-3xl font-bold text-base-content mt-4 mb-2">{@collection.title}</h1>
+    <p :if={@collection.description} class="text-base-content/70 mb-8">{@collection.description}</p>
+
+    <div class="card bg-base-100 shadow-xl mb-8">
+      <div class="card-body">
+        <h2 class="card-title">{gettext("New volume")}</h2>
+        <.form for={@form} id="volume-form" phx-change="validate" phx-submit="save">
+          <.input field={@form[:title]} label={gettext("Title")} placeholder={gettext("Volume title")} />
+          <.input
+            field={@form[:description]}
+            type="textarea"
+            label={gettext("Description")}
+            placeholder={gettext("Optional description")}
+          />
+          <button type="submit" class="btn btn-primary mt-4">{gettext("Create volume")}</button>
+        </.form>
+      </div>
+    </div>
+
+    <h2 class="text-xl font-semibold text-base-content mb-4">{gettext("Volumes")}</h2>
+
+    <div id="volumes" phx-update="stream" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+      <div :for={{dom_id, volume} <- @streams.volumes} id={dom_id} class="card bg-base-100 shadow-xl">
+        <div class="card-body">
+          <h3 class="card-title">
+            <.link navigate={~p"/manga/volumes/#{volume.id}"} class="link link-primary">
+              {volume.title}
+            </.link>
+          </h3>
+          <p :if={volume.description} class="text-sm text-base-content/70">{volume.description}</p>
+          <div class="card-actions justify-end mt-2">
+            <button
+              type="button"
+              class="btn btn-sm btn-outline"
+              phx-click="move"
+              phx-value-id={volume.id}
+              phx-value-dir="up"
+              aria-label={gettext("Move up")}
+            >
+              ↑
+            </button>
+            <button
+              type="button"
+              class="btn btn-sm btn-outline"
+              phx-click="move"
+              phx-value-id={volume.id}
+              phx-value-dir="down"
+              aria-label={gettext("Move down")}
+            >
+              ↓
+            </button>
+            <button
+              type="button"
+              class="btn btn-sm btn-error btn-outline"
+              phx-click="delete"
+              phx-value-id={volume.id}
+              data-confirm={gettext("Delete this volume and all its pages?")}
+            >
+              {gettext("Delete")}
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <p :if={@volume_count == 0} class="text-base-content/60">
+      {gettext("No volumes yet. Create your first one above.")}
+    </p>
+  </div>
+</Layouts.app>

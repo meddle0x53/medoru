@@ -111,3 +111,6 @@ config :medoru, :vapid_details,
   public_key:
     "BLxuja-129dN_6pVsAeAABXiRkPtOogAmAuM2pomg7RquL_sflksWO4rDUnngBF6xG26ZEiTMFkBc-p7h68MwOs",
   private_key: "HIGtxCi2gwAzBI2hjdZWHkPwnHHtWfv3RjKqmC6ovI0"
+
+# AI gate is bypassed in dev — the ai_enabled profile flag is not required
+config :medoru, :ai_gate, :bypass

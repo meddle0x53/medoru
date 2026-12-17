@@ -72,6 +72,11 @@ config :medoru, :uploads_dir, Path.join(File.cwd!(), "priv/static/uploads")
 # Directory containing raw data sources such as KanjiVG and makemeahanzi
 config :medoru, :raw_data_dir, Path.expand("raw")
 
+# AI feature gate (:strict requires the ai_enabled profile flag; :bypass
+# opens the gate for everyone) and per-user daily AI call quota
+config :medoru, :ai_gate, :strict
+config :medoru, :ai_daily_quota, 50
+
 # Configure Ueberauth
 config :ueberauth, Ueberauth,
   providers: [

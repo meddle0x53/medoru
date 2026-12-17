@@ -80,6 +80,19 @@ defmodule MedoruWeb.Router do
     end
   end
 
+  # Manga routes (require authentication)
+  scope "/manga", MedoruWeb do
+    pipe_through [:browser, :require_authenticated_user]
+
+    live_session :manga,
+      on_mount: [{MedoruWeb.UserAuth, :require_authenticated_user}] do
+      live "/", MangaLive.Index
+      live "/collections/:id", MangaCollectionLive.Show
+      live "/volumes/:id", MangaVolumeLive.Show
+      live "/pages/:id", MangaPageLive.Show
+    end
+  end
+
   # Public routes
   scope "/", MedoruWeb do
     pipe_through :browser

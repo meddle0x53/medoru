@@ -69,6 +69,31 @@ defmodule MedoruWeb.Admin.UserLive.Edit do
   end
 
   @impl true
+  def handle_event("toggle_ai", _, socket) do
+    admin = socket.assigns.current_scope.current_user
+    user = socket.assigns.user
+    new_value = !Accounts.ai_enabled?(user)
+
+    case Accounts.update_ai_enabled(admin, user, new_value) do
+      {:ok, _profile} ->
+        updated_user = Accounts.get_user_for_admin!(user.id)
+
+        {:noreply,
+         socket
+         |> assign(:user, updated_user)
+         |> put_flash(:info, gettext("AI features %{status}.", status: ai_status(new_value)))}
+
+      {:error, _reason} ->
+        {:noreply,
+         socket
+         |> put_flash(:error, gettext("Failed to update AI feature access."))}
+    end
+  end
+
+  defp ai_status(true), do: gettext("enabled")
+  defp ai_status(false), do: gettext("disabled")
+
+  @impl true
   def handle_event("go_back", _, socket) do
     {:noreply,
      socket

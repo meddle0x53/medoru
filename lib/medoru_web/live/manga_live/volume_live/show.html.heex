@@ -1,0 +1,162 @@
+<Layouts.app flash={@flash} current_scope={@current_scope} socket={@socket}>
+  <div class="max-w-6xl mx-auto px-4 py-8">
+    <.link
+      navigate={~p"/manga/collections/#{@volume.collection_id}"}
+      class="link link-primary text-sm"
+    >
+      ← {gettext("Back to collection")}
+    </.link>
+
+    <div class="flex items-start justify-between mt-4 mb-8">
+      <div>
+        <h1 class="text-3xl font-bold text-base-content">{@volume.title}</h1>
+        <p :if={@volume.description} class="text-base-content/70 mt-2">{@volume.description}</p>
+      </div>
+      <button :if={not @editing} type="button" class="btn btn-sm btn-outline" phx-click="edit">
+        {gettext("Edit volume")}
+      </button>
+    </div>
+
+    <div :if={@editing} class="card bg-base-100 shadow-xl mb-8">
+      <div class="card-body">
+        <h2 class="card-title">{gettext("Edit volume")}</h2>
+        <.form for={@form} id="volume-form" phx-change="validate" phx-submit="save">
+          <.input field={@form[:title]} label={gettext("Title")} />
+          <.input field={@form[:description]} type="textarea" label={gettext("Description")} />
+          <div class="flex gap-2 mt-4">
+            <button type="submit" class="btn btn-primary">{gettext("Save")}</button>
+            <button type="button" class="btn btn-ghost" phx-click="cancel_edit">
+              {gettext("Cancel")}
+            </button>
+          </div>
+        </.form>
+      </div>
+    </div>
+
+    <div class="card bg-base-100 shadow-xl mb-8">
+      <div class="card-body">
+        <h2 class="card-title">{gettext("Upload pages")}</h2>
+        <form id="page-upload-form" phx-hook=".manga-upload">
+          <input
+            id="page-upload-input"
+            type="file"
+            multiple
+            accept="image/jpeg,image/png,image/gif,image/webp"
+            class="file-input file-input-bordered w-full"
+          />
+          <button type="submit" class="btn btn-primary mt-4">{gettext("Upload")}</button>
+        </form>
+        <p class="text-sm text-base-content/60 mt-2">
+          {gettext("JPEG, PNG, GIF or WebP, up to 15MB per page.")}
+        </p>
+      </div>
+    </div>
+
+    <h2 class="text-xl font-semibold text-base-content mb-4">{gettext("Pages")}</h2>
+    <p class="text-sm text-base-content/60 mb-4">
+      {gettext("Click a page to open the reader — hover over the text to select it.")}
+    </p>
+
+    <div
+      id="pages"
+      phx-update="stream"
+      class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4"
+    >
+      <div :for={{dom_id, page} <- @streams.pages} id={dom_id} class="card bg-base-100 shadow-xl">
+        <.link navigate={~p"/manga/pages/#{page.id}"} class="block">
+          <figure>
+            <img
+              src={page.image_path}
+              alt={gettext("Page %{position}", position: page.position)}
+              class="w-full h-64 object-cover"
+            />
+          </figure>
+        </.link>
+        <div class="card-body p-4">
+          <p class="text-sm text-base-content/70">
+            {gettext("Page %{position}", position: page.position)}
+          </p>
+          <p
+            :if={page.ocr_text["blocks"] != []}
+            class="text-xs text-success"
+          >
+            {gettext("Text extracted")}
+          </p>
+          <div class="card-actions flex-wrap mt-2">
+            <button
+              type="button"
+              class="btn btn-xs btn-outline"
+              phx-click="move_page"
+              phx-value-id={page.id}
+              phx-value-dir="up"
+              aria-label={gettext("Move up")}
+            >
+              ↑
+            </button>
+            <button
+              type="button"
+              class="btn btn-xs btn-outline"
+              phx-click="move_page"
+              phx-value-id={page.id}
+              phx-value-dir="down"
+              aria-label={gettext("Move down")}
+            >
+              ↓
+            </button>
+            <button
+              :if={@ai_enabled}
+              type="button"
+              class="btn btn-xs btn-outline btn-secondary"
+              phx-click="extract_with_ai"
+              phx-value-id={page.id}
+            >
+              {gettext("Extract text")}
+            </button>
+            <button
+              type="button"
+              class="btn btn-xs btn-error btn-outline"
+              phx-click="delete_page"
+              phx-value-id={page.id}
+              data-confirm={gettext("Delete this page?")}
+            >
+              {gettext("Delete")}
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <p :if={@page_count == 0} class="text-base-content/60">
+      {gettext("No pages yet. Upload page images above.")}
+    </p>
+  </div>
+</Layouts.app>
+
+<script :type={Phoenix.LiveView.ColocatedHook} name=".manga-upload">
+  export default {
+    mounted() {
+      this.el.addEventListener("submit", (event) => {
+        event.preventDefault();
+        const input = this.el.querySelector("#page-upload-input");
+        const files = Array.from(input ? input.files : []);
+
+        if (files.length === 0) return;
+
+        Promise.all(
+          files.map(
+            (file) =>
+              new Promise((resolve, reject) => {
+                const reader = new FileReader();
+                reader.onload = () => resolve(reader.result);
+                reader.onerror = reject;
+                reader.readAsDataURL(file);
+              })
+          )
+        ).then((data_urls) => {
+          this.pushEvent("upload_pages", { data_urls });
+          input.value = "";
+        });
+      });
+    }
+  };
+</script>

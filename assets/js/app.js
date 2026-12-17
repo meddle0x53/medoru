@@ -62,6 +62,7 @@ import PrintPage from "./hooks/print"
 import WordBookCards from "./hooks/word_book_cards"
 import WordBookPresent from "./hooks/word_book_present"
 import WordColorApplyTo from "./hooks/word_color_apply_to"
+import MangaReader from "./hooks/manga_reader"
 import { initPushNotifications } from "./push_notifications"
 import { initLocalTime } from "./hooks/local_time"
 
@@ -74,7 +75,7 @@ const csrfToken = document.querySelector("meta[name='csrf-token']").getAttribute
 const liveSocket = new LiveSocket("/live", Socket, {
   longPollFallbackMs: 2500,
   params: {_csrf_token: csrfToken},
-  hooks: {...colocatedHooks, KanjiWriting, KanjiMaster, FreeDraw, CanvasPlayer, BoardInput, StepSorter, WordSorter, ReadingSorter, OptionInput, Timer, AutoDismiss, StrokeAnimator, KanaFallingInput, GameFullscreen, FlickKeyboard, GameFullscreenButton, GameHook, LessonPlayer, Theme, ChatScroll, ChatInput, ChatCrypto, GroupChatCreator, ClassroomChatInput, ClassroomChatScroll, ChatKeyManager, ChatVoiceRecorder, ChatAudioPlayer, NotificationSound, PushNotificationsHook, PreviewOverlay, CopyToClipboard, ShareAsPicture, PrintPage, WordBookCards, WordBookPresent, CommentInput, WordColorApplyTo},
+  hooks: {...colocatedHooks, KanjiWriting, KanjiMaster, FreeDraw, CanvasPlayer, BoardInput, StepSorter, WordSorter, ReadingSorter, OptionInput, Timer, AutoDismiss, StrokeAnimator, KanaFallingInput, GameFullscreen, FlickKeyboard, GameFullscreenButton, GameHook, LessonPlayer, Theme, ChatScroll, ChatInput, ChatCrypto, GroupChatCreator, ClassroomChatInput, ClassroomChatScroll, ChatKeyManager, ChatVoiceRecorder, ChatAudioPlayer, NotificationSound, PushNotificationsHook, PreviewOverlay, CopyToClipboard, ShareAsPicture, PrintPage, WordBookCards, WordBookPresent, CommentInput, WordColorApplyTo, MangaReader},
 })
 
 // Show progress bar on live navigation and form submits
